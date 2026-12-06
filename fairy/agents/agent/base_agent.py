@@ -100,6 +100,8 @@ class BaseAgent:
             **({"preserve_thinking": self.llm.preserve_thinking}
                if getattr(self.llm, "provider", None) == "qwen"
                and getattr(self.llm, "preserve_thinking", None) is not None else {}),
+            "reasoning_effort": getattr(self.llm, "reasoning_effort", None),
+            "api_mode": getattr(self.llm, "api_mode", None),
             "sdk_max_retries": getattr(sdk_client, "max_retries", None),
             "reasoning_history_policy": "preserve" if self._preserve_reasoning_history() else "exclude",
         }

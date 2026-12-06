@@ -894,7 +894,7 @@ class ErrorSummaryExportTests(unittest.TestCase):
         with patch.object(Path, "read_text", return_value=json.dumps(sample_report())):
             row = summarize_runs.row_from_report(path)
         self.assertEqual({key: row[key] for key in LEGACY_SUMMARY_FIELDS}, {
-            "run_dir": "/synthetic", "run_type": "agent", "scenario_id": "sample",
+            "run_dir": str(Path("/synthetic")), "run_type": "agent", "scenario_id": "sample",
             "controller_id": "react", "system_prompt_mode": "fairy", "model": "fake",
             "status": "completed", "stopped_reason": "agent_finished", "success": False,
             "wall_time_seconds": 3.5, "workflow_steps": 10, "tool_call_count": 9,

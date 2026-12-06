@@ -37,6 +37,8 @@ CONTROLLER_FAMILIES = [
     "farm_tree_search",
     "farm_critic_refiner",
     "farm_graph_memory",
+    "farm_jev",
+    "farm_llm_jev",
 ]
 
 
@@ -359,11 +361,70 @@ def build_controller_agent(
     system_message: str | None = None,
     include_tool_relations: bool = True,
     max_llm_call_retries: int | None = None,
+    fallback_llm: Any = None,
+    fallback_confidence: float = 0.6,
+    jev_state: str = "snapshot",
+    done_check: bool = False,
+    hybrid_mode: str = "full",
+    jev_llm: Any = None,
+    jev_prompt_note: bool = False,
+    fallback_memory: str = "full",
+    plan_note: bool = False,
+    budget_note: bool = False,
 ) -> ResearchARESimulationAgent:
+    if family_id == "farm_llm_jev":
+        # The LLM runs the farm; Jev is a tool it can call (ask_jev).
+        from fairy.agents.jev.llm_driven_agent import build_llm_driven_jev_agent
+
+        agent = build_llm_driven_jev_agent(
+            family_id,
+            llm=llm,
+            jev_llm=jev_llm,
+            toolsets=toolsets,
+            system_message=system_message or DEFAULT_FARM_SYSTEM_MESSAGE,
+            prompt_note=jev_prompt_note,
+            include_tool_relations=include_tool_relations,
+            max_llm_call_retries=max_llm_call_retries,
+        )
+        if done_check:
+            agent.enable_done_check(toolsets or [])
+        return agent
+    if jev_prompt_note:
+        raise ValueError("--jev-prompt-note is only used by the farm_llm_jev controller")
+    if jev_llm is not None:
+        raise ValueError("--jev-model is only used by the farm_llm_jev controller")
+    if family_id == "farm_jev":
+        # Jev picks actions from a menu instead of generating tool calls.
+        from fairy.agents.jev.jev_agent import JevAgent
+
+        if getattr(llm, "provider", None) != "typesafe":
+            raise ValueError("farm_jev requires --provider typesafe")
+        return JevAgent(
+            name=family_id,
+            llm=llm,
+            system_message=system_message or DEFAULT_FARM_SYSTEM_MESSAGE,
+            toolsets=toolsets,
+            hidden_tool_names=FARM_AGENT_HIDDEN_TOOL_NAMES,
+            fallback_llm=fallback_llm,
+            fallback_confidence=fallback_confidence,
+            state_mode=jev_state,
+            hybrid_mode=hybrid_mode,
+            fallback_memory=fallback_memory,
+            plan_note=plan_note,
+            budget_note=budget_note,
+            include_tool_relations=include_tool_relations,
+            max_llm_call_retries=max_llm_call_retries,
+        )
+    if fallback_memory != "full" or plan_note or budget_note:
+        raise ValueError("--fallback-memory, --plan-note and --budget-note are only used by the farm_jev controller")
+    if fallback_llm is not None:
+        raise ValueError("--fallback-model is only used by the farm_jev controller")
+    if hybrid_mode != "full":
+        raise ValueError("--hybrid-mode is only used by the farm_jev controller")
     config = ControllerConfigBuilder(
         farm_system_prompt=system_message or DEFAULT_FARM_SYSTEM_MESSAGE
     ).build(family_id)
-    return AgentBuilder().build(
+    agent = AgentBuilder().build(
         agent_config=config,
         llm=llm,
         toolsets=toolsets,
@@ -371,3 +432,6 @@ def build_controller_agent(
         include_tool_relations=include_tool_relations,
         max_llm_call_retries=max_llm_call_retries,
     )
+    if done_check:
+        agent.enable_done_check(toolsets or [])
+    return agent

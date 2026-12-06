@@ -20,7 +20,11 @@ from fairy.controllers.agent_config import (
     AppAgentConfigBuilder,
     get_farm_world_system_prompt,
 )
-from fairy.controllers.app_agent import apply_a2a_to_apps, collect_a2a_traces
+from fairy.controllers.app_agent import (
+    AppAgent,
+    apply_a2a_to_apps,
+    collect_a2a_traces,
+)
 from fairy.controllers.engine import Engine
 from fairy.controllers.run_artifacts import (
     build_run_report,
@@ -175,6 +179,7 @@ def main() -> None:
         default=DEFAULT_MAX_OUTPUT_TOKENS,
         help="Maximum completion tokens per LLM call",
     )
+    parser.add_argument("--reasoning-effort", default=None, help="OpenAI reasoning effort for --agent; for gpt-6-luna anything but 'none' uses the Responses API")
     parser.add_argument("--endpoint", default=None, help="OpenAI-compatible base URL for --agent provider")
     parser.add_argument("--parallel-tool-calls", type=_str_to_bool, default=True, help="Allow the model to return multiple tool calls in one LLM turn")
     parser.add_argument("--max-tool-calls", type=int, default=300, help="Maximum tool calls for --agent")
@@ -187,6 +192,18 @@ def main() -> None:
     parser.add_argument("--a2a-provider", default=None, help="A2A app-agent provider; defaults to main provider")
     parser.add_argument("--a2a-endpoint", default=None, help="A2A app-agent endpoint; defaults to main endpoint")
     parser.add_argument("--a2a-max-tool-calls", type=int, default=None, help="Maximum tool calls per A2A expert agent; defaults to --max-tool-calls")
+    parser.add_argument("--fallback-provider", default=None, help="farm_jev: LLM provider that decides when Jev is unsure")
+    parser.add_argument("--fallback-model", default=None, help="farm_jev: LLM model that decides when Jev is unsure")
+    parser.add_argument("--fallback-confidence", type=float, default=0.6, help="farm_jev: hand the decision to the LLM below this Jev confidence")
+    parser.add_argument("--done-check", type=_str_to_bool, default=False, help="LLM agents: refuse \"done\" while visible work is left (max 2 times; same rule as farm_jev)")
+    parser.add_argument("--fallback-reasoning-effort", default=None, help="farm_jev: reasoning effort of the fallback LLM; default keeps the model's default ('none' for gpt-6-luna)")
+    parser.add_argument("--fallback-memory", choices=["full", "lean"], default="full", help="farm_jev: the fallback LLM's memory keeps the full state per turn (full, default) or a short one (lean)")
+    parser.add_argument("--plan-note", type=lambda v: v.lower() == "true", default=False, help="farm_jev: the fallback LLM writes its next steps for Jev (true/false, default false)")
+    parser.add_argument("--budget-note", type=lambda v: v.lower() == "true", default=False, help="farm_jev: show Jev and the LLM how many actions are left (true/false, default false)")
+    parser.add_argument("--hybrid-mode", choices=["full", "reflex"], default="full", help="farm_jev with --fallback-model: the LLM takes the whole decision (full, default) or only fills in the arguments of Jev's tool when Jev is unsure of the tool (reflex)")
+    parser.add_argument("--jev-model", default=None, help="farm_llm_jev: Jev model the LLM can ask through the ask_jev tool (provider typesafe)")
+    parser.add_argument("--jev-prompt-note", type=_str_to_bool, default=False, help="farm_llm_jev: add a short neutral note about Jev to the system prompt")
+    parser.add_argument("--jev-state", choices=["snapshot", "history"], default="snapshot", help="farm_jev input: farm snapshot (default) or Part 1 full history")
     parser.add_argument("--build-oracle", action="store_true", help="Build and save oracle workflow")
     parser.add_argument("--run-oracle-tools", action="store_true", help="Execute tools while building oracle")
     parser.add_argument("--replay", action="store_true", help="Replay a workflow against fresh scenario state")
@@ -348,6 +365,7 @@ def main() -> None:
                 **({"enable_thinking": main_enable_thinking} if main_enable_thinking is not None else {}),
                 **({"preserve_thinking": args.preserve_thinking} if qwen_main else {}),
                 **({"base_url": args.endpoint} if args.endpoint else {}),
+                **({"reasoning_effort": args.reasoning_effort} if args.reasoning_effort else {}),
             }
         )
         scenario.setup(**init_kwargs)
@@ -396,16 +414,44 @@ def main() -> None:
                 "provider": app_provider,
                 "endpoint": app_endpoint,
             }
+        fallback_llm = None
+        if args.fallback_model:
+            fallback_llm = BaseLLM.llm_builder(
+                {
+                    "provider": args.fallback_provider or "openai",
+                    "model": args.fallback_model,
+                    "temperature": args.temperature,
+                    "max_output_tokens": args.max_output_tokens,
+                    "parallel_tool_calls": False,
+                    **({"reasoning_effort": args.fallback_reasoning_effort} if args.fallback_reasoning_effort else {}),
+                }
+            )
+        jev_llm = None
+        if args.jev_model:
+            jev_llm = BaseLLM.llm_builder(
+                {"provider": "typesafe", "model": args.jev_model, "temperature": args.temperature}
+            )
+        system_message = get_farm_world_system_prompt(
+            args.system_prompt_mode,
+            parallel_tool_calls=args.parallel_tool_calls,
+        )
         agent = build_controller_agent(
             args.controller,
             llm=llm,
             toolsets=scenario.apps,
             include_tool_relations=args.tool_relations == "on",
             max_llm_call_retries=args.agent_llm_call_retries,
-            system_message=get_farm_world_system_prompt(
-                args.system_prompt_mode,
-                parallel_tool_calls=args.parallel_tool_calls,
-            ),
+            system_message=system_message,
+            fallback_llm=fallback_llm,
+            fallback_confidence=args.fallback_confidence,
+            jev_state=args.jev_state,
+            done_check=args.done_check,
+            hybrid_mode=args.hybrid_mode,
+            jev_llm=jev_llm,
+            jev_prompt_note=args.jev_prompt_note,
+            fallback_memory=args.fallback_memory,
+            plan_note=args.plan_note,
+            budget_note=args.budget_note,
         )
         agent.runtime_event_sink = lambda event: _append_live_progress(
             progress_log_path, event
