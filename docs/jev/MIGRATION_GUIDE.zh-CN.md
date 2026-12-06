@@ -90,3 +90,8 @@ better_hybrid.md 记录：LLM alone 与 old hybrid 各 19 次，新 Hybrid 为 1
 - 新基底的农场 tools、tool_utils、run_artifacts 与 rebatch 评分脚本相对基底无差异。
 - `test_time_control_migration.py` 未能收集：依赖 `scripts/fullseason/build_time_control_references.py`，该文件不在基底提交中；不计入上述通过数。
 - 未验证 TypeSafe 在线服务、实际模型 token usage，以及完整 L3 clean-up 场景结果。旧 runner 中的四组命令仍是历史配置，不能直接视为已统一 reasoning 和信息输入的正式实验方案。
+
+## 补充阅读（迁移后的复核）
+
+- [PROGRESS 完整中文译本](PROGRESS.zh-CN.md)：保留源项目历史，覆盖 34 个二级章节、32 张表；不代表本分支新实验。
+- [迁移完成度与缺陷审计](REFACTOR_STATUS.zh-CN.md)：已完成能力、尚未验证项目、已知问题及后续验收标准。应以此文补充理解上面的“完成迁移”：目前是兼容接入完成，不是四组 baseline 全量验收完成。
