@@ -89,3 +89,7 @@ uv sync --extra jev --extra experiments
 ## 后续真实运行结果
 
 已完成当前 60 次 LLM-only + detail=true 实验，未开启其他知识模式或 Jev 新批次。详见 [结果报告](results/deepseek_2026-12-07/REPORT.zh-CN.md) 和 [与 Fixed_03 报告的口径核对](BASELINE_MODE_ALIGNMENT.zh-CN.md)。
+
+## 2026-12-08 单次四组结果
+
+四组各20场景单次对比已完成。Jev 发送 X-Region: CN，固定 jev-1.14.0；中途451项按基础设施失败保留日志并恢复。新增60条轨迹的重放59条一致，1条Hybrid轨迹存在未解决差异。详见 [四组单次结果](results/four_baselines_single_2026-12-08/REPORT.zh-CN.md)。

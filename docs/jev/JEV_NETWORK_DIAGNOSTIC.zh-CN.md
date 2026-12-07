@@ -1,5 +1,7 @@
 # Jev API 网络诊断
 
+**后续更正：带密钥且添加 `X-Region: CN` 的 POST 已成功，返回 jev-1.14.0。此前 GET 仍返回 451，不能据此判断真实推理请求也不可用。客户端已接入该请求头。以下为修复前的诊断记录。**
+
 日期：2026-12-07。目标：`https://api.typesafe.ai/v1/systemone`。
 
 结论：允许联网的执行环境可以连接 Jev 官方 API，但服务返回区域不可用的 HTTP 451。目前没有证据表明问题来自 Jev agent 参数、密钥格式或本机 DNS；区域拦截之前是否校验密钥未知，因此不能宣称密钥已验证有效。
@@ -29,3 +31,5 @@
 本轮 Jev-only、REFLEX selective、Jev+LLM Hybrid 均标记为基础设施阻塞，产量和 token 统计为空值，不计作模型失败产量零。DeepSeek-only 已通过两个真实 API 冒烟场景，其完整 L3-mini 评测独立运行。
 
 原始无密钥诊断记录位于工作区 `validation_runs/jev_network_diagnostic.json`；冒烟日志位于 `validation_runs/deepseek_jev_smoke_network_v1`。日志中不需要包含密钥。
+
+后续完整批次记录：带 CN 请求头的 POST 可以成功，但首轮中途再次出现 30 项 HTTP 451（均为零工具执行）。恢复后的最小请求验证成功，仅对这 30 项做基础设施重试，原失败日志完整保留；其余 30 项未重跑。最终新增三组各 20 个场景的有效执行结果已齐全。

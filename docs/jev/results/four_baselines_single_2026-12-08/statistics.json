@@ -1,0 +1,68 @@
+{
+  "llm_only": {
+    "runs": 20,
+    "mean_recovered_kg": 7170.8878796,
+    "mean_tokens": 4568100.9,
+    "mean_loss_pct": 10.273354636539116,
+    "all_harvested": 19,
+    "complete_harvest_storage": 19,
+    "wet_storage_runs": 0,
+    "stops": {
+      "agent_finished": 20
+    },
+    "jev_input_tokens": 0,
+    "llm_input_tokens": 91141540,
+    "llm_cached_tokens": 89867264,
+    "llm_output_tokens": 220478
+  },
+  "jev_only": {
+    "runs": 20,
+    "mean_recovered_kg": 0.0,
+    "mean_tokens": 2711543.65,
+    "mean_loss_pct": 100.0,
+    "all_harvested": 0,
+    "complete_harvest_storage": 0,
+    "wet_storage_runs": 0,
+    "stops": {
+      "max_tool_calls": 13,
+      "agent_finished": 7
+    },
+    "jev_input_tokens": 41028513,
+    "llm_input_tokens": 0,
+    "llm_cached_tokens": 0,
+    "llm_output_tokens": 0
+  },
+  "reflex_selective": {
+    "runs": 20,
+    "mean_recovered_kg": 7111.7837538,
+    "mean_tokens": 6567939.95,
+    "mean_loss_pct": 10.108419733902748,
+    "all_harvested": 19,
+    "complete_harvest_storage": 18,
+    "wet_storage_runs": 3,
+    "stops": {
+      "agent_finished": 18,
+      "max_tool_calls": 2
+    },
+    "jev_input_tokens": 19530366,
+    "llm_input_tokens": 109379396,
+    "llm_cached_tokens": 98215296,
+    "llm_output_tokens": 135032
+  },
+  "our_hybrid": {
+    "runs": 20,
+    "mean_recovered_kg": 7457.67501825,
+    "mean_tokens": 3152767.85,
+    "mean_loss_pct": 6.370649770860599,
+    "all_harvested": 20,
+    "complete_harvest_storage": 20,
+    "wet_storage_runs": 0,
+    "stops": {
+      "agent_finished": 20
+    },
+    "jev_input_tokens": 27887956,
+    "llm_input_tokens": 27358336,
+    "llm_cached_tokens": 26653184,
+    "llm_output_tokens": 73197
+  }
+}

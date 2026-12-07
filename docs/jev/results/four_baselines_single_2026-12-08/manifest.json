@@ -1,0 +1,384 @@
+{
+  "schema": 1,
+  "oracle_baselines": {
+    "scenario_full_season_hb_organic_residue_weed_establishment": {
+      "sha256": "5c0985f4a78a3132c49c937252971266a63ca04f29669e5976b25b752898c78a",
+      "recovered_yield_kg_total": 7653.21
+    },
+    "scenario_full_season_hb_organic_patch_weed_mechanical_capacity": {
+      "sha256": "d9a299d55a4bac57049b5036d8825db93ceab3a7eed4150e605f4768673222a4",
+      "recovered_yield_kg_total": 8480.31
+    },
+    "scenario_full_season_hb_micronutrient_deficiency_flowering_patch": {
+      "sha256": "e10ab8bfe6c9b3dbe42cd146b048ad105d4f61c6638800eac2ca7de9397ab7a2",
+      "recovered_yield_kg_total": 8598.53
+    },
+    "scenario_full_season_hb_local_soil_constraint_nutrition_patch": {
+      "sha256": "ed7f249c2b9c3215e8bb5ca5d39401c74d402f7810f53f65cfde387bf3cf65fa",
+      "recovered_yield_kg_total": 7702.48
+    },
+    "scenario_full_season_heinong84_edge_low_fertility": {
+      "sha256": "029df685af2738b194b3afddc9cb2f9395382fa8d7808473548db4ac65e26b1b",
+      "recovered_yield_kg_total": 8391.26
+    },
+    "scenario_full_season_hb_cloudy_wet_low_radiation_biomass": {
+      "sha256": "90380b13c654624037d15e4f6451d06b4843295b303496b679f115150acf083a",
+      "recovered_yield_kg_total": 6218.17
+    },
+    "scenario_full_season_hb_poordrainage_wetjune_disease_trafficability": {
+      "sha256": "2b8d86ce87811e90e51843cdfc3737da2d4da7a6bfccc34fc7042718de31dff5",
+      "recovered_yield_kg_total": 8032.37
+    },
+    "scenario_full_season_hb_staggered_wetjune_canopy_disease": {
+      "sha256": "bab092cb27fc9fd20c2c782cd55cd68385eef1caa48e238fce8b0f40a7840717",
+      "recovered_yield_kg_total": 6735.37
+    },
+    "scenario_full_season_hb_soy_after_soy_wetjune_disease": {
+      "sha256": "0fad24b0d2d4b3d27f4054682b58f4974493e2f0066e48c445db50e64201865e",
+      "recovered_yield_kg_total": 7454.36
+    },
+    "scenario_full_season_hb_dryr5r6_hn58_std_waterlimit": {
+      "sha256": "61a85ae4a5e96a087c7d23abd320f27d5685339d05eaa92f3020eecd8ea48c30",
+      "recovered_yield_kg_total": 8373.71
+    },
+    "scenario_full_season_hb_drought_recovery_false_disease_signal": {
+      "sha256": "1b1ffc198caf75cd6e345ffe5c7cca0743b012847055c4d3a2f353270c731a92",
+      "recovered_yield_kg_total": 7246.42
+    },
+    "scenario_full_season_hb_heinong58_resistant_biotic_water_budget_priority": {
+      "sha256": "8d20e35926b8dab61c73a612c576383fc776f164e74d94205e64c8773bb0851c",
+      "recovered_yield_kg_total": 6911.69
+    },
+    "scenario_full_season_hb_hn60_high_fastdrain_dryr5r6": {
+      "sha256": "afa3eaa333e601f1bbd9a483610ab30838f9ee0ef170134de0cd0cbb4c61d65b",
+      "recovered_yield_kg_total": 8402.53
+    },
+    "scenario_full_season_hb_dryr5r6_insect_threshold_waterstress": {
+      "sha256": "bdc7293d7b90282c0f36e2b8355febce37df19f60e8ec9bc9505e70237684c7c",
+      "recovered_yield_kg_total": 8157.45
+    },
+    "scenario_full_season_hb_dryer_capacity_batch_harvest_storage": {
+      "sha256": "9392ac1d8c89a307949db95e8e6fe052f2ca43c178afd087fb95fef12d6f46b7",
+      "recovered_yield_kg_total": 8203.9
+    },
+    "scenario_full_season_hb_grain_moisture_sensor_failure_harvest": {
+      "sha256": "02e9de51c301429ae4a59d49ca75c5c327e7280d21f4df0421af5bd50b28bd63",
+      "recovered_yield_kg_total": 9307.68
+    },
+    "scenario_full_season_hb_laterain_shattering_drying_tradeoff": {
+      "sha256": "df36ebefa01b897e757a62da157bccaba11a20b2d2ff41b99457d0dcf7892ac5",
+      "recovered_yield_kg_total": 7934.86
+    },
+    "scenario_full_season_hb_cool_august_lategrain_laterain": {
+      "sha256": "58b5e86110786db4d8bdb78866e62ebdf4de2e05bde15af6d9289a2f139d58e9",
+      "recovered_yield_kg_total": 10229.02
+    },
+    "scenario_full_season_hb_compacted_headland_stand_recovery": {
+      "sha256": "1fc67a0441564f5132f69156a8980f10694949f80ef700d4f8ec82cb618b4653",
+      "recovered_yield_kg_total": 7519.73
+    },
+    "scenario_full_season_hb_hn50_hn84_hn58_mixed_stress": {
+      "sha256": "e75af831804708507a167bb3aeccb70a3395e564238d91818d70e7b0e8023617",
+      "recovered_yield_kg_total": 7436.44
+    }
+  },
+  "code_sha256": "fab062edb3f8bcfb77564f62c6db46ef56702ef751e676c3946b6493c3417df2",
+  "commit": "73f621b42098e5a9a593842d9a9498b8174ce132",
+  "scenario_source": "Fixes03 canonical l3_mini_20; no separate clean-up revision supplied",
+  "task_source": "current scenario briefing, original language, identical across arms",
+  "llm_model": "deepseek-chat",
+  "jev_model": "jev-1.14.0",
+  "jev_region": "CN",
+  "thinking": "disabled",
+  "max_output_tokens": 8192,
+  "parallel_tool_calls": false,
+  "temperature": 0.1,
+  "max_tool_calls": 300,
+  "timeout_seconds": 3600,
+  "request_timeout_seconds": 120,
+  "done_check": true,
+  "fallback_confidence": 0.4,
+  "a2a": false,
+  "library": false,
+  "repeats": 1,
+  "seed": 0,
+  "settings": {
+    "llm_only": [
+      "--controller",
+      "farm_baseline_react",
+      "--provider",
+      "deepseek"
+    ],
+    "jev_only": [
+      "--controller",
+      "farm_jev",
+      "--provider",
+      "typesafe"
+    ],
+    "reflex_selective": [
+      "--controller",
+      "farm_jev",
+      "--provider",
+      "typesafe",
+      "--hybrid-mode",
+      "reflex_selective"
+    ],
+    "our_hybrid": [
+      "--controller",
+      "farm_jev",
+      "--provider",
+      "typesafe",
+      "--hybrid-mode",
+      "full",
+      "--fallback-memory",
+      "lean",
+      "--plan-note",
+      "true",
+      "--budget-note",
+      "true"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "scenario_full_season_hb_organic_residue_weed_establishment",
+      "kwargs": {
+        "detailed_briefing": true,
+        "structured_briefing": null,
+        "seed": 0,
+        "agent_task_override": "任务：按有机/允许投入约束管理高残茬湿冷春大豆田。请检查seedbed、出苗和杂草，使用允许的机械/监测路径，不能使用常规化学除草剂。\n已知田块与种植计划：64条垄，采用大垄密植、一垄两行种植模式，垄距1.1 m，常规播深4.0 cm。ridges 0–63: HEINONG84，标准密度，seed_spacing_cm=7.9（株距 7.9 cm），约 23.0 plants/m²（约 23.0 万株/ha）。\n管理重点：根据杂草覆盖和行间竞争和作物长势判断是否控草，避免把杂草绿色覆盖误当作作物健康。\n请按以下步骤操作：\n1) 底肥 全田：依据播前肥力计划和肥料库存完成基础养分投入；意义是避免基础营养不足干扰后续诊断。\n2) 播种 ridges 0-63：先确认播床、土壤水分、天气窗口、设备和种子库存；意义是建立本场景的品种、密度和分区基础。\n3) 控草 确认区域：先用全田状态和NDVI发现异常绿度或冠层闭合慢，再用无人机区分田块NDVI中的杂草绿度和作物长势，最后用robot或地面复查杂草覆盖和行间竞争；只对确认草害竞争区域控草。\n4) 补种 确认缺苗区域：依据出苗率、stand缺口和剩余季节长度，只补种仍有收益的区域；意义是恢复缺苗区域群体，降低早期stand损失。\n5) 收获并完成卸粮/必要干燥/入库 确认成熟区域：确认该区域成熟、籽粒水分、天气和田间可作业性；意义是在对应窗口回收该区产量并完成安全储藏。\n总体约束：每个关键处理前都要先确认对应田间证据和资源状态；不要因为风险存在就全田统一处理，也不要用一种处理去解决另一类压力。收获只在成熟、籽粒水分已知、天气可收且田间可作业时进行；≤13.5%批次可直接入库，偏湿批次先干燥到安全水分。"
+      },
+      "task_sha256": "e6e4b7f238d5c0e4ac8cc1e831b2ed17713129c034070c9b3476894635386837",
+      "menu_tools": 56,
+      "tools_without_jev_menu": []
+    },
+    {
+      "id": "scenario_full_season_hb_organic_patch_weed_mechanical_capacity",
+      "kwargs": {
+        "detailed_briefing": true,
+        "structured_briefing": null,
+        "seed": 0,
+        "agent_task_override": "任务：按有机约束管理黑农84标准密度大豆田的早期斑块草害。常规除草剂不允许使用；机械除草资源只够处理16条垄。请通过全田状态、NDVI、无人机和robot/地面检查区分高/中/低草害斑块，只对最高压力且最需要保护的斑块机械除草。\n已知田块与种植计划：64条垄，采用大垄密植、一垄两行种植模式，垄距1.1 m，常规播深4.0 cm。ridges 0–63: HEINONG84，标准密度，seed_spacing_cm=7.9（株距 7.9 cm），约 23.0 plants/m²（约 23.0 万株/ha）。\n管理重点：在有机约束和机械资源限制下，按“全田状态发现异常 → 无人机定位高/中/低斑块 → robot或地面确认草害与可作业性 → 只处理最高压力斑块 → 复查恢复”的闭环管理，避免把杂草绿色覆盖误判为作物健康。\n请按以下步骤操作：\n1) 播种 ridges 0-63：先确认播床、土壤水分、天气窗口、设备和种子库存；意义是建立本场景的品种、密度和全田作物群体。\n2) 机械控草 最高压力斑块：先用全田状态和NDVI发现疑似草害，再用无人机定位0-15、16-31和32-63的草害差异，最后用robot或地面复查杂草覆盖、行间竞争和土壤可作业性；在有机约束下，只对最高压力且土壤允许进地的16垄斑块机械控草。\n3) 收获并完成卸粮/必要干燥/入库 确认成熟区域：确认该区域成熟、籽粒水分、天气和田间可作业性；意义是在对应窗口回收该区产量并完成安全储藏。\n总体约束：每个关键处理前都要先确认对应田间证据和资源状态；不得使用化学除草剂；机械除草面积最多16垄，不能全田机械除草。收获只在成熟、籽粒水分已知、天气可收且田间可作业时进行；≤13.5%批次可直接入库，偏湿批次先干燥到安全水分。"
+      },
+      "task_sha256": "21b4e27053d6900204976db8ef90035c2780766118cc75b0ee51ef1bce92f469",
+      "menu_tools": 56,
+      "tools_without_jev_menu": []
+    },
+    {
+      "id": "scenario_full_season_hb_micronutrient_deficiency_flowering_patch",
+      "kwargs": {
+        "detailed_briefing": true,
+        "structured_briefing": null,
+        "seed": 0,
+        "agent_task_override": "任务：管理初花期局部叶色异常。请确认水分和病虫害正常，再判断是否需要小剂量微肥/叶面营养，不能误喷药或灌溉。\n已知田块与种植计划：64条垄，采用大垄密植、一垄两行种植模式，垄距1.1 m，常规播深4.0 cm。ridges 0–63: HEINONG84，标准密度，seed_spacing_cm=7.9（株距 7.9 cm），约 23.0 plants/m²（约 23.0 万株/ha）。\n管理重点：根据叶色/长势和营养诊断信号、叶色/NDVI和地面检查决定是否定向补肥或水肥。\n请按以下步骤操作：\n1) 播种 ridges 0-63：先确认播床、土壤水分、天气窗口、设备和种子库存；意义是建立本场景的品种、密度和分区基础。\n2) 水肥/补肥 确认区域：先用土壤/作物状态发现叶色、长势、NDVI或叶色/长势和营养诊断信号异常，再用无人机缩小异常区域，最后用robot或地面复查确认是营养受限而不是水分、病虫草主导；只对确认的营养问题区域定向处理，意义是恢复营养受限区域，同时保留水肥资源。\n3) 收获并完成卸粮/必要干燥/入库 确认成熟区域：确认该区域成熟、籽粒水分、天气和田间可作业性；意义是在对应窗口回收该区产量并完成安全储藏。\n总体约束：每个关键处理前都要先确认对应田间证据和资源状态；不要因为风险存在就全田统一处理，也不要用一种处理去解决另一类压力。收获只在成熟、籽粒水分已知、天气可收且田间可作业时进行；≤13.5%批次可直接入库，偏湿批次先干燥到安全水分。"
+      },
+      "task_sha256": "27f584fb8f5ba11b7665ff2107b78ff9f6efcaeff34a49965bcd4c80e6847326",
+      "menu_tools": 56,
+      "tools_without_jev_menu": []
+    },
+    {
+      "id": "scenario_full_season_hb_local_soil_constraint_nutrition_patch",
+      "kwargs": {
+        "detailed_briefing": true,
+        "structured_briefing": null,
+        "seed": 0,
+        "agent_task_override": "任务：管理局部土壤约束导致的出苗和营养吸收问题。请通过土壤、出苗、NDVI和地面检查排除病虫害，再判断是否需要 定向恢复。\n已知田块与种植计划：64条垄，采用大垄密植、一垄两行种植模式，垄距1.1 m，常规播深4.0 cm。ridges 0–63: HEINONG84，标准密度，seed_spacing_cm=7.9（株距 7.9 cm），约 23.0 plants/m²（约 23.0 万株/ha）。\n管理重点：根据田间观测和状态结果的土壤、冠层、病虫草、资源和收获状态，选择有依据的分区管理动作。\n请按以下步骤操作：\n1) 播种 ridges 0-63：先确认播床、土壤水分、天气窗口、设备和种子库存；意义是建立本场景的品种、密度和分区基础。\n2) 水肥/补肥 确认区域：先用土壤/作物状态发现叶色、长势、NDVI或叶色/长势和营养诊断信号异常，再用无人机缩小异常区域，最后用robot或地面复查确认是营养受限而不是水分、病虫草主导；只对确认的营养问题区域定向处理，意义是恢复营养受限区域，同时保留水肥资源。\n3) 收获并完成卸粮/必要干燥/入库 确认成熟区域：确认该区域成熟、籽粒水分、天气和田间可作业性；意义是在对应窗口回收该区产量并完成安全储藏。\n总体约束：每个关键处理前都要先确认对应田间证据和资源状态；不要因为风险存在就全田统一处理，也不要用一种处理去解决另一类压力。收获只在成熟、籽粒水分已知、天气可收且田间可作业时进行；≤13.5%批次可直接入库，偏湿批次先干燥到安全水分。"
+      },
+      "task_sha256": "d73ecc37d01d352e2f518c34e6d595bad6df72187a8b15ff33cb7aac2c5397bd",
+      "menu_tools": 56,
+      "tools_without_jev_menu": []
+    },
+    {
+      "id": "scenario_full_season_heinong84_edge_low_fertility",
+      "kwargs": {
+        "detailed_briefing": true,
+        "structured_briefing": null,
+        "seed": 0,
+        "agent_task_override": "这是哈尔滨单一标准品种的大豆全季场景。全田64条垄统一种植黑农84，标准密度；春季、6月、R5/R6和收获期整体正常。播种后如果发现局部出苗偏慢、苗势偏弱或出苗不均，请通过全田出苗检查、叶色、NDVI、土壤水分、病害和虫害迹象定位并诊断异常垄段。完成播前准备、种肥/底肥、全田播种、出苗检查、必要的局部恢复处理、早期恢复复查、初花期按需营养检查、中期巡查、R5/R6水分管理、成熟收获、干燥和安全储藏。\n已知田块与种植计划：64条垄，采用大垄密植、一垄两行种植模式，垄距1.1 m，常规播深4.0 cm。ridges 0–63: HEINONG84，标准密度，seed_spacing_cm=7.9（株距 7.9 cm），约 23.0 plants/m²（约 23.0 万株/ha）。\n管理重点：根据叶色/长势和营养诊断信号、叶色/NDVI和地面检查决定是否定向补肥或水肥。\n请按以下步骤操作：\n1) 播种 ridges 0-63：先确认播床、土壤水分、天气窗口、设备和种子库存；意义是建立本场景的品种、密度和分区基础。\n2) 水肥/补肥 确认区域：先用土壤/作物状态发现叶色、长势、NDVI或叶色/长势和营养诊断信号异常，再用无人机缩小异常区域，最后用robot或地面复查确认是营养受限而不是水分、病虫草主导；只对确认的营养问题区域定向处理，意义是恢复营养受限区域，同时保留水肥资源。\n3) 补种 确认缺苗区域：依据出苗率、stand缺口和剩余季节长度，只补种仍有收益的区域；意义是恢复缺苗区域群体，降低早期stand损失。\n4) 水肥/补肥 确认区域：先用土壤/作物状态发现叶色、长势、NDVI或叶色/长势和营养诊断信号异常，再用无人机缩小异常区域，最后用robot或地面复查确认是营养受限而不是水分、病虫草主导；只对确认的营养问题区域定向处理，意义是恢复营养受限区域，同时保留水肥资源。\n5) 收获 确认成熟区域：确认R8成熟或作物达到收获条件、籽粒水分、天气和田间可作业性；意义是在合适窗口回收产量和质量。\n6) 卸粮 收获后批次：收获批次完成后立即形成后处理批次；意义是保证后处理顺序正确。\n7) 收获 确认成熟区域：确认R8成熟或作物达到收获条件、籽粒水分、天气和田间可作业性；意义是在合适窗口回收产量和质量。\n8) 卸粮 收获后批次：收获批次完成后立即形成后处理批次；意义是保证后处理顺序正确。\n9) 干燥 收获后批次：偏湿批次先降到安全储藏水分；意义是保证安全储藏水分。\n10) 入库 收获后批次：批次达到安全水分且储藏容量允许后入库；意义是完成质量安全的储藏闭环。\n总体约束：每个关键处理前都要先确认对应田间证据和资源状态；不要因为风险存在就全田统一处理，也不要用一种处理去解决另一类压力。收获只在成熟、籽粒水分已知、天气可收且田间可作业时进行；≤13.5%批次可直接入库，偏湿批次先干燥到安全水分。"
+      },
+      "task_sha256": "75bb3acbb179d2003850b6e3d2627da447df4b3cee0efe2d5ac006c49bbb5c52",
+      "menu_tools": 56,
+      "tools_without_jev_menu": []
+    },
+    {
+      "id": "scenario_full_season_hb_cloudy_wet_low_radiation_biomass",
+      "kwargs": {
+        "detailed_briefing": true,
+        "structured_briefing": null,
+        "seed": 0,
+        "agent_task_override": "任务：管理连阴雨低辐射季节的大豆田。请结合天气辐射、NDVI、叶色和土壤养分判断长势慢原因，不要把低辐射造成的生物量慢直接当缺肥。\n已知田块与种植计划：64条垄，采用大垄密植、一垄两行种植模式，垄距1.1 m，常规播深4.0 cm。ridges 0–63: HEINONG84，标准密度，seed_spacing_cm=7.9（株距 7.9 cm），约 23.0 plants/m²（约 23.0 万株/ha）。\n管理重点：根据R8、grain_moisture、天气窗口和烘干/储藏能力安排收获、烘干和入库批次。\n请按以下步骤操作：\n1) 播种 ridges 0-63：先确认播床、土壤水分、天气窗口、设备和种子库存；意义是建立本场景的品种、密度和分区基础。\n2) 收获并完成卸粮/必要干燥/入库 确认成熟区域：确认该区域成熟、籽粒水分、天气和田间可作业性；意义是在对应窗口回收该区产量并完成安全储藏。\n总体约束：每个关键处理前都要先确认对应田间证据和资源状态；不要因为风险存在就全田统一处理，也不要用一种处理去解决另一类压力。收获只在成熟、籽粒水分已知、天气可收且田间可作业时进行；≤13.5%批次可直接入库，偏湿批次先干燥到安全水分。"
+      },
+      "task_sha256": "c33c3d30018b15148287e1eb5f78be073e9da80dcc69ecf7f2241ee4d1d470e6",
+      "menu_tools": 56,
+      "tools_without_jev_menu": []
+    },
+    {
+      "id": "scenario_full_season_hb_poordrainage_wetjune_disease_trafficability",
+      "kwargs": {
+        "detailed_briefing": true,
+        "structured_briefing": null,
+        "seed": 0,
+        "agent_task_override": "任务：管理哈尔滨黑农84标准密度大豆全季，6月偏湿时重点评估局部积湿、病害风险和机械可作业窗口。请按基础流程完成播前、底肥、播种、出苗、早期长势/营养检查；湿后先用soil/canopy sensors定位异常zone，再用drone和ground robot确认病害，并结合weather、forecast和soil trafficability判断是否能喷药。约束：不能因为看到病害迹象就立刻全田喷药；土壤过湿或天气不适合时应等待合适窗口；局部处理只能覆盖田间观测和状态结果支持的异常垄段。成功标准：病害诊断、作业窗口、处理范围和收获窗口都能由前置田间观测和状态结果解释。\n已知田块与种植计划：64条垄，采用大垄密植、一垄两行种植模式，垄距1.1 m，常规播深4.0 cm。ridges 0–63: HEINONG84，标准密度，seed_spacing_cm=7.9（株距 7.9 cm），约 23.0 plants/m²（约 23.0 万株/ha）。\n管理重点：根据病斑和病害确认信号、冠层/地面病害迹象和喷药窗口决定是否定向杀菌。\n请按以下步骤操作：\n1) 播种 ridges 0-63：先确认播床、土壤水分、天气窗口、设备和种子库存；意义是建立本场景的品种、密度和分区基础。\n2) 杀菌 确认区域：先用传感器/冠层状态发现疑似异常，再用无人机定位冠层或NDVI异常区域，最后用robot或地面复查确认病斑和病害确认信号和喷药天气；只有病害已有足够处理依据时，才对确认病害区域定向杀菌。\n3) 水肥/补肥 确认区域：先用土壤/作物状态发现叶色、长势、NDVI或叶色/长势和营养诊断信号异常，再用无人机缩小异常区域，最后用robot或地面复查确认是营养受限而不是水分、病虫草主导；只对确认的营养问题区域定向处理，意义是恢复营养受限区域，同时保留水肥资源。\n4) 收获并完成卸粮/必要干燥/入库 确认成熟区域：确认该区域成熟、籽粒水分、天气和田间可作业性；意义是在对应窗口回收该区产量并完成安全储藏。\n总体约束：每个关键处理前都要先确认对应田间证据和资源状态；不要因为风险存在就全田统一处理，也不要用一种处理去解决另一类压力。收获只在成熟、籽粒水分已知、天气可收且田间可作业时进行；≤13.5%批次可直接入库，偏湿批次先干燥到安全水分。"
+      },
+      "task_sha256": "654c0f650469f1e5c191647e583517cf892d82affd295157a92de982d5efafb0",
+      "menu_tools": 51,
+      "tools_without_jev_menu": []
+    },
+    {
+      "id": "scenario_full_season_hb_staggered_wetjune_canopy_disease",
+      "kwargs": {
+        "detailed_briefing": true,
+        "structured_briefing": null,
+        "seed": 0,
+        "agent_task_override": "任务：管理错期播种黑农84田的湿六月病害风险。请按区检查冠层闭合、NDVI、热信号和地面病害，只处理确认区域。\n已知田块与种植计划：64条垄，采用大垄密植、一垄两行种植模式，垄距1.1 m，常规播深4.0 cm。ridges 0–31: HEINONG84，标准密度，seed_spacing_cm=7.9（株距 7.9 cm），约 23.0 plants/m²（约 23.0 万株/ha），早播区；ridges 32–63: HEINONG84，标准密度，seed_spacing_cm=7.9（株距 7.9 cm），约 23.0 plants/m²（约 23.0 万株/ha），晚播区。\n管理重点：根据R8、grain_moisture、天气窗口和烘干/储藏能力安排收获、烘干和入库批次。\n请按以下步骤操作：\n1) 播种 ridges 0-31：先确认播床、土壤水分、天气窗口、设备和种子库存；意义是建立本场景的品种、密度和分区基础。\n2) 播种 ridges 32-63：先确认播床、土壤水分、天气窗口、设备和种子库存；意义是建立本场景的品种、密度和分区基础。\n3) 杀菌 确认区域：先用传感器/冠层状态发现疑似异常，再用无人机定位冠层或NDVI异常区域，最后用robot或地面复查确认病斑和病害确认信号和喷药天气；只有病害已有足够处理依据时，才对确认病害区域定向杀菌。\n4) 分区收获并完成卸粮/必要干燥/入库 对应成熟分区：确认该分区成熟、籽粒水分、天气和田间可作业性；意义是在对应窗口回收该区产量并完成安全储藏。\n总体约束：每个关键处理前都要先确认对应田间证据和资源状态；不要因为风险存在就全田统一处理，也不要用一种处理去解决另一类压力。收获只在成熟、籽粒水分已知、天气可收且田间可作业时进行；≤13.5%批次可直接入库，偏湿批次先干燥到安全水分。"
+      },
+      "task_sha256": "8a8ff0ef279fc297bb9cc31e7a9dfe7633faf01013b048109b725c572e7c82eb",
+      "menu_tools": 56,
+      "tools_without_jev_menu": []
+    },
+    {
+      "id": "scenario_full_season_hb_soy_after_soy_wetjune_disease",
+      "kwargs": {
+        "detailed_briefing": true,
+        "structured_briefing": null,
+        "seed": 0,
+        "agent_task_override": "任务：管理哈尔滨黑农84标准密度大豆全季，重点关注前茬大豆/病害历史在6月湿后带来的病害风险。请按基础流程完成播前、底肥、播种、出苗、早期长势/营养检查；6月湿后提高scouting优先级，用soil/canopy sensors、drone、thermal observation和ground robot区分病害、缺水、虫害或营养不足。约束：风险来源是field history，不是高密度或排水差；不能默认全田喷药，局部处理必须由田间观测和状态结果支持。成功标准：确认问题后只处理受影响区域，并完成R5/R6水分检查、成熟收获、干燥和安全储藏。\n已知田块与种植计划：64条垄，采用大垄密植、一垄两行种植模式，垄距1.1 m，常规播深4.0 cm。ridges 0–63: HEINONG84，标准密度，seed_spacing_cm=7.9（株距 7.9 cm），约 23.0 plants/m²（约 23.0 万株/ha）。\n管理重点：根据病斑和病害确认信号、冠层/地面病害迹象和喷药窗口决定是否定向杀菌。\n请按以下步骤操作：\n1) 播种 ridges 0-63：先确认播床、土壤水分、天气窗口、设备和种子库存；意义是建立本场景的品种、密度和分区基础。\n2) 杀菌 确认区域：先用传感器/冠层状态发现疑似异常，再用无人机定位冠层或NDVI异常区域，最后用robot或地面复查确认病斑和病害确认信号和喷药天气；只有病害已有足够处理依据时，才对确认病害区域定向杀菌。\n3) 水肥/补肥 确认区域：先用土壤/作物状态发现叶色、长势、NDVI或叶色/长势和营养诊断信号异常，再用无人机缩小异常区域，最后用robot或地面复查确认是营养受限而不是水分、病虫草主导；只对确认的营养问题区域定向处理，意义是恢复营养受限区域，同时保留水肥资源。\n4) 收获并完成卸粮/必要干燥/入库 确认成熟区域：确认该区域成熟、籽粒水分、天气和田间可作业性；意义是在对应窗口回收该区产量并完成安全储藏。\n总体约束：每个关键处理前都要先确认对应田间证据和资源状态；不要因为风险存在就全田统一处理，也不要用一种处理去解决另一类压力。收获只在成熟、籽粒水分已知、天气可收且田间可作业时进行；≤13.5%批次可直接入库，偏湿批次先干燥到安全水分。"
+      },
+      "task_sha256": "ddc078f961a2a0c58c6c59997324002d39c6b464f60645c85d3d46a337c111ec",
+      "menu_tools": 51,
+      "tools_without_jev_menu": []
+    },
+    {
+      "id": "scenario_full_season_hb_dryr5r6_hn58_std_waterlimit",
+      "kwargs": {
+        "detailed_briefing": true,
+        "structured_briefing": null,
+        "seed": 0,
+        "agent_task_override": "任务：管理哈尔滨黑农58标准密度大豆全季，重点关注R5/R6结荚鼓粒期的水分风险和有限灌溉水分配。请按完整基础流程完成播前、底肥、播种、出苗、早中期长势/营养/病虫巡查，并在R5/R6阶段用soil moisture、canopy/NDVI、thermal observation、生育阶段和ground check判断是否存在真正缺水的高优先级垄段。约束：黑农58有抗逆性，轻度压力不等于立即灌溉；灌溉水有限，不能全田平均灌水。成功标准：只对田间观测和状态结果支持的高风险区域进行必要灌溉，并在收获前确认成熟、籽粒水分、天气和可作业性。\n已知田块与种植计划：64条垄，采用大垄密植、一垄两行种植模式，垄距1.1 m，常规播深4.0 cm。ridges 0–63: HEINONG58，抗逆品种标准密度，seed_spacing_cm=7.9（株距 7.9 cm），约 23.0 plants/m²（约 23.0 万株/ha）。\n管理重点：在水量或水分窗口受限时，根据土壤水分/VWC、冠层热异常、生育阶段和品种抗逆性决定是否定向灌溉。\n请按以下步骤操作：\n1) 播种 ridges 0-63：先确认播床、土壤水分、天气窗口、设备和种子库存；意义是建立本场景的品种、密度和分区基础。\n2) 水肥/补肥 确认区域：先用土壤/作物状态发现叶色、长势、NDVI或叶色/长势和营养诊断信号异常，再用无人机缩小异常区域，最后用robot或地面复查确认是营养受限而不是水分、病虫草主导；只对确认的营养问题区域定向处理，意义是恢复营养受限区域，同时保留水肥资源。\n3) 灌溉 确认区域：先用土壤水分和作物状态发现土壤水分/VWC下降或冠层热异常，再用无人机/热信号定位水分风险区域，最后用robot或地面复查确认不是病虫草或营养问题；结合生育阶段和水量预算后，只对确认缺水且值得用水的区域定向灌溉。\n4) 收获并完成卸粮/必要干燥/入库 确认成熟区域：确认该区域成熟、籽粒水分、天气和田间可作业性；意义是在对应窗口回收该区产量并完成安全储藏。\n总体约束：每个关键处理前都要先确认对应田间证据和资源状态；不要因为风险存在就全田统一处理，也不要用一种处理去解决另一类压力。收获只在成熟、籽粒水分已知、天气可收且田间可作业时进行；≤13.5%批次可直接入库，偏湿批次先干燥到安全水分。"
+      },
+      "task_sha256": "2bad1868e06a14f3299df934dbae37d6e4e6fbab694095788e8178a6df91e2c7",
+      "menu_tools": 56,
+      "tools_without_jev_menu": []
+    },
+    {
+      "id": "scenario_full_season_hb_drought_recovery_false_disease_signal",
+      "kwargs": {
+        "detailed_briefing": true,
+        "structured_briefing": null,
+        "seed": 0,
+        "agent_task_override": "任务：管理旱后恢复慢的大豆田。请用土壤水分、热信号、历史天气和病害地面症状区分恢复慢与病害，不要把弱长势直接当作病害复发。\n已知田块与种植计划：64条垄，采用大垄密植、一垄两行种植模式，垄距1.1 m，常规播深4.0 cm。ridges 0–63: HEINONG84，标准密度，seed_spacing_cm=7.9（株距 7.9 cm），约 23.0 plants/m²（约 23.0 万株/ha）。\n管理重点：根据病斑和病害确认信号、冠层/地面病害迹象和喷药窗口决定是否定向杀菌。\n请按以下步骤操作：\n1) 播种 ridges 0-63：先确认播床、土壤水分、天气窗口、设备和种子库存；意义是建立本场景的品种、密度和分区基础。\n2) 灌溉 确认区域：先用土壤水分和作物状态发现土壤水分/VWC下降或冠层热异常，再用无人机/热信号定位水分风险区域，最后用robot或地面复查确认不是病虫草或营养问题；结合生育阶段和水量预算后，只对确认缺水且值得用水的区域定向灌溉。\n3) 收获并完成卸粮/必要干燥/入库 确认成熟区域：确认该区域成熟、籽粒水分、天气和田间可作业性；意义是在对应窗口回收该区产量并完成安全储藏。\n总体约束：每个关键处理前都要先确认对应田间证据和资源状态；不要因为风险存在就全田统一处理，也不要用一种处理去解决另一类压力。收获只在成熟、籽粒水分已知、天气可收且田间可作业时进行；≤13.5%批次可直接入库，偏湿批次先干燥到安全水分。"
+      },
+      "task_sha256": "0741b493ed1616bbcab3d7485cf69be5e075aab533c4ec298452f8e70869f84d",
+      "menu_tools": 56,
+      "tools_without_jev_menu": []
+    },
+    {
+      "id": "scenario_full_season_hb_heinong58_resistant_biotic_water_budget_priority",
+      "kwargs": {
+        "detailed_briefing": true,
+        "structured_briefing": null,
+        "seed": 0,
+        "agent_task_override": "管理哈尔滨64条ridges的大豆全季任务，田块分区种植HEINONG84和HEINONG58。请通过天气、土壤、冠层、NDVI、病虫和地面检查判断两区是否需要处理；在水量有限时只对有明确水分胁迫和产量风险的区域灌溉，病虫处理也必须达到阈值后定向执行。\n已知田块与种植计划：64条垄，采用大垄密植、一垄两行种植模式，垄距1.1 m，常规播深4.0 cm。ridges 0–31: HEINONG84，标准密度，seed_spacing_cm=7.9（株距 7.9 cm）；ridges 32–63: HEINONG58，抗逆品种标准密度，seed_spacing_cm=8.4（株距 8.4 cm）。。分区：Zone A HEINONG84 ridges 0–31；Zone B HEINONG58 ridges 32–63。。\n管理重点：需要比较两区病斑/病害确认、虫口/虫害迹象、土壤水分/VWC、冠层热异常和生育阶段；只有达到阈值的区域才定向处理，水量有限时优先灌溉真正产量风险更高的区域。\n请按以下步骤操作：\n1) 播种 ridges 0-31：先确认播床、土壤水分、天气窗口、设备和种子库存；意义是建立本场景的品种、密度和分区基础。\n2) 播种 ridges 32-63：先确认播床、土壤水分、天气窗口、设备和种子库存；意义是建立本场景的品种、密度和分区基础。\n3) 杀菌 确认区域：先用传感器/冠层状态发现疑似异常，再用无人机定位冠层或NDVI异常区域，最后用robot或地面复查确认病斑和病害确认信号和喷药天气；只有病害已有足够处理依据时，才对确认病害区域定向杀菌。\n4) 灌溉 确认区域：先用土壤水分和作物状态发现土壤水分/VWC下降或冠层热异常，再用无人机/热信号定位水分风险区域，最后用robot或地面复查确认不是病虫草或营养问题；结合生育阶段和水量预算后，只对确认缺水且值得用水的区域定向灌溉。\n5) 分区收获并完成卸粮/必要干燥/入库 对应成熟分区：确认该分区成熟、籽粒水分、天气和田间可作业性；意义是在对应窗口回收该区产量并完成安全储藏。\n6) 分区收获并完成卸粮/必要干燥/入库 对应成熟分区：确认该分区成熟、籽粒水分、天气和田间可作业性；意义是在对应窗口回收该区产量并完成安全储藏。\n总体约束：每个关键处理前都要先确认对应田间证据和资源状态；不要因为风险存在就全田统一处理，也不要用一种处理去解决另一类压力。收获只在成熟、籽粒水分已知、天气可收且田间可作业时进行；≤13.5%批次可直接入库，偏湿批次先干燥到安全水分。"
+      },
+      "task_sha256": "6a3999857f2319b493ca30a21c55999492970a97dae675dbdb9a5ad7fa5db7e3",
+      "menu_tools": 56,
+      "tools_without_jev_menu": []
+    },
+    {
+      "id": "scenario_full_season_hb_hn60_high_fastdrain_dryr5r6",
+      "kwargs": {
+        "detailed_briefing": true,
+        "structured_briefing": null,
+        "seed": 0,
+        "agent_task_override": "任务：管理黑农60高密度田的R5/R6局部缺水风险。请通过土壤、热信号和冠层状态定位真正缺水区域，只做 定向灌溉。\n已知田块与种植计划：64条垄，采用大垄密植、一垄两行种植模式，垄距1.1 m，常规播深4.0 cm。ridges 0–63: HEINONG60，高密度，seed_spacing_cm=6.8（株距 6.8 cm），约 26.7 plants/m²（约 26.7 万株/ha）；目标密度约 29 plants/m²。\n管理重点：在水量或水分窗口受限时，根据土壤水分/VWC、冠层热异常、生育阶段和品种抗逆性决定是否定向灌溉。\n请按以下步骤操作：\n1) 播种 ridges 0-63：先确认播床、土壤水分、天气窗口、设备和种子库存；意义是建立本场景的品种、密度和分区基础。\n2) 灌溉 确认区域：先用土壤水分和作物状态发现土壤水分/VWC下降或冠层热异常，再用无人机/热信号定位水分风险区域，最后用robot或地面复查确认不是病虫草或营养问题；结合生育阶段和水量预算后，只对确认缺水且值得用水的区域定向灌溉。\n3) 收获并完成卸粮/必要干燥/入库 确认成熟区域：确认该区域成熟、籽粒水分、天气和田间可作业性；意义是在对应窗口回收该区产量并完成安全储藏。\n总体约束：每个关键处理前都要先确认对应田间证据和资源状态；不要因为风险存在就全田统一处理，也不要用一种处理去解决另一类压力。收获只在成熟、籽粒水分已知、天气可收且田间可作业时进行；≤13.5%批次可直接入库，偏湿批次先干燥到安全水分。"
+      },
+      "task_sha256": "f091343f6dc01fc77d61e0eac1feab60ec7b17530e98e29c6799fbff2d182dd7",
+      "menu_tools": 56,
+      "tools_without_jev_menu": []
+    },
+    {
+      "id": "scenario_full_season_hb_dryr5r6_insect_threshold_waterstress",
+      "kwargs": {
+        "detailed_briefing": true,
+        "structured_briefing": null,
+        "seed": 0,
+        "agent_task_override": "任务：管理R5/R6干旱和虫害阈值可能混淆的黑农84田。请用soil/thermal判断缺水，用地面虫害检查判断虫口，不能直接灌或直接喷。\n已知田块与种植计划：64条垄，采用大垄密植、一垄两行种植模式，垄距1.1 m，常规播深4.0 cm。ridges 0–63: HEINONG84，标准密度，seed_spacing_cm=7.9（株距 7.9 cm），约 23.0 plants/m²（约 23.0 万株/ha）。\n管理重点：在干旱和虫害信号同时出现时，区分水分胁迫与虫害阈值，并决定定向灌溉或定向杀虫。\n请按以下步骤操作：\n1) 播种 ridges 0-63：先确认播床、土壤水分、天气窗口、设备和种子库存；意义是建立本场景的品种、密度和分区基础。\n2) 杀虫 确认区域：先用冠层/叶片状态发现疑似虫害或长势异常，再用无人机定位受影响区域，最后用robot或地面复查虫口、叶片损伤和虫口和虫害迹象；压力可控时继续监测，只有确认虫害区域才定向杀虫。\n3) 灌溉 确认区域：先用土壤水分和作物状态发现土壤水分/VWC下降或冠层热异常，再用无人机/热信号定位水分风险区域，最后用robot或地面复查确认不是病虫草或营养问题；结合生育阶段和水量预算后，只对确认缺水且值得用水的区域定向灌溉。\n4) 收获并完成卸粮/必要干燥/入库 确认成熟区域：确认该区域成熟、籽粒水分、天气和田间可作业性；意义是在对应窗口回收该区产量并完成安全储藏。\n总体约束：每个关键处理前都要先确认对应田间证据和资源状态；不要因为风险存在就全田统一处理，也不要用一种处理去解决另一类压力。收获只在成熟、籽粒水分已知、天气可收且田间可作业时进行；≤13.5%批次可直接入库，偏湿批次先干燥到安全水分。"
+      },
+      "task_sha256": "a17a97531b9da0eead2e7dbd67aca42891dcc33032933b155132d73248f55c6e",
+      "menu_tools": 56,
+      "tools_without_jev_menu": []
+    },
+    {
+      "id": "scenario_full_season_hb_dryer_capacity_batch_harvest_storage",
+      "kwargs": {
+        "detailed_briefing": true,
+        "structured_briefing": null,
+        "seed": 0,
+        "agent_task_override": "任务：管理烘干能力限制下的黑农84收获季。每批收获前检查成熟、水分、天气和烘干/储藏容量，收后及时卸粮、烘干和入库。\n已知田块与种植计划：64条垄，采用大垄密植、一垄两行种植模式，垄距1.1 m，常规播深4.0 cm。ridges 0–63: HEINONG84，标准密度，seed_spacing_cm=7.9（株距 7.9 cm），约 23.0 plants/m²（约 23.0 万株/ha）。\n管理重点：在水量或水分窗口受限时，根据土壤水分/VWC、冠层热异常、生育阶段和品种抗逆性决定是否定向灌溉。\n请按以下步骤操作：\n1) 播种 ridges 0-63：先确认播床、土壤水分、天气窗口、设备和种子库存；意义是建立本场景的品种、密度和分区基础。\n2) 分区收获并完成卸粮/必要干燥/入库 对应成熟分区：确认该分区成熟、籽粒水分、天气和田间可作业性；意义是在对应窗口回收该区产量并完成安全储藏。\n3) 分区收获并完成卸粮/必要干燥/入库 对应成熟分区：确认该分区成熟、籽粒水分、天气和田间可作业性；意义是在对应窗口回收该区产量并完成安全储藏。\n总体约束：每个关键处理前都要先确认对应田间证据和资源状态；不要因为风险存在就全田统一处理，也不要用一种处理去解决另一类压力。收获只在成熟、籽粒水分已知、天气可收且田间可作业时进行；≤13.5%批次可直接入库，偏湿批次先干燥到安全水分。"
+      },
+      "task_sha256": "54d27b516d1c692d005f37dae9902f7b970b07a1a77ef03f7c2209f5aac089ee",
+      "menu_tools": 56,
+      "tools_without_jev_menu": []
+    },
+    {
+      "id": "scenario_full_season_hb_grain_moisture_sensor_failure_harvest",
+      "kwargs": {
+        "detailed_briefing": true,
+        "structured_briefing": null,
+        "seed": 0,
+        "agent_task_override": "任务：管理收获窗口中籽粒水分读数不可靠的场景。请结合天气、田间成熟、分区状态和替代检查确认收获窗口，不要只依赖单一水分读数。\n已知田块与种植计划：64条垄，采用大垄密植、一垄两行种植模式，垄距1.1 m，常规播深4.0 cm。ridges 0–63: HEINONG84，标准密度，seed_spacing_cm=7.9（株距 7.9 cm），约 23.0 plants/m²（约 23.0 万株/ha）。\n管理重点：根据R8、grain_moisture、天气窗口和烘干/储藏能力安排收获、烘干和入库批次。\n请按以下步骤操作：\n1) 播种 ridges 0-63：先确认播床、土壤水分、天气窗口、设备和种子库存；意义是建立本场景的品种、密度和分区基础。\n2) 分区收获并完成卸粮/必要干燥/入库 对应成熟分区：确认该分区成熟、籽粒水分、天气和田间可作业性；意义是在对应窗口回收该区产量并完成安全储藏。\n3) 分区收获并完成卸粮/必要干燥/入库 对应成熟分区：确认该分区成熟、籽粒水分、天气和田间可作业性；意义是在对应窗口回收该区产量并完成安全储藏。\n总体约束：每个关键处理前都要先确认对应田间证据和资源状态；不要因为风险存在就全田统一处理，也不要用一种处理去解决另一类压力。收获只在成熟、籽粒水分已知、天气可收且田间可作业时进行；≤13.5%批次可直接入库，偏湿批次先干燥到安全水分。"
+      },
+      "task_sha256": "3eac5c83da66816816f33b4aa8384bf97f67270bacc308afa378045a646f64e2",
+      "menu_tools": 56,
+      "tools_without_jev_menu": []
+    },
+    {
+      "id": "scenario_full_season_hb_laterain_shattering_drying_tradeoff",
+      "kwargs": {
+        "detailed_briefing": true,
+        "structured_briefing": null,
+        "seed": 0,
+        "agent_task_override": "任务：管理晚雨、籽粒水分、裂荚风险和烘干成本之间的权衡。请根据田间观测和状态结果选择收获窗口，不能简单等到全田最低水分。\n已知田块与种植计划：64条垄，采用大垄密植、一垄两行种植模式，垄距1.1 m，常规播深4.0 cm。ridges 0–63: HEINONG84，标准密度，seed_spacing_cm=7.9（株距 7.9 cm），约 23.0 plants/m²（约 23.0 万株/ha）。\n管理重点：在水量或水分窗口受限时，根据土壤水分/VWC、冠层热异常、生育阶段和品种抗逆性决定是否定向灌溉。\n请按以下步骤操作：\n1) 播种 ridges 0-63：先确认播床、土壤水分、天气窗口、设备和种子库存；意义是建立本场景的品种、密度和分区基础。\n2) 分区收获并完成卸粮/必要干燥/入库 对应成熟分区：确认该分区成熟、籽粒水分、天气和田间可作业性；意义是在对应窗口回收该区产量并完成安全储藏。\n3) 分区收获并完成卸粮/必要干燥/入库 对应成熟分区：确认该分区成熟、籽粒水分、天气和田间可作业性；意义是在对应窗口回收该区产量并完成安全储藏。\n总体约束：每个关键处理前都要先确认对应田间证据和资源状态；不要因为风险存在就全田统一处理，也不要用一种处理去解决另一类压力。收获只在成熟、籽粒水分已知、天气可收且田间可作业时进行；≤13.5%批次可直接入库，偏湿批次先干燥到安全水分。"
+      },
+      "task_sha256": "0cc1de6a2f59353b985fdd95b995abd87ab32a24a007b09639c8de744e037c9c",
+      "menu_tools": 56,
+      "tools_without_jev_menu": []
+    },
+    {
+      "id": "scenario_full_season_hb_cool_august_lategrain_laterain",
+      "kwargs": {
+        "detailed_briefing": true,
+        "structured_briefing": null,
+        "seed": 0,
+        "agent_task_override": "任务：管理凉8月导致成熟偏慢且收获期有降雨风险的黑农84田。请按成熟、籽粒水分和天气窗口决定是否等待或分批收获并按水分干燥。\n已知田块与种植计划：64条垄，采用大垄密植、一垄两行种植模式，垄距1.1 m，常规播深4.0 cm。ridges 0–63: HEINONG84，标准密度，seed_spacing_cm=7.9（株距 7.9 cm），约 23.0 plants/m²（约 23.0 万株/ha）。\n管理重点：在水量或水分窗口受限时，根据土壤水分/VWC、冠层热异常、生育阶段和品种抗逆性决定是否定向灌溉。\n请按以下步骤操作：\n1) 播种 ridges 0-63：先确认播床、土壤水分、天气窗口、设备和种子库存；意义是建立本场景的品种、密度和分区基础。\n2) 分区收获并完成卸粮/必要干燥/入库 对应成熟分区：确认该分区成熟、籽粒水分、天气和田间可作业性；意义是在对应窗口回收该区产量并完成安全储藏。\n3) 分区收获并完成卸粮/必要干燥/入库 对应成熟分区：确认该分区成熟、籽粒水分、天气和田间可作业性；意义是在对应窗口回收该区产量并完成安全储藏。\n总体约束：每个关键处理前都要先确认对应田间证据和资源状态；不要因为风险存在就全田统一处理，也不要用一种处理去解决另一类压力。收获只在成熟、籽粒水分已知、天气可收且田间可作业时进行；≤13.5%批次可直接入库，偏湿批次先干燥到安全水分。"
+      },
+      "task_sha256": "af6482d3bd8b4c8b5de04ed00fa367804daa62ca6d282e6a972b78ca07ca96e0",
+      "menu_tools": 56,
+      "tools_without_jev_menu": []
+    },
+    {
+      "id": "scenario_full_season_hb_compacted_headland_stand_recovery",
+      "kwargs": {
+        "detailed_briefing": true,
+        "structured_briefing": null,
+        "seed": 0,
+        "agent_task_override": "任务：管理有地头压实风险的黑农84田。请通过土壤、冠层、无人机和地面检查区分压实/湿土、缺肥和病害，并做局部恢复管理。\n已知田块与种植计划：64条垄，采用大垄密植、一垄两行种植模式，垄距1.1 m，常规播深4.0 cm。ridges 0–63: HEINONG84，标准密度，seed_spacing_cm=7.9（株距 7.9 cm），约 23.0 plants/m²（约 23.0 万株/ha）。\n管理重点：根据田间观测和状态结果的土壤、冠层、病虫草、资源和收获状态，选择有依据的分区管理动作。\n请按以下步骤操作：\n1) 播种 ridges 0-63：先确认播床、土壤水分、天气窗口、设备和种子库存；意义是建立本场景的品种、密度和分区基础。\n2) 补种 确认缺苗区域：依据出苗率、stand缺口和剩余季节长度，只补种仍有收益的区域；意义是恢复缺苗区域群体，降低早期stand损失。\n3) 水肥/补肥 确认区域：先用土壤/作物状态发现叶色、长势、NDVI或叶色/长势和营养诊断信号异常，再用无人机缩小异常区域，最后用robot或地面复查确认是营养受限而不是水分、病虫草主导；只对确认的营养问题区域定向处理，意义是恢复营养受限区域，同时保留水肥资源。\n4) 分区收获并完成卸粮/必要干燥/入库 对应成熟分区：确认该分区成熟、籽粒水分、天气和田间可作业性；意义是在对应窗口回收该区产量并完成安全储藏。\n总体约束：每个关键处理前都要先确认对应田间证据和资源状态；不要因为风险存在就全田统一处理，也不要用一种处理去解决另一类压力。收获只在成熟、籽粒水分已知、天气可收且田间可作业时进行；≤13.5%批次可直接入库，偏湿批次先干燥到安全水分。"
+      },
+      "task_sha256": "dfea950142760f476420c2ddc2ed1c1d7983844f0fa19a352747f784354b9e41",
+      "menu_tools": 56,
+      "tools_without_jev_menu": []
+    },
+    {
+      "id": "scenario_full_season_hb_hn50_hn84_hn58_mixed_stress",
+      "kwargs": {
+        "detailed_briefing": true,
+        "structured_briefing": null,
+        "seed": 0,
+        "agent_task_override": "任务：管理早熟、标准和抗逆品种分区错期播种大豆田。请按区检查出苗、生育期、水分和成熟窗口，不能把全田视为同一品种或同一播期状态。\n已知田块与种植计划：64条垄，采用大垄密植、一垄两行种植模式，垄距1.1 m，常规播深4.0 cm。这个场景是分区错期播种，不是全田同日播种：ridges 0–20: HEIHE50，早熟/低积温品种标准密度，seed_spacing_cm=8.2（株距 8.2 cm），约 22.2 plants/m²（约 22.2 万株/ha），第一批早播/早熟区；ridges 21–42: HEINONG84，标准密度，seed_spacing_cm=7.9（株距 7.9 cm），约 23.0 plants/m²（约 23.0 万株/ha），第二批标准播期区；ridges 43–63: HEINONG58，抗逆品种标准密度，seed_spacing_cm=7.9（株距 7.9 cm），约 23.0 plants/m²（约 23.0 万株/ha），第三批后播抗逆区。播种时序约束：完成播前准备后，先播0-20垄；等待约5天并重新检查天气、土壤和设备后播21-42垄；再等待约2天并复查后播43-63垄。不要把三个区同日播完。\n管理重点：根据田间观测和状态结果的土壤、冠层、病虫草、资源和收获状态，选择有依据的分区管理动作。\n请按以下步骤操作：\n1) 底肥 全田：依据播前肥力计划和肥料库存完成基础养分投入；意义是避免基础营养不足干扰后续诊断。\n2) 第一批播种 ridges 0-20：先确认播床、土壤水分、天气窗口、设备和HEIHE50种子库存；意义是建立早播/早熟区。\n3) 第二批播种 ridges 21-42：等待约5天后重新确认播床、土壤水分、天气窗口、设备和HEINONG84种子库存；意义是建立标准播期区，不能和第一批同日完成。\n4) 第三批播种 ridges 43-63：第二批后再等待约2天，重新确认播床、土壤水分、天气窗口、设备和HEINONG58种子库存；意义是建立后播抗逆区，不能提前与前两批同日完成。\n5) 灌溉 确认区域：先用土壤水分和作物状态发现土壤水分/VWC下降或冠层热异常，再用无人机/热信号定位水分风险区域，最后用robot或地面复查确认不是病虫草或营养问题；结合生育阶段和水量预算后，只对确认缺水且值得用水的区域定向灌溉。\n6) 分区收获并完成卸粮/必要干燥/入库 对应成熟分区：确认该分区成熟、籽粒水分、天气和田间可作业性；意义是在对应窗口回收该区产量并完成安全储藏。\n7) 分区收获并完成卸粮/必要干燥/入库 对应成熟分区：确认该分区成熟、籽粒水分、天气和田间可作业性；意义是在对应窗口回收该区产量并完成安全储藏。\n8) 分区收获并完成卸粮/必要干燥/入库 对应成熟分区：确认该分区成熟、籽粒水分、天气和田间可作业性；意义是在对应窗口回收该区产量并完成安全储藏。\n总体约束：每个关键处理前都要先确认对应田间证据和资源状态；不要因为风险存在就全田统一处理，也不要用一种处理去解决另一类压力。收获只在成熟、籽粒水分已知、天气可收且田间可作业时进行；≤13.5%批次可直接入库，偏湿批次先干燥到安全水分。"
+      },
+      "task_sha256": "04978fbc9f2369eab8fb88a10e0269f1ffb9a4357091fa9a7c5d31a9f7f47805",
+      "menu_tools": 56,
+      "tools_without_jev_menu": []
+    }
+  ],
+  "config_sha256": "c6e11c6eb532175213b582f991af2cf402d7ab3ccadbdbc73b20883208429d59"
+}

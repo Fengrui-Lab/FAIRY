@@ -1,0 +1,8 @@
+{
+  "source": "../deepseek_jev_four_baselines_v2",
+  "source_commit": "af94f11593813c6c429c5cbc59a5d9697a55033a",
+  "selection": "repeat == 1 for all 20 scenarios, irrespective of outcomes",
+  "matched_protocol": true,
+  "new_code_commit": "73f621b42098e5a9a593842d9a9498b8174ce132",
+  "note": "Only Jev transport and runner repeat defaults changed; LLM-only implementation unchanged."
+}

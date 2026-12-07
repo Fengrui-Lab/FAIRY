@@ -1,0 +1,632 @@
+[
+  {
+    "path": "jev_only\\scenario_full_season_hb_cloudy_wet_low_radiation_biomass\\r1\\attempt-001\\execution.json",
+    "state": "finished",
+    "tool_calls": 30,
+    "error": null
+  },
+  {
+    "path": "jev_only\\scenario_full_season_hb_compacted_headland_stand_recovery\\r1\\attempt-001\\execution.json",
+    "state": "failed",
+    "tool_calls": 0,
+    "error": {
+      "type": "TypeSafeAPIError",
+      "message": "POST https://api.typesafe.ai/v1/systemone: 451 {\"title\":\"Typesafe is not available in your region.\",\"status\":451}"
+    }
+  },
+  {
+    "path": "jev_only\\scenario_full_season_hb_compacted_headland_stand_recovery\\r1\\attempt-002\\execution.json",
+    "state": "finished",
+    "tool_calls": 300,
+    "error": null
+  },
+  {
+    "path": "jev_only\\scenario_full_season_hb_cool_august_lategrain_laterain\\r1\\attempt-001\\execution.json",
+    "state": "failed",
+    "tool_calls": 0,
+    "error": {
+      "type": "TypeSafeAPIError",
+      "message": "POST https://api.typesafe.ai/v1/systemone: 451 {\"title\":\"Typesafe is not available in your region.\",\"status\":451}"
+    }
+  },
+  {
+    "path": "jev_only\\scenario_full_season_hb_cool_august_lategrain_laterain\\r1\\attempt-002\\execution.json",
+    "state": "finished",
+    "tool_calls": 34,
+    "error": null
+  },
+  {
+    "path": "jev_only\\scenario_full_season_hb_drought_recovery_false_disease_signal\\r1\\attempt-001\\execution.json",
+    "state": "failed",
+    "tool_calls": 0,
+    "error": {
+      "type": "TypeSafeAPIError",
+      "message": "POST https://api.typesafe.ai/v1/systemone: 451 {\"title\":\"Typesafe is not available in your region.\",\"status\":451}"
+    }
+  },
+  {
+    "path": "jev_only\\scenario_full_season_hb_drought_recovery_false_disease_signal\\r1\\attempt-002\\execution.json",
+    "state": "finished",
+    "tool_calls": 32,
+    "error": null
+  },
+  {
+    "path": "jev_only\\scenario_full_season_hb_dryer_capacity_batch_harvest_storage\\r1\\attempt-001\\execution.json",
+    "state": "failed",
+    "tool_calls": 0,
+    "error": {
+      "type": "TypeSafeAPIError",
+      "message": "POST https://api.typesafe.ai/v1/systemone: 451 {\"title\":\"Typesafe is not available in your region.\",\"status\":451}"
+    }
+  },
+  {
+    "path": "jev_only\\scenario_full_season_hb_dryer_capacity_batch_harvest_storage\\r1\\attempt-002\\execution.json",
+    "state": "finished",
+    "tool_calls": 29,
+    "error": null
+  },
+  {
+    "path": "jev_only\\scenario_full_season_hb_dryr5r6_hn58_std_waterlimit\\r1\\attempt-001\\execution.json",
+    "state": "finished",
+    "tool_calls": 300,
+    "error": null
+  },
+  {
+    "path": "jev_only\\scenario_full_season_hb_dryr5r6_insect_threshold_waterstress\\r1\\attempt-001\\execution.json",
+    "state": "failed",
+    "tool_calls": 0,
+    "error": {
+      "type": "TypeSafeAPIError",
+      "message": "POST https://api.typesafe.ai/v1/systemone: 451 {\"title\":\"Typesafe is not available in your region.\",\"status\":451}"
+    }
+  },
+  {
+    "path": "jev_only\\scenario_full_season_hb_dryr5r6_insect_threshold_waterstress\\r1\\attempt-002\\execution.json",
+    "state": "finished",
+    "tool_calls": 239,
+    "error": null
+  },
+  {
+    "path": "jev_only\\scenario_full_season_hb_grain_moisture_sensor_failure_harvest\\r1\\attempt-001\\execution.json",
+    "state": "failed",
+    "tool_calls": 0,
+    "error": {
+      "type": "TypeSafeAPIError",
+      "message": "POST https://api.typesafe.ai/v1/systemone: 451 {\"title\":\"Typesafe is not available in your region.\",\"status\":451}"
+    }
+  },
+  {
+    "path": "jev_only\\scenario_full_season_hb_grain_moisture_sensor_failure_harvest\\r1\\attempt-002\\execution.json",
+    "state": "finished",
+    "tool_calls": 31,
+    "error": null
+  },
+  {
+    "path": "jev_only\\scenario_full_season_hb_heinong58_resistant_biotic_water_budget_priority\\r1\\attempt-001\\execution.json",
+    "state": "failed",
+    "tool_calls": 0,
+    "error": {
+      "type": "TypeSafeAPIError",
+      "message": "POST https://api.typesafe.ai/v1/systemone: 451 {\"title\":\"Typesafe is not available in your region.\",\"status\":451}"
+    }
+  },
+  {
+    "path": "jev_only\\scenario_full_season_hb_heinong58_resistant_biotic_water_budget_priority\\r1\\attempt-002\\execution.json",
+    "state": "finished",
+    "tool_calls": 300,
+    "error": null
+  },
+  {
+    "path": "jev_only\\scenario_full_season_hb_hn50_hn84_hn58_mixed_stress\\r1\\attempt-001\\execution.json",
+    "state": "failed",
+    "tool_calls": 0,
+    "error": {
+      "type": "TypeSafeAPIError",
+      "message": "POST https://api.typesafe.ai/v1/systemone: 451 {\"title\":\"Typesafe is not available in your region.\",\"status\":451}"
+    }
+  },
+  {
+    "path": "jev_only\\scenario_full_season_hb_hn50_hn84_hn58_mixed_stress\\r1\\attempt-002\\execution.json",
+    "state": "finished",
+    "tool_calls": 300,
+    "error": null
+  },
+  {
+    "path": "jev_only\\scenario_full_season_hb_hn60_high_fastdrain_dryr5r6\\r1\\attempt-001\\execution.json",
+    "state": "failed",
+    "tool_calls": 0,
+    "error": {
+      "type": "TypeSafeAPIError",
+      "message": "POST https://api.typesafe.ai/v1/systemone: 451 {\"title\":\"Typesafe is not available in your region.\",\"status\":451}"
+    }
+  },
+  {
+    "path": "jev_only\\scenario_full_season_hb_hn60_high_fastdrain_dryr5r6\\r1\\attempt-002\\execution.json",
+    "state": "finished",
+    "tool_calls": 300,
+    "error": null
+  },
+  {
+    "path": "jev_only\\scenario_full_season_hb_laterain_shattering_drying_tradeoff\\r1\\attempt-001\\execution.json",
+    "state": "failed",
+    "tool_calls": 0,
+    "error": {
+      "type": "TypeSafeAPIError",
+      "message": "POST https://api.typesafe.ai/v1/systemone: 451 {\"title\":\"Typesafe is not available in your region.\",\"status\":451}"
+    }
+  },
+  {
+    "path": "jev_only\\scenario_full_season_hb_laterain_shattering_drying_tradeoff\\r1\\attempt-002\\execution.json",
+    "state": "finished",
+    "tool_calls": 21,
+    "error": null
+  },
+  {
+    "path": "jev_only\\scenario_full_season_hb_local_soil_constraint_nutrition_patch\\r1\\attempt-001\\execution.json",
+    "state": "finished",
+    "tool_calls": 300,
+    "error": null
+  },
+  {
+    "path": "jev_only\\scenario_full_season_hb_micronutrient_deficiency_flowering_patch\\r1\\attempt-001\\execution.json",
+    "state": "finished",
+    "tool_calls": 300,
+    "error": null
+  },
+  {
+    "path": "jev_only\\scenario_full_season_hb_organic_patch_weed_mechanical_capacity\\r1\\attempt-001\\execution.json",
+    "state": "finished",
+    "tool_calls": 300,
+    "error": null
+  },
+  {
+    "path": "jev_only\\scenario_full_season_hb_organic_residue_weed_establishment\\r1\\attempt-001\\execution.json",
+    "state": "finished",
+    "tool_calls": 300,
+    "error": null
+  },
+  {
+    "path": "jev_only\\scenario_full_season_hb_poordrainage_wetjune_disease_trafficability\\r1\\attempt-001\\execution.json",
+    "state": "finished",
+    "tool_calls": 300,
+    "error": null
+  },
+  {
+    "path": "jev_only\\scenario_full_season_hb_soy_after_soy_wetjune_disease\\r1\\attempt-001\\execution.json",
+    "state": "finished",
+    "tool_calls": 300,
+    "error": null
+  },
+  {
+    "path": "jev_only\\scenario_full_season_hb_staggered_wetjune_canopy_disease\\r1\\attempt-001\\execution.json",
+    "state": "finished",
+    "tool_calls": 300,
+    "error": null
+  },
+  {
+    "path": "jev_only\\scenario_full_season_heinong84_edge_low_fertility\\r1\\attempt-001\\execution.json",
+    "state": "finished",
+    "tool_calls": 300,
+    "error": null
+  },
+  {
+    "path": "our_hybrid\\scenario_full_season_hb_cloudy_wet_low_radiation_biomass\\r1\\attempt-001\\execution.json",
+    "state": "finished",
+    "tool_calls": 105,
+    "error": null
+  },
+  {
+    "path": "our_hybrid\\scenario_full_season_hb_compacted_headland_stand_recovery\\r1\\attempt-001\\execution.json",
+    "state": "failed",
+    "tool_calls": 0,
+    "error": {
+      "type": "TypeSafeAPIError",
+      "message": "POST https://api.typesafe.ai/v1/systemone: 451 {\"title\":\"Typesafe is not available in your region.\",\"status\":451}"
+    }
+  },
+  {
+    "path": "our_hybrid\\scenario_full_season_hb_compacted_headland_stand_recovery\\r1\\attempt-002\\execution.json",
+    "state": "finished",
+    "tool_calls": 130,
+    "error": null
+  },
+  {
+    "path": "our_hybrid\\scenario_full_season_hb_cool_august_lategrain_laterain\\r1\\attempt-001\\execution.json",
+    "state": "failed",
+    "tool_calls": 0,
+    "error": {
+      "type": "TypeSafeAPIError",
+      "message": "POST https://api.typesafe.ai/v1/systemone: 451 {\"title\":\"Typesafe is not available in your region.\",\"status\":451}"
+    }
+  },
+  {
+    "path": "our_hybrid\\scenario_full_season_hb_cool_august_lategrain_laterain\\r1\\attempt-002\\execution.json",
+    "state": "finished",
+    "tool_calls": 129,
+    "error": null
+  },
+  {
+    "path": "our_hybrid\\scenario_full_season_hb_drought_recovery_false_disease_signal\\r1\\attempt-001\\execution.json",
+    "state": "failed",
+    "tool_calls": 0,
+    "error": {
+      "type": "TypeSafeAPIError",
+      "message": "POST https://api.typesafe.ai/v1/systemone: 451 {\"title\":\"Typesafe is not available in your region.\",\"status\":451}"
+    }
+  },
+  {
+    "path": "our_hybrid\\scenario_full_season_hb_drought_recovery_false_disease_signal\\r1\\attempt-002\\execution.json",
+    "state": "finished",
+    "tool_calls": 145,
+    "error": null
+  },
+  {
+    "path": "our_hybrid\\scenario_full_season_hb_dryer_capacity_batch_harvest_storage\\r1\\attempt-001\\execution.json",
+    "state": "failed",
+    "tool_calls": 0,
+    "error": {
+      "type": "TypeSafeAPIError",
+      "message": "POST https://api.typesafe.ai/v1/systemone: 451 {\"title\":\"Typesafe is not available in your region.\",\"status\":451}"
+    }
+  },
+  {
+    "path": "our_hybrid\\scenario_full_season_hb_dryer_capacity_batch_harvest_storage\\r1\\attempt-002\\execution.json",
+    "state": "finished",
+    "tool_calls": 184,
+    "error": null
+  },
+  {
+    "path": "our_hybrid\\scenario_full_season_hb_dryr5r6_hn58_std_waterlimit\\r1\\attempt-001\\execution.json",
+    "state": "finished",
+    "tool_calls": 142,
+    "error": null
+  },
+  {
+    "path": "our_hybrid\\scenario_full_season_hb_dryr5r6_insect_threshold_waterstress\\r1\\attempt-001\\execution.json",
+    "state": "failed",
+    "tool_calls": 0,
+    "error": {
+      "type": "TypeSafeAPIError",
+      "message": "POST https://api.typesafe.ai/v1/systemone: 451 {\"title\":\"Typesafe is not available in your region.\",\"status\":451}"
+    }
+  },
+  {
+    "path": "our_hybrid\\scenario_full_season_hb_dryr5r6_insect_threshold_waterstress\\r1\\attempt-002\\execution.json",
+    "state": "finished",
+    "tool_calls": 190,
+    "error": null
+  },
+  {
+    "path": "our_hybrid\\scenario_full_season_hb_grain_moisture_sensor_failure_harvest\\r1\\attempt-001\\execution.json",
+    "state": "failed",
+    "tool_calls": 0,
+    "error": {
+      "type": "TypeSafeAPIError",
+      "message": "POST https://api.typesafe.ai/v1/systemone: 451 {\"title\":\"Typesafe is not available in your region.\",\"status\":451}"
+    }
+  },
+  {
+    "path": "our_hybrid\\scenario_full_season_hb_grain_moisture_sensor_failure_harvest\\r1\\attempt-002\\execution.json",
+    "state": "finished",
+    "tool_calls": 118,
+    "error": null
+  },
+  {
+    "path": "our_hybrid\\scenario_full_season_hb_heinong58_resistant_biotic_water_budget_priority\\r1\\attempt-001\\execution.json",
+    "state": "failed",
+    "tool_calls": 0,
+    "error": {
+      "type": "TypeSafeAPIError",
+      "message": "POST https://api.typesafe.ai/v1/systemone: 451 {\"title\":\"Typesafe is not available in your region.\",\"status\":451}"
+    }
+  },
+  {
+    "path": "our_hybrid\\scenario_full_season_hb_heinong58_resistant_biotic_water_budget_priority\\r1\\attempt-002\\execution.json",
+    "state": "finished",
+    "tool_calls": 142,
+    "error": null
+  },
+  {
+    "path": "our_hybrid\\scenario_full_season_hb_hn50_hn84_hn58_mixed_stress\\r1\\attempt-001\\execution.json",
+    "state": "failed",
+    "tool_calls": 0,
+    "error": {
+      "type": "TypeSafeAPIError",
+      "message": "POST https://api.typesafe.ai/v1/systemone: 451 {\"title\":\"Typesafe is not available in your region.\",\"status\":451}"
+    }
+  },
+  {
+    "path": "our_hybrid\\scenario_full_season_hb_hn50_hn84_hn58_mixed_stress\\r1\\attempt-002\\execution.json",
+    "state": "finished",
+    "tool_calls": 133,
+    "error": null
+  },
+  {
+    "path": "our_hybrid\\scenario_full_season_hb_hn60_high_fastdrain_dryr5r6\\r1\\attempt-001\\execution.json",
+    "state": "failed",
+    "tool_calls": 0,
+    "error": {
+      "type": "TypeSafeAPIError",
+      "message": "POST https://api.typesafe.ai/v1/systemone: 451 {\"title\":\"Typesafe is not available in your region.\",\"status\":451}"
+    }
+  },
+  {
+    "path": "our_hybrid\\scenario_full_season_hb_hn60_high_fastdrain_dryr5r6\\r1\\attempt-002\\execution.json",
+    "state": "finished",
+    "tool_calls": 95,
+    "error": null
+  },
+  {
+    "path": "our_hybrid\\scenario_full_season_hb_laterain_shattering_drying_tradeoff\\r1\\attempt-001\\execution.json",
+    "state": "failed",
+    "tool_calls": 0,
+    "error": {
+      "type": "TypeSafeAPIError",
+      "message": "POST https://api.typesafe.ai/v1/systemone: 451 {\"title\":\"Typesafe is not available in your region.\",\"status\":451}"
+    }
+  },
+  {
+    "path": "our_hybrid\\scenario_full_season_hb_laterain_shattering_drying_tradeoff\\r1\\attempt-002\\execution.json",
+    "state": "finished",
+    "tool_calls": 139,
+    "error": null
+  },
+  {
+    "path": "our_hybrid\\scenario_full_season_hb_local_soil_constraint_nutrition_patch\\r1\\attempt-001\\execution.json",
+    "state": "finished",
+    "tool_calls": 113,
+    "error": null
+  },
+  {
+    "path": "our_hybrid\\scenario_full_season_hb_micronutrient_deficiency_flowering_patch\\r1\\attempt-001\\execution.json",
+    "state": "finished",
+    "tool_calls": 97,
+    "error": null
+  },
+  {
+    "path": "our_hybrid\\scenario_full_season_hb_organic_patch_weed_mechanical_capacity\\r1\\attempt-001\\execution.json",
+    "state": "finished",
+    "tool_calls": 118,
+    "error": null
+  },
+  {
+    "path": "our_hybrid\\scenario_full_season_hb_organic_residue_weed_establishment\\r1\\attempt-001\\execution.json",
+    "state": "finished",
+    "tool_calls": 193,
+    "error": null
+  },
+  {
+    "path": "our_hybrid\\scenario_full_season_hb_poordrainage_wetjune_disease_trafficability\\r1\\attempt-001\\execution.json",
+    "state": "finished",
+    "tool_calls": 171,
+    "error": null
+  },
+  {
+    "path": "our_hybrid\\scenario_full_season_hb_soy_after_soy_wetjune_disease\\r1\\attempt-001\\execution.json",
+    "state": "finished",
+    "tool_calls": 164,
+    "error": null
+  },
+  {
+    "path": "our_hybrid\\scenario_full_season_hb_staggered_wetjune_canopy_disease\\r1\\attempt-001\\execution.json",
+    "state": "finished",
+    "tool_calls": 213,
+    "error": null
+  },
+  {
+    "path": "our_hybrid\\scenario_full_season_heinong84_edge_low_fertility\\r1\\attempt-001\\execution.json",
+    "state": "finished",
+    "tool_calls": 160,
+    "error": null
+  },
+  {
+    "path": "reflex_selective\\scenario_full_season_hb_cloudy_wet_low_radiation_biomass\\r1\\attempt-001\\execution.json",
+    "state": "finished",
+    "tool_calls": 86,
+    "error": null
+  },
+  {
+    "path": "reflex_selective\\scenario_full_season_hb_compacted_headland_stand_recovery\\r1\\attempt-001\\execution.json",
+    "state": "failed",
+    "tool_calls": 0,
+    "error": {
+      "type": "TypeSafeAPIError",
+      "message": "POST https://api.typesafe.ai/v1/systemone: 451 {\"title\":\"Typesafe is not available in your region.\",\"status\":451}"
+    }
+  },
+  {
+    "path": "reflex_selective\\scenario_full_season_hb_compacted_headland_stand_recovery\\r1\\attempt-002\\execution.json",
+    "state": "finished",
+    "tool_calls": 152,
+    "error": null
+  },
+  {
+    "path": "reflex_selective\\scenario_full_season_hb_cool_august_lategrain_laterain\\r1\\attempt-001\\execution.json",
+    "state": "failed",
+    "tool_calls": 0,
+    "error": {
+      "type": "TypeSafeAPIError",
+      "message": "POST https://api.typesafe.ai/v1/systemone: 451 {\"title\":\"Typesafe is not available in your region.\",\"status\":451}"
+    }
+  },
+  {
+    "path": "reflex_selective\\scenario_full_season_hb_cool_august_lategrain_laterain\\r1\\attempt-002\\execution.json",
+    "state": "finished",
+    "tool_calls": 86,
+    "error": null
+  },
+  {
+    "path": "reflex_selective\\scenario_full_season_hb_drought_recovery_false_disease_signal\\r1\\attempt-001\\execution.json",
+    "state": "failed",
+    "tool_calls": 0,
+    "error": {
+      "type": "TypeSafeAPIError",
+      "message": "POST https://api.typesafe.ai/v1/systemone: 451 {\"title\":\"Typesafe is not available in your region.\",\"status\":451}"
+    }
+  },
+  {
+    "path": "reflex_selective\\scenario_full_season_hb_drought_recovery_false_disease_signal\\r1\\attempt-002\\execution.json",
+    "state": "finished",
+    "tool_calls": 96,
+    "error": null
+  },
+  {
+    "path": "reflex_selective\\scenario_full_season_hb_dryer_capacity_batch_harvest_storage\\r1\\attempt-001\\execution.json",
+    "state": "failed",
+    "tool_calls": 0,
+    "error": {
+      "type": "TypeSafeAPIError",
+      "message": "POST https://api.typesafe.ai/v1/systemone: 451 {\"title\":\"Typesafe is not available in your region.\",\"status\":451}"
+    }
+  },
+  {
+    "path": "reflex_selective\\scenario_full_season_hb_dryer_capacity_batch_harvest_storage\\r1\\attempt-002\\execution.json",
+    "state": "finished",
+    "tool_calls": 87,
+    "error": null
+  },
+  {
+    "path": "reflex_selective\\scenario_full_season_hb_dryr5r6_hn58_std_waterlimit\\r1\\attempt-001\\execution.json",
+    "state": "finished",
+    "tool_calls": 125,
+    "error": null
+  },
+  {
+    "path": "reflex_selective\\scenario_full_season_hb_dryr5r6_insect_threshold_waterstress\\r1\\attempt-001\\execution.json",
+    "state": "failed",
+    "tool_calls": 0,
+    "error": {
+      "type": "TypeSafeAPIError",
+      "message": "POST https://api.typesafe.ai/v1/systemone: 451 {\"title\":\"Typesafe is not available in your region.\",\"status\":451}"
+    }
+  },
+  {
+    "path": "reflex_selective\\scenario_full_season_hb_dryr5r6_insect_threshold_waterstress\\r1\\attempt-002\\execution.json",
+    "state": "finished",
+    "tool_calls": 120,
+    "error": null
+  },
+  {
+    "path": "reflex_selective\\scenario_full_season_hb_grain_moisture_sensor_failure_harvest\\r1\\attempt-001\\execution.json",
+    "state": "failed",
+    "tool_calls": 0,
+    "error": {
+      "type": "TypeSafeAPIError",
+      "message": "POST https://api.typesafe.ai/v1/systemone: 451 {\"title\":\"Typesafe is not available in your region.\",\"status\":451}"
+    }
+  },
+  {
+    "path": "reflex_selective\\scenario_full_season_hb_grain_moisture_sensor_failure_harvest\\r1\\attempt-002\\execution.json",
+    "state": "finished",
+    "tool_calls": 81,
+    "error": null
+  },
+  {
+    "path": "reflex_selective\\scenario_full_season_hb_heinong58_resistant_biotic_water_budget_priority\\r1\\attempt-001\\execution.json",
+    "state": "failed",
+    "tool_calls": 0,
+    "error": {
+      "type": "TypeSafeAPIError",
+      "message": "POST https://api.typesafe.ai/v1/systemone: 451 {\"title\":\"Typesafe is not available in your region.\",\"status\":451}"
+    }
+  },
+  {
+    "path": "reflex_selective\\scenario_full_season_hb_heinong58_resistant_biotic_water_budget_priority\\r1\\attempt-002\\execution.json",
+    "state": "finished",
+    "tool_calls": 209,
+    "error": null
+  },
+  {
+    "path": "reflex_selective\\scenario_full_season_hb_hn50_hn84_hn58_mixed_stress\\r1\\attempt-001\\execution.json",
+    "state": "failed",
+    "tool_calls": 0,
+    "error": {
+      "type": "TypeSafeAPIError",
+      "message": "POST https://api.typesafe.ai/v1/systemone: 451 {\"title\":\"Typesafe is not available in your region.\",\"status\":451}"
+    }
+  },
+  {
+    "path": "reflex_selective\\scenario_full_season_hb_hn50_hn84_hn58_mixed_stress\\r1\\attempt-002\\execution.json",
+    "state": "finished",
+    "tool_calls": 116,
+    "error": null
+  },
+  {
+    "path": "reflex_selective\\scenario_full_season_hb_hn60_high_fastdrain_dryr5r6\\r1\\attempt-001\\execution.json",
+    "state": "failed",
+    "tool_calls": 0,
+    "error": {
+      "type": "TypeSafeAPIError",
+      "message": "POST https://api.typesafe.ai/v1/systemone: 451 {\"title\":\"Typesafe is not available in your region.\",\"status\":451}"
+    }
+  },
+  {
+    "path": "reflex_selective\\scenario_full_season_hb_hn60_high_fastdrain_dryr5r6\\r1\\attempt-002\\execution.json",
+    "state": "finished",
+    "tool_calls": 92,
+    "error": null
+  },
+  {
+    "path": "reflex_selective\\scenario_full_season_hb_laterain_shattering_drying_tradeoff\\r1\\attempt-001\\execution.json",
+    "state": "failed",
+    "tool_calls": 0,
+    "error": {
+      "type": "TypeSafeAPIError",
+      "message": "POST https://api.typesafe.ai/v1/systemone: 451 {\"title\":\"Typesafe is not available in your region.\",\"status\":451}"
+    }
+  },
+  {
+    "path": "reflex_selective\\scenario_full_season_hb_laterain_shattering_drying_tradeoff\\r1\\attempt-002\\execution.json",
+    "state": "finished",
+    "tool_calls": 71,
+    "error": null
+  },
+  {
+    "path": "reflex_selective\\scenario_full_season_hb_local_soil_constraint_nutrition_patch\\r1\\attempt-001\\execution.json",
+    "state": "finished",
+    "tool_calls": 300,
+    "error": null
+  },
+  {
+    "path": "reflex_selective\\scenario_full_season_hb_micronutrient_deficiency_flowering_patch\\r1\\attempt-001\\execution.json",
+    "state": "finished",
+    "tool_calls": 91,
+    "error": null
+  },
+  {
+    "path": "reflex_selective\\scenario_full_season_hb_organic_patch_weed_mechanical_capacity\\r1\\attempt-001\\execution.json",
+    "state": "finished",
+    "tool_calls": 97,
+    "error": null
+  },
+  {
+    "path": "reflex_selective\\scenario_full_season_hb_organic_residue_weed_establishment\\r1\\attempt-001\\execution.json",
+    "state": "finished",
+    "tool_calls": 220,
+    "error": null
+  },
+  {
+    "path": "reflex_selective\\scenario_full_season_hb_poordrainage_wetjune_disease_trafficability\\r1\\attempt-001\\execution.json",
+    "state": "finished",
+    "tool_calls": 127,
+    "error": null
+  },
+  {
+    "path": "reflex_selective\\scenario_full_season_hb_soy_after_soy_wetjune_disease\\r1\\attempt-001\\execution.json",
+    "state": "finished",
+    "tool_calls": 129,
+    "error": null
+  },
+  {
+    "path": "reflex_selective\\scenario_full_season_hb_staggered_wetjune_canopy_disease\\r1\\attempt-001\\execution.json",
+    "state": "finished",
+    "tool_calls": 195,
+    "error": null
+  },
+  {
+    "path": "reflex_selective\\scenario_full_season_heinong84_edge_low_fertility\\r1\\attempt-001\\execution.json",
+    "state": "finished",
+    "tool_calls": 300,
+    "error": null
+  }
+]

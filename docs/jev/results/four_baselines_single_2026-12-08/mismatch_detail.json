@@ -1,0 +1,123 @@
+{
+  "live": {
+    "inventory": {
+      "seed_stock": {
+        "STANDARD": 1000000,
+        "EARLY_COLD": 1000000,
+        "HIGH_DENSITY": 1000000,
+        "STRESS_TOLERANT": 1000000,
+        "HEIHE43": 1000000,
+        "HEIHE50": 1000000,
+        "HEINONG58": 1000000,
+        "HEINONG60": 1000000,
+        "HEINONG84": 401460,
+        "HEIKE71": 1000000
+      },
+      "pesticide_liters": 966.0,
+      "fertilizer_kg": 2400.0,
+      "fuel_liters": 1200.0,
+      "harvest_grain_kg": 0.0,
+      "warehouse_grain_kg": 5414.47,
+      "grain_dried": true,
+      "management_regime": {
+        "regime": "conventional",
+        "max_insecticide_applications": null,
+        "max_fungicide_applications": null,
+        "active_ingredient_cap_kg": null,
+        "irrigation_quota_mm_total": null,
+        "fertilizer_quota_kg": null,
+        "max_machine_passes": null,
+        "max_mechanical_weed_ridges": null,
+        "insecticide_applications_used": 2,
+        "fungicide_applications_used": 0,
+        "last_insecticide_application_day": "2026-07-16",
+        "last_fungicide_application_day": null,
+        "active_ingredient_used_kg": 0.114,
+        "irrigation_used_mm_total": 0.0,
+        "fertilizer_used_kg": 200.0,
+        "machine_passes_used": 0,
+        "mechanical_weed_ridges_treated": 0
+      },
+      "postharvest_market": {
+        "name": "commodity",
+        "market_moisture_pct": 13.0,
+        "max_storage_moisture_pct": 13.5,
+        "drying_capacity_kg_per_day": null,
+        "storage_capacity_kg": null,
+        "quality_discount_wet": 0.0,
+        "quality_discount_damage": 0.0,
+        "grade": "commodity"
+      }
+    },
+    "yield_recovery": {
+      "recovered_yield_kg_total": 5414.473896,
+      "ridges": 64,
+      "harvested_ridges": 64,
+      "avg_field_loss_fraction": 0.077754,
+      "avg_machine_loss_fraction": 0.05,
+      "avg_recovered_yield_g_m2_at_market_moisture": 286.978136,
+      "avg_quality_discount_fraction": 0.05
+    }
+  },
+  "replay": {
+    "inventory": {
+      "seed_stock": {
+        "STANDARD": 1000000,
+        "EARLY_COLD": 1000000,
+        "HIGH_DENSITY": 1000000,
+        "STRESS_TOLERANT": 1000000,
+        "HEIHE43": 1000000,
+        "HEIHE50": 1000000,
+        "HEINONG58": 1000000,
+        "HEINONG60": 1000000,
+        "HEINONG84": 401460,
+        "HEIKE71": 1000000
+      },
+      "pesticide_liters": 966.0,
+      "fertilizer_kg": 2400.0,
+      "fuel_liters": 1200.0,
+      "harvest_grain_kg": 0.0,
+      "warehouse_grain_kg": 5442.16,
+      "grain_dried": true,
+      "management_regime": {
+        "regime": "conventional",
+        "max_insecticide_applications": null,
+        "max_fungicide_applications": null,
+        "active_ingredient_cap_kg": null,
+        "irrigation_quota_mm_total": null,
+        "fertilizer_quota_kg": null,
+        "max_machine_passes": null,
+        "max_mechanical_weed_ridges": null,
+        "insecticide_applications_used": 2,
+        "fungicide_applications_used": 0,
+        "last_insecticide_application_day": "2026-07-16",
+        "last_fungicide_application_day": null,
+        "active_ingredient_used_kg": 0.114,
+        "irrigation_used_mm_total": 0.0,
+        "fertilizer_used_kg": 200.0,
+        "machine_passes_used": 0,
+        "mechanical_weed_ridges_treated": 0
+      },
+      "postharvest_market": {
+        "name": "commodity",
+        "market_moisture_pct": 13.0,
+        "max_storage_moisture_pct": 13.5,
+        "drying_capacity_kg_per_day": null,
+        "storage_capacity_kg": null,
+        "quality_discount_wet": 0.0,
+        "quality_discount_damage": 0.0,
+        "grade": "commodity"
+      }
+    },
+    "yield_recovery": {
+      "recovered_yield_kg_total": 5442.164282,
+      "ridges": 64,
+      "harvested_ridges": 64,
+      "avg_field_loss_fraction": 0.077141,
+      "avg_machine_loss_fraction": 0.05,
+      "avg_recovered_yield_g_m2_at_market_moisture": 288.445783,
+      "avg_quality_discount_fraction": 0.05
+    }
+  },
+  "scenario": "scenario_full_season_hb_staggered_wetjune_canopy_disease"
+}
