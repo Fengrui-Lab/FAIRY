@@ -1,6 +1,6 @@
 # Jev / DeepSeek 四组基线交付报告
 
-更新：2026-12-07。分支：`codex/jev-fixes03`。状态：离线工程和运行入口已就绪，真实 API 实验尚未运行。当前进程没有 `DEEPSEEK_API_KEY`、`TYPESAFE_API_KEY`，不需要把密钥发到聊天中。
+更新：2026-12-07。分支：`codex/jev-fixes03`。本文件保留离线准备阶段的配置说明；后续已从本机文档加载密钥并完成真实 API 冒烟。DeepSeek 可用，Jev 返回 HTTP 451 区域不可用，详见 [网络诊断](JEV_NETWORK_DIAGNOSTIC.zh-CN.md)。正式运行目录已升级为 `validation_runs/deepseek_jev_four_baselines_v2`；旧 v1 配置因代码指纹变化不再用于新运行。
 
 ## 1. 范围与代码来源
 
@@ -49,7 +49,7 @@
 
 失败与超时保留在结果中；均值基于可用观测并显示覆盖数，缺失不填零。比较前必须检查四组覆盖率，不能只挑成功案例。Jev 和 DeepSeek 的 token 不代表相同单价，因此暂不将 token 总量称为美元成本。
 
-目前尚不能确认：真实 key 权限、服务端模型可用性、线上响应与限流行为、完整场景的模型恢复能力、Hybrid 是否胜过 REFLEX。Jev 的离散状态和 LLM 的消息上下文也不是完全相同的观测表示，需要在实验报告中披露。计划过期、置信度阈值等仍需真实结果验证；不能预先写成性能提升结论。
+离线准备阶段不能确认真实 key 权限和线上行为。后续 DeepSeek 冒烟已通过；Jev 在当前网络区域被服务拒绝，其 key 权限仍未验证。Hybrid 是否胜过 REFLEX 仍待完整四组实验。Jev 的离散状态和 LLM 的消息上下文也不是完全相同的观测表示，需要在实验报告中披露。计划过期、置信度阈值等仍需真实结果验证；不能预先写成性能提升结论。
 
 ## 6. 可直接执行的实验
 
@@ -59,18 +59,18 @@
 uv sync --extra jev --extra experiments
 ```
 
-已准备两个独立输出目录：`validation_runs/deepseek_jev_smoke_v1`（2 场景 × 4 组 × 1 次 = 8 次）与 `validation_runs/deepseek_jev_four_baselines_v1`（20 × 4 × 3 = 240 次）。先做真实 API 冒烟：
+已准备两个独立输出目录：`validation_runs/deepseek_jev_smoke_v1`（2 场景 × 4 组 × 1 次 = 8 次）与 `validation_runs/deepseek_jev_four_baselines_v2`（20 × 4 × 3 = 240 次）。以下旧冒烟命令记录准备阶段的流程；v1 已保留网络失败结果，不要将其当作当前可重跑入口。需要新冒烟时，用新输出目录重新 `--prepare` 后再 `--run`：
 
 ```powershell
 .venv\Scripts\python.exe scripts\jev_baseline_suite.py --run --output-root validation_runs/deepseek_jev_smoke_v1 --workers 1
 ```
 
-检查错误、usage 完整性和轨迹后再运行正式四组：
+在 Jev 官方服务可用的环境中，检查错误、usage 完整性和轨迹后再运行正式四组。当前仅能使用 `--settings llm_only` 执行 DeepSeek 组；Jev 三组须先解决区域可用性：
 
 ```powershell
-.venv\Scripts\python.exe scripts\jev_baseline_suite.py --run --output-root validation_runs/deepseek_jev_four_baselines_v1 --workers 1
-.venv\Scripts\python.exe scripts\jev_baseline_suite.py --summarize --output-root validation_runs/deepseek_jev_four_baselines_v1
-.venv\Scripts\python.exe scripts\jev_baseline_plot.py --root validation_runs/deepseek_jev_four_baselines_v1
+.venv\Scripts\python.exe scripts\jev_baseline_suite.py --run --output-root validation_runs/deepseek_jev_four_baselines_v2 --workers 1
+.venv\Scripts\python.exe scripts\jev_baseline_suite.py --summarize --output-root validation_runs/deepseek_jev_four_baselines_v2
+.venv\Scripts\python.exe scripts\jev_baseline_plot.py --root validation_runs/deepseek_jev_four_baselines_v2
 ```
 
 同一输出目录不要同时启动两个 runner。重复运行会跳过已记录的完成、失败和超时；中断的尝试保留并创建下一次尝试。代码变更后必须用新目录重新 `--prepare`，不能覆盖旧配置或把修复前后结果混合。需要重新评测失败项时，应明确记录重跑原因和新实验版本。
@@ -85,3 +85,7 @@ uv sync --extra jev --extra experiments
 - 本报告：当前交付状态、实验定义、验证和启动步骤。
 
 下次汇报顺序建议：代码来源和四组定义 → 离线验证 → 真实 API 覆盖率 → recovered yield / tokens → 失败案例与方法局限。没有真实结果时明确汇报工程就绪，不写 Hybrid 已优于其他方法。
+
+## 后续真实运行结果
+
+已完成当前 60 次 LLM-only + detail=true 实验，未开启其他知识模式或 Jev 新批次。详见 [结果报告](results/deepseek_2026-12-07/REPORT.zh-CN.md) 和 [与 Fixed_03 报告的口径核对](BASELINE_MODE_ALIGNMENT.zh-CN.md)。

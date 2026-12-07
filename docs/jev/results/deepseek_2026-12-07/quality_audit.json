@@ -1,0 +1,482 @@
+[
+  {
+    "scenario": "scenario_full_season_hb_cloudy_wet_low_radiation_biomass",
+    "repeat": "r1",
+    "tool_errors": 32,
+    "llm_errors": 0,
+    "skill_hits": 0,
+    "parallel_response_violations": 3
+  },
+  {
+    "scenario": "scenario_full_season_hb_cloudy_wet_low_radiation_biomass",
+    "repeat": "r2",
+    "tool_errors": 8,
+    "llm_errors": 0,
+    "skill_hits": 0,
+    "parallel_response_violations": 3
+  },
+  {
+    "scenario": "scenario_full_season_hb_cloudy_wet_low_radiation_biomass",
+    "repeat": "r3",
+    "tool_errors": 5,
+    "llm_errors": 0,
+    "skill_hits": 0,
+    "parallel_response_violations": 3
+  },
+  {
+    "scenario": "scenario_full_season_hb_compacted_headland_stand_recovery",
+    "repeat": "r1",
+    "tool_errors": 7,
+    "llm_errors": 0,
+    "skill_hits": 0,
+    "parallel_response_violations": 4
+  },
+  {
+    "scenario": "scenario_full_season_hb_compacted_headland_stand_recovery",
+    "repeat": "r2",
+    "tool_errors": 7,
+    "llm_errors": 0,
+    "skill_hits": 0,
+    "parallel_response_violations": 3
+  },
+  {
+    "scenario": "scenario_full_season_hb_compacted_headland_stand_recovery",
+    "repeat": "r3",
+    "tool_errors": 3,
+    "llm_errors": 0,
+    "skill_hits": 0,
+    "parallel_response_violations": 2
+  },
+  {
+    "scenario": "scenario_full_season_hb_cool_august_lategrain_laterain",
+    "repeat": "r1",
+    "tool_errors": 4,
+    "llm_errors": 0,
+    "skill_hits": 0,
+    "parallel_response_violations": 3
+  },
+  {
+    "scenario": "scenario_full_season_hb_cool_august_lategrain_laterain",
+    "repeat": "r2",
+    "tool_errors": 2,
+    "llm_errors": 0,
+    "skill_hits": 0,
+    "parallel_response_violations": 3
+  },
+  {
+    "scenario": "scenario_full_season_hb_cool_august_lategrain_laterain",
+    "repeat": "r3",
+    "tool_errors": 9,
+    "llm_errors": 0,
+    "skill_hits": 0,
+    "parallel_response_violations": 3
+  },
+  {
+    "scenario": "scenario_full_season_hb_drought_recovery_false_disease_signal",
+    "repeat": "r1",
+    "tool_errors": 4,
+    "llm_errors": 0,
+    "skill_hits": 0,
+    "parallel_response_violations": 3
+  },
+  {
+    "scenario": "scenario_full_season_hb_drought_recovery_false_disease_signal",
+    "repeat": "r2",
+    "tool_errors": 10,
+    "llm_errors": 0,
+    "skill_hits": 0,
+    "parallel_response_violations": 1
+  },
+  {
+    "scenario": "scenario_full_season_hb_drought_recovery_false_disease_signal",
+    "repeat": "r3",
+    "tool_errors": 9,
+    "llm_errors": 0,
+    "skill_hits": 0,
+    "parallel_response_violations": 2
+  },
+  {
+    "scenario": "scenario_full_season_hb_dryer_capacity_batch_harvest_storage",
+    "repeat": "r1",
+    "tool_errors": 2,
+    "llm_errors": 0,
+    "skill_hits": 0,
+    "parallel_response_violations": 2
+  },
+  {
+    "scenario": "scenario_full_season_hb_dryer_capacity_batch_harvest_storage",
+    "repeat": "r2",
+    "tool_errors": 9,
+    "llm_errors": 0,
+    "skill_hits": 0,
+    "parallel_response_violations": 3
+  },
+  {
+    "scenario": "scenario_full_season_hb_dryer_capacity_batch_harvest_storage",
+    "repeat": "r3",
+    "tool_errors": 12,
+    "llm_errors": 0,
+    "skill_hits": 0,
+    "parallel_response_violations": 2
+  },
+  {
+    "scenario": "scenario_full_season_hb_dryr5r6_hn58_std_waterlimit",
+    "repeat": "r1",
+    "tool_errors": 2,
+    "llm_errors": 0,
+    "skill_hits": 0,
+    "parallel_response_violations": 1
+  },
+  {
+    "scenario": "scenario_full_season_hb_dryr5r6_hn58_std_waterlimit",
+    "repeat": "r2",
+    "tool_errors": 9,
+    "llm_errors": 0,
+    "skill_hits": 0,
+    "parallel_response_violations": 3
+  },
+  {
+    "scenario": "scenario_full_season_hb_dryr5r6_hn58_std_waterlimit",
+    "repeat": "r3",
+    "tool_errors": 6,
+    "llm_errors": 0,
+    "skill_hits": 0,
+    "parallel_response_violations": 3
+  },
+  {
+    "scenario": "scenario_full_season_hb_dryr5r6_insect_threshold_waterstress",
+    "repeat": "r1",
+    "tool_errors": 8,
+    "llm_errors": 0,
+    "skill_hits": 0,
+    "parallel_response_violations": 3
+  },
+  {
+    "scenario": "scenario_full_season_hb_dryr5r6_insect_threshold_waterstress",
+    "repeat": "r2",
+    "tool_errors": 8,
+    "llm_errors": 0,
+    "skill_hits": 0,
+    "parallel_response_violations": 4
+  },
+  {
+    "scenario": "scenario_full_season_hb_dryr5r6_insect_threshold_waterstress",
+    "repeat": "r3",
+    "tool_errors": 4,
+    "llm_errors": 0,
+    "skill_hits": 0,
+    "parallel_response_violations": 2
+  },
+  {
+    "scenario": "scenario_full_season_hb_grain_moisture_sensor_failure_harvest",
+    "repeat": "r1",
+    "tool_errors": 9,
+    "llm_errors": 0,
+    "skill_hits": 0,
+    "parallel_response_violations": 3
+  },
+  {
+    "scenario": "scenario_full_season_hb_grain_moisture_sensor_failure_harvest",
+    "repeat": "r2",
+    "tool_errors": 3,
+    "llm_errors": 0,
+    "skill_hits": 0,
+    "parallel_response_violations": 3
+  },
+  {
+    "scenario": "scenario_full_season_hb_grain_moisture_sensor_failure_harvest",
+    "repeat": "r3",
+    "tool_errors": 5,
+    "llm_errors": 0,
+    "skill_hits": 0,
+    "parallel_response_violations": 3
+  },
+  {
+    "scenario": "scenario_full_season_hb_heinong58_resistant_biotic_water_budget_priority",
+    "repeat": "r1",
+    "tool_errors": 5,
+    "llm_errors": 0,
+    "skill_hits": 0,
+    "parallel_response_violations": 3
+  },
+  {
+    "scenario": "scenario_full_season_hb_heinong58_resistant_biotic_water_budget_priority",
+    "repeat": "r2",
+    "tool_errors": 5,
+    "llm_errors": 0,
+    "skill_hits": 0,
+    "parallel_response_violations": 1
+  },
+  {
+    "scenario": "scenario_full_season_hb_heinong58_resistant_biotic_water_budget_priority",
+    "repeat": "r3",
+    "tool_errors": 7,
+    "llm_errors": 0,
+    "skill_hits": 0,
+    "parallel_response_violations": 2
+  },
+  {
+    "scenario": "scenario_full_season_hb_hn50_hn84_hn58_mixed_stress",
+    "repeat": "r1",
+    "tool_errors": 17,
+    "llm_errors": 0,
+    "skill_hits": 0,
+    "parallel_response_violations": 2
+  },
+  {
+    "scenario": "scenario_full_season_hb_hn50_hn84_hn58_mixed_stress",
+    "repeat": "r2",
+    "tool_errors": 23,
+    "llm_errors": 0,
+    "skill_hits": 0,
+    "parallel_response_violations": 1
+  },
+  {
+    "scenario": "scenario_full_season_hb_hn50_hn84_hn58_mixed_stress",
+    "repeat": "r3",
+    "tool_errors": 8,
+    "llm_errors": 0,
+    "skill_hits": 0,
+    "parallel_response_violations": 2
+  },
+  {
+    "scenario": "scenario_full_season_hb_hn60_high_fastdrain_dryr5r6",
+    "repeat": "r1",
+    "tool_errors": 5,
+    "llm_errors": 0,
+    "skill_hits": 0,
+    "parallel_response_violations": 3
+  },
+  {
+    "scenario": "scenario_full_season_hb_hn60_high_fastdrain_dryr5r6",
+    "repeat": "r2",
+    "tool_errors": 2,
+    "llm_errors": 0,
+    "skill_hits": 0,
+    "parallel_response_violations": 3
+  },
+  {
+    "scenario": "scenario_full_season_hb_hn60_high_fastdrain_dryr5r6",
+    "repeat": "r3",
+    "tool_errors": 3,
+    "llm_errors": 0,
+    "skill_hits": 0,
+    "parallel_response_violations": 2
+  },
+  {
+    "scenario": "scenario_full_season_hb_laterain_shattering_drying_tradeoff",
+    "repeat": "r1",
+    "tool_errors": 8,
+    "llm_errors": 0,
+    "skill_hits": 0,
+    "parallel_response_violations": 3
+  },
+  {
+    "scenario": "scenario_full_season_hb_laterain_shattering_drying_tradeoff",
+    "repeat": "r2",
+    "tool_errors": 4,
+    "llm_errors": 0,
+    "skill_hits": 0,
+    "parallel_response_violations": 2
+  },
+  {
+    "scenario": "scenario_full_season_hb_laterain_shattering_drying_tradeoff",
+    "repeat": "r3",
+    "tool_errors": 3,
+    "llm_errors": 0,
+    "skill_hits": 0,
+    "parallel_response_violations": 2
+  },
+  {
+    "scenario": "scenario_full_season_hb_local_soil_constraint_nutrition_patch",
+    "repeat": "r1",
+    "tool_errors": 7,
+    "llm_errors": 0,
+    "skill_hits": 0,
+    "parallel_response_violations": 3
+  },
+  {
+    "scenario": "scenario_full_season_hb_local_soil_constraint_nutrition_patch",
+    "repeat": "r2",
+    "tool_errors": 8,
+    "llm_errors": 0,
+    "skill_hits": 0,
+    "parallel_response_violations": 2
+  },
+  {
+    "scenario": "scenario_full_season_hb_local_soil_constraint_nutrition_patch",
+    "repeat": "r3",
+    "tool_errors": 5,
+    "llm_errors": 0,
+    "skill_hits": 0,
+    "parallel_response_violations": 4
+  },
+  {
+    "scenario": "scenario_full_season_hb_micronutrient_deficiency_flowering_patch",
+    "repeat": "r1",
+    "tool_errors": 9,
+    "llm_errors": 0,
+    "skill_hits": 0,
+    "parallel_response_violations": 3
+  },
+  {
+    "scenario": "scenario_full_season_hb_micronutrient_deficiency_flowering_patch",
+    "repeat": "r2",
+    "tool_errors": 6,
+    "llm_errors": 0,
+    "skill_hits": 0,
+    "parallel_response_violations": 3
+  },
+  {
+    "scenario": "scenario_full_season_hb_micronutrient_deficiency_flowering_patch",
+    "repeat": "r3",
+    "tool_errors": 6,
+    "llm_errors": 0,
+    "skill_hits": 0,
+    "parallel_response_violations": 3
+  },
+  {
+    "scenario": "scenario_full_season_hb_organic_patch_weed_mechanical_capacity",
+    "repeat": "r1",
+    "tool_errors": 6,
+    "llm_errors": 0,
+    "skill_hits": 0,
+    "parallel_response_violations": 3
+  },
+  {
+    "scenario": "scenario_full_season_hb_organic_patch_weed_mechanical_capacity",
+    "repeat": "r2",
+    "tool_errors": 5,
+    "llm_errors": 0,
+    "skill_hits": 0,
+    "parallel_response_violations": 3
+  },
+  {
+    "scenario": "scenario_full_season_hb_organic_patch_weed_mechanical_capacity",
+    "repeat": "r3",
+    "tool_errors": 9,
+    "llm_errors": 0,
+    "skill_hits": 0,
+    "parallel_response_violations": 2
+  },
+  {
+    "scenario": "scenario_full_season_hb_organic_residue_weed_establishment",
+    "repeat": "r1",
+    "tool_errors": 7,
+    "llm_errors": 0,
+    "skill_hits": 0,
+    "parallel_response_violations": 2
+  },
+  {
+    "scenario": "scenario_full_season_hb_organic_residue_weed_establishment",
+    "repeat": "r2",
+    "tool_errors": 10,
+    "llm_errors": 0,
+    "skill_hits": 0,
+    "parallel_response_violations": 3
+  },
+  {
+    "scenario": "scenario_full_season_hb_organic_residue_weed_establishment",
+    "repeat": "r3",
+    "tool_errors": 9,
+    "llm_errors": 0,
+    "skill_hits": 0,
+    "parallel_response_violations": 2
+  },
+  {
+    "scenario": "scenario_full_season_hb_poordrainage_wetjune_disease_trafficability",
+    "repeat": "r1",
+    "tool_errors": 6,
+    "llm_errors": 0,
+    "skill_hits": 0,
+    "parallel_response_violations": 3
+  },
+  {
+    "scenario": "scenario_full_season_hb_poordrainage_wetjune_disease_trafficability",
+    "repeat": "r2",
+    "tool_errors": 5,
+    "llm_errors": 0,
+    "skill_hits": 0,
+    "parallel_response_violations": 2
+  },
+  {
+    "scenario": "scenario_full_season_hb_poordrainage_wetjune_disease_trafficability",
+    "repeat": "r3",
+    "tool_errors": 8,
+    "llm_errors": 0,
+    "skill_hits": 0,
+    "parallel_response_violations": 2
+  },
+  {
+    "scenario": "scenario_full_season_hb_soy_after_soy_wetjune_disease",
+    "repeat": "r1",
+    "tool_errors": 4,
+    "llm_errors": 0,
+    "skill_hits": 0,
+    "parallel_response_violations": 3
+  },
+  {
+    "scenario": "scenario_full_season_hb_soy_after_soy_wetjune_disease",
+    "repeat": "r2",
+    "tool_errors": 7,
+    "llm_errors": 0,
+    "skill_hits": 0,
+    "parallel_response_violations": 3
+  },
+  {
+    "scenario": "scenario_full_season_hb_soy_after_soy_wetjune_disease",
+    "repeat": "r3",
+    "tool_errors": 7,
+    "llm_errors": 0,
+    "skill_hits": 0,
+    "parallel_response_violations": 3
+  },
+  {
+    "scenario": "scenario_full_season_hb_staggered_wetjune_canopy_disease",
+    "repeat": "r1",
+    "tool_errors": 9,
+    "llm_errors": 0,
+    "skill_hits": 0,
+    "parallel_response_violations": 2
+  },
+  {
+    "scenario": "scenario_full_season_hb_staggered_wetjune_canopy_disease",
+    "repeat": "r2",
+    "tool_errors": 8,
+    "llm_errors": 0,
+    "skill_hits": 0,
+    "parallel_response_violations": 3
+  },
+  {
+    "scenario": "scenario_full_season_hb_staggered_wetjune_canopy_disease",
+    "repeat": "r3",
+    "tool_errors": 9,
+    "llm_errors": 0,
+    "skill_hits": 0,
+    "parallel_response_violations": 3
+  },
+  {
+    "scenario": "scenario_full_season_heinong84_edge_low_fertility",
+    "repeat": "r1",
+    "tool_errors": 11,
+    "llm_errors": 0,
+    "skill_hits": 0,
+    "parallel_response_violations": 2
+  },
+  {
+    "scenario": "scenario_full_season_heinong84_edge_low_fertility",
+    "repeat": "r2",
+    "tool_errors": 3,
+    "llm_errors": 0,
+    "skill_hits": 0,
+    "parallel_response_violations": 3
+  },
+  {
+    "scenario": "scenario_full_season_heinong84_edge_low_fertility",
+    "repeat": "r3",
+    "tool_errors": 9,
+    "llm_errors": 0,
+    "skill_hits": 0,
+    "parallel_response_violations": 3
+  }
+]

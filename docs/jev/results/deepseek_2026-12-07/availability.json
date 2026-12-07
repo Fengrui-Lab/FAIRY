@@ -1,0 +1,10 @@
+{
+  "llm_only": "completed_60_of_60",
+  "jev_only": "blocked_region_451",
+  "reflex_selective": "blocked_region_451",
+  "our_hybrid": "blocked_region_451",
+  "evidence": "../deepseek_jev_smoke_network_v1",
+  "detail": "Typesafe is not available in your region.",
+  "library_mode": false,
+  "a2a": false
+}

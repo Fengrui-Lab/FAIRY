@@ -1,0 +1,19 @@
+{
+  "runs": 60,
+  "all_ridges_harvested": 59,
+  "stops": {
+    "agent_finished": 60
+  },
+  "mean_recovered_kg": 7467.779821433333,
+  "mean_oracle_recovery_pct": 93.7972497631573,
+  "mean_total_tokens": 5167601.883333334,
+  "total_tokens": 310056113,
+  "total_cached_tokens": 305381119,
+  "total_output_tokens": 711816,
+  "total_tool_errors": 440,
+  "total_llm_errors": 0,
+  "skill_hits": 0,
+  "parallel_response_violations": 156,
+  "code_commit": "af94f11593813c6c429c5cbc59a5d9697a55033a",
+  "config_sha256": "eabbe898e9e7d8234d39e1fbd072b487a05b9022efa3ff47da0f86507ebb9431"
+}
