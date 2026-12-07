@@ -81,6 +81,7 @@ def test_typesafe_sdk_receives_timeout(monkeypatch):
     monkeypatch.setattr(typesafe_sdk,'TypeSafeClient',lambda **kw:captured.update(kw))
     TypeSafeJevClient('jev-latest',0.1,timeout=17)
     assert captured['timeout']==17
+    assert captured['headers']=={'X-Region':'CN'}
 
 @pytest.mark.parametrize('setting',['llm_only','jev_only','reflex_selective','our_hybrid'])
 def test_four_cli_arms_produce_reports_without_network(tmp_path,monkeypatch,setting):

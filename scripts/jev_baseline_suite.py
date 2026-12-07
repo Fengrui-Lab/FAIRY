@@ -74,7 +74,7 @@ def prepare(args):
         "commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT).decode().strip(),
         "scenario_source": "Fixes03 canonical l3_mini_20; no separate clean-up revision supplied",
         "task_source": "current scenario briefing, original language, identical across arms",
-        "llm_model": args.model, "jev_model": args.jev_model, "thinking": "disabled",
+        "llm_model": args.model, "jev_model": args.jev_model, "jev_region": os.environ.get("TYPESAFE_REGION", "CN").strip(), "thinking": "disabled",
         "max_output_tokens": 8192, "parallel_tool_calls": False, "temperature": 0.1,
         "max_tool_calls": 300, "timeout_seconds": 3600, "request_timeout_seconds": 120,
         "done_check": True, "fallback_confidence": 0.4, "a2a": False, "library": False,
@@ -120,7 +120,7 @@ def run_cell(root, m, scenario, setting, repeat):
     cell.mkdir(parents=True)
     write(cell/"execution.json", {"state": "running", "fingerprint": fingerprint})
     env = {**os.environ, "PYTHONHASHSEED": str(m["seed"]), "PYTHONIOENCODING": "utf-8",
-           "PYTHONPATH": str(ROOT), "FAIRY_LLM_REQUEST_TIMEOUT_S": str(m["request_timeout_seconds"])}
+           "PYTHONPATH": str(ROOT), "TYPESAFE_REGION": m.get("jev_region", "CN"), "FAIRY_LLM_REQUEST_TIMEOUT_S": str(m["request_timeout_seconds"])}
     start = time.monotonic()
     state, code = "failed", None
     # Each run gets its own cwd: CLI's legacy export cleanup must not race other cells.
@@ -211,7 +211,7 @@ def main():
     p.add_argument("--summarize",action="store_true");p.add_argument("--scenarios")
     p.add_argument("--oracle-baselines",type=Path,default=ROOT/"validation_runs/jev_fixes03_audit/oracle_baselines")
     p.add_argument("--model",default="deepseek-chat");p.add_argument("--jev-model",default="jev-latest")
-    p.add_argument("--repeats",type=int,default=3);p.add_argument("--seed",type=int,default=0)
+    p.add_argument("--repeats",type=int,default=1);p.add_argument("--seed",type=int,default=0)
     p.add_argument("--workers",type=int,default=1)
     p.add_argument("--settings", help="Run only these comma-separated arms; retain all arms in the manifest and summary")
     args=p.parse_args();args.output_root=args.output_root.resolve()
