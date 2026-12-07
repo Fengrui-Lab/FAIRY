@@ -168,6 +168,7 @@ def build_run_report(
         status = "stopped"
     return {
         "schema_version": 1,
+        "usage_complete": all(entry.get("usage_complete", True) for entry in runtime_metrics if entry.get("role") == "assistant") and not any(e.get("event_type") in {"llm_call_error", "jev_request_error", "llm_fallback_error"} for e in (runtime_events or [])),
         "run_type": run_type,
         "scenario_id": scenario_id,
         "start_time": start_time,

@@ -25,11 +25,11 @@ def done_problems(task: str, facts: dict[str, Any], tools_map: dict[str, Any] | 
         for p in facts.get("pending", [])
         if p.get("ridges")
     ]
-    if re.search(r"\bharvest", text):
+    if re.search(r"\bharvest|收获|收割", text):
         left = [r["ridge_id"] for r in ridges if r["planted"] and not r["harvested"]]
         if left:
             problems.append(f"ridges {ridge_ranges(left)} are planted but not harvested yet.")
-    if re.search(r"\bplant ridges\b|\bplant\b", text):
+    if re.search(r"\bplant ridges\b|\bplant\b|播种", text):
         left = [r["ridge_id"] for r in ridges if not r["planted"] and not r["harvested"]]
         if left:
             problems.append(f"ridges {ridge_ranges(left)} are not planted yet.")
@@ -37,9 +37,9 @@ def done_problems(task: str, facts: dict[str, Any], tools_map: dict[str, Any] | 
         if (status.get("grain_bin_kg") or 0) > 0:
             problems.append(f"the {name} grain bin still holds {status['grain_bin_kg']} kg; unload it.")
     unstored = (facts.get("inventory") or {}).get("harvest_grain_kg") or 0
-    if unstored > 0 and re.search(r"\bstor", text):
+    if unstored > 0 and re.search(r"\bstor|入库|储藏", text):
         problems.append(f"{unstored} kg of harvested grain is not stored yet.")
-    if re.search(r"\breport\b", text) and tools_map and REPORT_TOOL in tools_map:
+    if re.search(r"\breport\b|汇报|报告", text) and tools_map and REPORT_TOOL in tools_map:
         sent = any(s.tool_name == REPORT_TOOL and s.op_type == "TOOL" for s in facts.get("steps", []))
         if not sent:
             problems.append("the final report has not been sent to the user.")

@@ -40,6 +40,7 @@ class Messages:
             "role": "assistant",
             "time": elapsed_time,
             "accepted": add_to_history,
+            "usage_complete": usage is not None and all(getattr(usage, k, None) is not None for k in ("prompt_tokens", "completion_tokens", "total_tokens")),
             "tokens": tokens
         }
         if llm_call_id is not None:

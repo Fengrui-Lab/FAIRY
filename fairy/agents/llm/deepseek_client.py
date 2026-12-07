@@ -26,7 +26,7 @@ class DeepSeekClient(BaseLLM):
             self.thinking = "disabled"
         if self.thinking not in ("enabled", "disabled"):
             raise ValueError("thinking must be 'enabled' or 'disabled'")
-        self.api_key = api_key or DEEPSEEK_API_KEY
+        self.api_key = api_key or os.getenv("DEEPSEEK_API_KEY")
         self.model = model
         self.base_url = kwargs.get("base_url") or DEEPSEEK_API_BASE
         self.api_client = OpenAI(

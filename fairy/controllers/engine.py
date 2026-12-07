@@ -399,7 +399,13 @@ class Engine:
             harvested_states = [state for state in states if getattr(state, "harvested", False)]
             denominator = len(harvested_states) or len(states)
             selected = harvested_states or states
+            from fairy.apps.farm_world.farm_world_app import DEFAULT_RIDGE_WIDTH_M, FIELD_LENGTH_M
+            ridge_area_m2 = DEFAULT_RIDGE_WIDTH_M * FIELD_LENGTH_M
             summary["yield_recovery"] = {
+                "recovered_yield_kg_total": round(sum(
+                    float(getattr(state, "recovered_yield_g_m2_at_market_moisture", 0.0))
+                    for state in states
+                ) * ridge_area_m2 / 1000.0, 6),
                 "ridges": len(states),
                 "harvested_ridges": len(harvested_states),
                 "avg_field_loss_fraction": round(

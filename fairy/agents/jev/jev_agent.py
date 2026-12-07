@@ -100,7 +100,7 @@ FILL_INSTRUCTIONS = (
     "Jev has already chosen the next action: `{tool}`. Call exactly that tool; you only "
     "choose its arguments."
 )
-HYBRID_MODES = ("full", "reflex")
+HYBRID_MODES = ("full", "reflex", "reflex_selective")
 FALLBACK_MEMORIES = ("full", "lean")
 
 # Lean memory: turns are short, so far more of them fit. Past MAX the oldest are
@@ -194,6 +194,8 @@ class JevAgent(Agent):
             raise ValueError(f"Unknown hybrid mode: {hybrid_mode}")
         if fallback_memory not in FALLBACK_MEMORIES:
             raise ValueError(f"Unknown fallback memory: {fallback_memory}")
+        if hybrid_mode == "reflex_selective" and fallback_llm is None:
+            raise ValueError("reflex_selective requires a fallback LLM")
         self.fallback_llm = fallback_llm
         self.fallback_confidence = fallback_confidence
         self.state_mode = state_mode
@@ -224,6 +226,7 @@ class JevAgent(Agent):
     def _reset_telemetry(self) -> None:
         self._action_confidences: list[float] = []
         self._action_count = 0
+        self._decision_sources = {"jev": 0, "llm": 0, "llm_arguments": 0}
         self._jev_request_count = 0
         self._done_refusals = 0
         self._llm_done_refusals = 0
@@ -243,6 +246,9 @@ class JevAgent(Agent):
         self._llm_sent: dict[str, str] = {}
         self._plan: dict[str, Any] | None = None
         self._plans_written = 0
+        self._usage_complete = True
+        self._plan_action = 0
+        self._plan_time = None
         self.telemetry: dict[str, Any] = {
             "family_id": self.name,
             "planning_mode": f"jev_menu_choice_{self.state_mode}",
@@ -303,7 +309,8 @@ class JevAgent(Agent):
                 "tool_calls": self.tool_call_count,
                 "llm_calls": self._jev_request_count,
                 "jev_requests": self._jev_request_count,
-                "jev_decisions": self._action_count,
+                "jev_decisions": self._action_count,  # legacy field: all decisions
+                "decision_sources": dict(self._decision_sources),
                 "jev_requests_per_action": (
                     round(self._jev_request_count / self._action_count, 3) if self._action_count else None
                 ),
@@ -321,6 +328,7 @@ class JevAgent(Agent):
                 "llm_argument_fills": self._llm_argument_fills,
                 "llm_tokens": dict(self._llm_tokens),
                 "plans_written": self._plans_written,
+                "usage_complete": self._usage_complete,
                 "max_state_chars": max(chars) if chars else None,
                 "avg_state_chars": round(sum(chars) / len(chars)) if chars else None,
             }
@@ -337,9 +345,13 @@ class JevAgent(Agent):
             while True:
                 state = self._state()
                 # Reflex: Jev is not asked for arguments the LLM will fill in.
-                pick, arguments, confidences = self._decide(
-                    state, skip_args_below=self.fallback_confidence if reflex else None
-                )
+                selective = self.hybrid_mode == "reflex_selective"
+                if selective:
+                    pick, arguments, confidences = self._selective_decide(state)
+                else:
+                    pick, arguments, confidences = self._decide(
+                        state, skip_args_below=self.fallback_confidence if reflex else None
+                    )
                 action_confidence = min(confidences.values())
                 tool_confidence = confidences[TOOL_QUESTION_ID]
                 reason = None
@@ -353,12 +365,16 @@ class JevAgent(Agent):
                         continue
                     if problems:
                         reason = "done_refused_twice"
+                elif selective and (tool_confidence < self.fallback_confidence or arguments is None):
+                    reason = "selective_low_confidence" if tool_confidence < self.fallback_confidence else "generation_required"
                 elif reflex and tool_confidence < self.fallback_confidence:
                     reason = "low_tool_confidence"
                 elif not reflex and action_confidence < self.fallback_confidence:
                     reason = "low_confidence"
-                elif self._is_stuck(pick, arguments):
+                elif not selective and self._is_stuck(pick, arguments):
                     reason = "repeat_without_change"
+                if selective and tool_confidence < self.fallback_confidence and reason is None:
+                    reason = "selective_low_confidence"
                 break
 
             source = "jev"
@@ -379,6 +395,8 @@ class JevAgent(Agent):
             elif reason and self.fallback_llm is not None:
                 self._fallbacks[reason] = self._fallbacks.get(reason, 0) + 1
                 decided = self._llm_decide(state, reason)
+                if selective and decided is None:
+                    raise RuntimeError("Selective fallback failed; no authorized executable decision")
                 if decided is not None and decided[0] == DONE_OPTION:
                     # The LLM's "done" gets the same check as Jev's, with its own limit
                     # (it ended a wetjune run on 23 June with the crop still growing; Step 17).
@@ -392,10 +410,13 @@ class JevAgent(Agent):
                     pick, arguments = decided
                     source = "llm"
                     self._llm_decisions += 1
+            if arguments is None:
+                raise RuntimeError("Selective fallback failed: no executable arguments; refusing an invented action")
             break
 
         self._action_confidences.append(action_confidence)
         self._action_count += 1
+        self._decision_sources[source] += 1
         self.record_event(
             "jev_action",
             status="ok",
@@ -433,6 +454,30 @@ class JevAgent(Agent):
             }
         )
         return SimpleNamespace(role="assistant", content=None, tool_calls=[tool_call])
+
+    def _selective_decide(self, state):
+        """Paper Eq. 2 adaptation: typed control, deterministic args or full fallback.
+
+        No oracle, speculative argument questions, repeat heuristic or plan is used.
+        Multiple argument options require generation; singleton options are deterministic.
+        """
+        criteria = {name: m.description for name, m in self.tool_menus.items()
+                    if not (name == REPORT_TOOL and self._last_was_report())}
+        criteria[DONE_OPTION] = DONE_DESCRIPTION
+        answer = self._ask("selective_tool", state, {TOOL_QUESTION_ID: {
+            "type": "choice", "instructions": self.tool_instructions, "criteria": criteria
+        }})[TOOL_QUESTION_ID]
+        pick = answer["choice"]
+        confidence = {TOOL_QUESTION_ID: answer["confidence"]}
+        if pick == DONE_OPTION:
+            return pick, {}, confidence
+        menu = self.tool_menus[pick]
+        if not menu.args:
+            return pick, {}, confidence
+        # Code-written user reports are generation too: do not bypass the LLM.
+        if pick == REPORT_TOOL or any(len(a.options) != 1 for a in menu.args):
+            return pick, None, confidence
+        return pick, {a.name: next(iter(a.options.values())) for a in menu.args}, confidence
 
     def _decide(
         self, state: dict[str, Any], skip_args_below: float | None = None
@@ -604,6 +649,7 @@ class JevAgent(Agent):
         try:
             response = self.fallback_llm.chat_completion(messages, tools=tools)
         except Exception as exc:
+            self._usage_complete = False
             self.record_event(
                 "llm_fallback_error",
                 status="error",
@@ -614,6 +660,8 @@ class JevAgent(Agent):
             return None
         latency = round(time.perf_counter() - started, 6)
         usage = getattr(response, "usage", None)
+        usage_complete = usage is not None and all(getattr(usage, k, None) is not None for k in ("prompt_tokens", "completion_tokens"))
+        self._usage_complete = self._usage_complete and usage_complete
         details = getattr(usage, "prompt_tokens_details", None)
         tokens = {
             "prompt_tokens": int(getattr(usage, "prompt_tokens", 0) or 0),
@@ -624,7 +672,7 @@ class JevAgent(Agent):
         for k in self._llm_tokens:
             self._llm_tokens[k] += tokens[k]
         self.messages.runtime_metrics.append(
-            {"role": "assistant", "time": latency, "accepted": True, "tokens": tokens, "source": "llm_fallback"}
+            {"role": "assistant", "time": latency, "accepted": True, "tokens": tokens, "source": "llm_fallback", "usage_complete": usage_complete}
         )
         message = response.choices[0].message if response.choices else None
         calls = list(getattr(message, "tool_calls", None) or [])
@@ -758,9 +806,12 @@ class JevAgent(Agent):
         return out
 
     def _store_plan(self, plan: Any) -> None:
-        """A missing or empty note keeps the earlier plan."""
+        """An empty note clears the previous plan; plans expire by actions/time."""
         if not isinstance(plan, str) or not plan.strip():
+            self._plan = None
             return
+        self._plan_action = self._action_count
+        self._plan_time = self.time_manager.time() if self.time_manager else None
         self._plans_written += 1
         self._plan = {
             "written_at": self._snapshot.get("farm_now", {}).get("time"),
@@ -944,6 +995,11 @@ class JevAgent(Agent):
             }
         else:
             state = {"task": task, **self._snapshot}
+            if self._plan and (self._action_count - self._plan_action >= 8 or (
+                self._plan_time is not None and self.time_manager.time() - self._plan_time >= 7 * 86400
+            )):
+                self.record_event("plan_expired", status="ok")
+                self._plan = None
             if self.plan_note and self._plan:
                 state["plan_from_advisor"] = dict(self._plan)
             budget = self._budget() if self.budget_note else None
@@ -971,6 +1027,7 @@ class JevAgent(Agent):
         try:
             response = self.llm.system_one(state, questions)
         except Exception as exc:
+            self._usage_complete = False
             self.record_event(
                 "jev_request_error",
                 status="error",
@@ -991,8 +1048,11 @@ class JevAgent(Agent):
                 "confidence": answer.confidence,
                 "probabilities": dict(answer.probabilities),
             }
-        input_tokens = int(getattr(response.usage, "input_tokens", 0) or 0)
-        output_tokens = int(getattr(response.usage, "output_tokens", 0) or 0)
+        usage = getattr(response, "usage", None)
+        usage_complete = usage is not None and all(getattr(usage, k, None) is not None for k in ("input_tokens", "output_tokens"))
+        self._usage_complete = self._usage_complete and usage_complete
+        input_tokens = int(getattr(usage, "input_tokens", 0) or 0)
+        output_tokens = int(getattr(usage, "output_tokens", 0) or 0)
         self._jev_tokens += input_tokens
         tokens = {
             "prompt_tokens": input_tokens,
@@ -1002,7 +1062,7 @@ class JevAgent(Agent):
         }
         # Same metric shape as Messages.llm_response, so run_report token totals work.
         self.messages.runtime_metrics.append(
-            {"role": "assistant", "time": latency, "accepted": True, "tokens": tokens, "source": "jev"}
+            {"role": "assistant", "time": latency, "accepted": True, "tokens": tokens, "source": "jev", "usage_complete": usage_complete}
         )
         self.record_event(
             "jev_request_end",

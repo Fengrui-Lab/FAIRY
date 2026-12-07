@@ -1,0 +1,132 @@
+{
+  "audit_scenarios": 20,
+  "audit_passed": 20,
+  "menu_runs": 20,
+  "menu_failed": 0,
+  "missing_menu_tools": 0,
+  "oracle_values_not_in_discrete_menu": 75,
+  "max_oracle_kg_rounding_difference": 0.004151000000092608,
+  "note": "Offline oracle-informed menu diagnostic, not model baseline results.",
+  "scenarios": [
+    {
+      "scenario": "scenario_full_season_hb_organic_residue_weed_establishment",
+      "state": "passed",
+      "recovered_yield_kg": 7653.206189,
+      "menu_missing_values": 5
+    },
+    {
+      "scenario": "scenario_full_season_hb_organic_patch_weed_mechanical_capacity",
+      "state": "passed",
+      "recovered_yield_kg": 8480.310472,
+      "menu_missing_values": 2
+    },
+    {
+      "scenario": "scenario_full_season_hb_micronutrient_deficiency_flowering_patch",
+      "state": "passed",
+      "recovered_yield_kg": 8598.529697,
+      "menu_missing_values": 4
+    },
+    {
+      "scenario": "scenario_full_season_hb_local_soil_constraint_nutrition_patch",
+      "state": "passed",
+      "recovered_yield_kg": 7702.483901,
+      "menu_missing_values": 3
+    },
+    {
+      "scenario": "scenario_full_season_heinong84_edge_low_fertility",
+      "state": "passed",
+      "recovered_yield_kg": 8391.258014,
+      "menu_missing_values": 3
+    },
+    {
+      "scenario": "scenario_full_season_hb_cloudy_wet_low_radiation_biomass",
+      "state": "passed",
+      "recovered_yield_kg": 6218.166964,
+      "menu_missing_values": 2
+    },
+    {
+      "scenario": "scenario_full_season_hb_poordrainage_wetjune_disease_trafficability",
+      "state": "passed",
+      "recovered_yield_kg": 8032.366957,
+      "menu_missing_values": 3
+    },
+    {
+      "scenario": "scenario_full_season_hb_staggered_wetjune_canopy_disease",
+      "state": "passed",
+      "recovered_yield_kg": 6735.371454,
+      "menu_missing_values": 4
+    },
+    {
+      "scenario": "scenario_full_season_hb_soy_after_soy_wetjune_disease",
+      "state": "passed",
+      "recovered_yield_kg": 7454.358556,
+      "menu_missing_values": 6
+    },
+    {
+      "scenario": "scenario_full_season_hb_dryr5r6_hn58_std_waterlimit",
+      "state": "passed",
+      "recovered_yield_kg": 8373.709486,
+      "menu_missing_values": 4
+    },
+    {
+      "scenario": "scenario_full_season_hb_drought_recovery_false_disease_signal",
+      "state": "passed",
+      "recovered_yield_kg": 7246.415849,
+      "menu_missing_values": 3
+    },
+    {
+      "scenario": "scenario_full_season_hb_heinong58_resistant_biotic_water_budget_priority",
+      "state": "passed",
+      "recovered_yield_kg": 6911.693966,
+      "menu_missing_values": 9
+    },
+    {
+      "scenario": "scenario_full_season_hb_hn60_high_fastdrain_dryr5r6",
+      "state": "passed",
+      "recovered_yield_kg": 8402.532044,
+      "menu_missing_values": 3
+    },
+    {
+      "scenario": "scenario_full_season_hb_dryr5r6_insect_threshold_waterstress",
+      "state": "passed",
+      "recovered_yield_kg": 8157.448118,
+      "menu_missing_values": 6
+    },
+    {
+      "scenario": "scenario_full_season_hb_dryer_capacity_batch_harvest_storage",
+      "state": "passed",
+      "recovered_yield_kg": 8203.897542,
+      "menu_missing_values": 2
+    },
+    {
+      "scenario": "scenario_full_season_hb_grain_moisture_sensor_failure_harvest",
+      "state": "passed",
+      "recovered_yield_kg": 9307.677282,
+      "menu_missing_values": 2
+    },
+    {
+      "scenario": "scenario_full_season_hb_laterain_shattering_drying_tradeoff",
+      "state": "passed",
+      "recovered_yield_kg": 7934.858698,
+      "menu_missing_values": 2
+    },
+    {
+      "scenario": "scenario_full_season_hb_cool_august_lategrain_laterain",
+      "state": "passed",
+      "recovered_yield_kg": 10229.01626,
+      "menu_missing_values": 2
+    },
+    {
+      "scenario": "scenario_full_season_hb_compacted_headland_stand_recovery",
+      "state": "passed",
+      "recovered_yield_kg": 7519.732315,
+      "menu_missing_values": 5
+    },
+    {
+      "scenario": "scenario_full_season_hb_hn50_hn84_hn58_mixed_stress",
+      "state": "passed",
+      "recovered_yield_kg": 7436.443684,
+      "menu_missing_values": 5
+    }
+  ]
+}

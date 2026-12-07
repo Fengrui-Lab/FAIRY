@@ -21,7 +21,7 @@ class TypeSafeJevClient(BaseLLM):
 
         self.provider = "typesafe"
         self.base_url = None
-        self.api_client = TypeSafeClient(model=model)
+        self.api_client = TypeSafeClient(model=model, timeout=self.request_timeout or 120.0)
 
     def system_one(self, state: Any, questions: dict[str, Any]) -> Any:
         return self.api_client.system_one(state=state, questions=questions)
