@@ -129,3 +129,14 @@ def test_chinese_canonical_task_uses_same_completion_rules():
     facts={'ridges':[{'ridge_id':0,'planted':True,'harvested':False}], 'inventory':{'harvest_grain_kg':2},'steps':[]}
     problems=done_problems('完成收获并入库',facts,{})
     assert len(problems)==2
+
+
+def test_region_denial_is_not_zero_yield(tmp_path):
+    cell=tmp_path/'jev_only'/'s'/'r1'/'attempt-001'
+    write(cell/'execution.json',{'state':'failed'})
+    write(cell/'s.run_report.json',{'error':{'type':'TypeSafeAPIError','message':'451 region unavailable'},
+        'usage_complete':False,'outcome':{'yield_recovery':{'recovered_yield_kg_total':0}},
+        'metrics':{'token_usage':{'total_tokens':0}}})
+    rows=summarize(tmp_path,{'settings':{'jev_only':[]},'scenarios':[{'id':'s'}],'repeats':1})
+    assert rows[0]['infrastructure_error'] is True
+    assert rows[0]['recovered_yield_kg'] is None and rows[0]['total_tokens'] is None

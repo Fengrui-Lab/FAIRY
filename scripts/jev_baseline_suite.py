@@ -151,9 +151,13 @@ def summarize(root, m):
                 metrics = report.get("metrics",{})
                 tokens = metrics.get("token_usage", {})
                 telemetry = report.get("controller_telemetry",{})
+                error = report.get("error") or {}
+                error_type = error.get("type", "")
+                infrastructure_error = any(word in error_type for word in ("API", "Authentication", "Connection", "RateLimit"))
                 complete_usage = bool(report) and report.get("usage_complete", True) and telemetry.get("usage_complete", True)
                 row = {"setting":setting,"scenario":scenario["id"],"repeat":repeat,
                     "execution":execution.get("state","pending"),"stop_reason":report.get("stopped_reason"),
+                    "infrastructure_error":infrastructure_error,"error_type":error_type,
                     "warehouse_grain_kg":inventory.get("warehouse_grain_kg"),
                     "recovered_yield_kg":recovery.get("recovered_yield_kg_total"),
                     "harvested_ridges":recovery.get("harvested_ridges"),"ridges":recovery.get("ridges"),
@@ -167,6 +171,9 @@ def summarize(root, m):
                 if setting == "llm_only" and complete_usage:
                     row.update(llm_input_tokens=tokens.get("prompt_tokens"),llm_cached_tokens=tokens.get("cached_tokens"),
                                llm_output_tokens=tokens.get("completion_tokens"))
+                if infrastructure_error:
+                    row["warehouse_grain_kg"] = None
+                    row["recovered_yield_kg"] = None
                 oracle_kg = m.get("oracle_baselines",{}).get(scenario["id"],{}).get("recovered_yield_kg_total")
                 row["oracle_recovered_yield_kg"] = oracle_kg
                 row["recovered_yield_loss_pct"] = 100 * (1-row["recovered_yield_kg"]/oracle_kg) if oracle_kg and row["recovered_yield_kg"] is not None else None
@@ -206,6 +213,7 @@ def main():
     p.add_argument("--model",default="deepseek-chat");p.add_argument("--jev-model",default="jev-latest")
     p.add_argument("--repeats",type=int,default=3);p.add_argument("--seed",type=int,default=0)
     p.add_argument("--workers",type=int,default=1)
+    p.add_argument("--settings", help="Run only these comma-separated arms; retain all arms in the manifest and summary")
     args=p.parse_args();args.output_root=args.output_root.resolve()
     if args.repeats<1 or args.workers<1:p.error("repeats/workers must be positive")
     m=prepare(args) if args.prepare else json.loads((args.output_root/"manifest.json").read_text(encoding="utf8"))
@@ -213,12 +221,17 @@ def main():
         p.error("Manifest hash mismatch")
     if args.run:
         if code_digest()!=m["code_sha256"]:p.error("Code changed since prepare; create a new manifest/output root")
-        missing=[k for k in ("DEEPSEEK_API_KEY","TYPESAFE_API_KEY") if not os.environ.get(k)]
+        selected = args.settings.split(",") if args.settings else list(m["settings"])
+        if not selected or set(selected)-set(m["settings"]):p.error("Unknown setting")
+        required = set()
+        if any(b != "jev_only" for b in selected): required.add("DEEPSEEK_API_KEY")
+        if any(b != "llm_only" for b in selected): required.add("TYPESAFE_API_KEY")
+        missing=[k for k in sorted(required) if not os.environ.get(k)]
         if missing:p.error("Missing environment variables: "+", ".join(missing))
         with ThreadPoolExecutor(max_workers=args.workers) as pool:
-            jobs=[pool.submit(run_cell,args.output_root,m,s,b,r) for s in m["scenarios"] for r in range(1,m["repeats"]+1) for b in m["settings"]]
+            jobs=[pool.submit(run_cell,args.output_root,m,s,b,r) for s in m["scenarios"] for r in range(1,m["repeats"]+1) for b in selected]
             for job in jobs:job.result()
     rows=summarize(args.output_root,m)
-    if args.run and any(r["execution"] in ("failed","timeout") for r in rows):raise SystemExit(1)
+    if args.run and any(r["execution"] in ("failed","timeout") for r in rows if r["setting"] in selected):raise SystemExit(1)
 
 if __name__=="__main__":main()
