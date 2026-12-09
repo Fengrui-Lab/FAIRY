@@ -38,5 +38,13 @@
 3. [B, 61/90](validation_runs/l3_formal90_thor_qwen35b_B_nothink_vrNWR4)
 4. [B, reruns](validation_runs/l3_formal90_thor_qwen35b_B_nothink_rerun29_nqgiBs)
 
+---
+### 可参考的使用LLM的总结实验结果的方式：
 
+#基于“实验结果目录”校验实验结果，并汇报给我。我最关注的指标是“llm_calls_with_usage、avg_total_tokens_per_agent_call、total_tokens_per_scenario、yield_loss(%)、agent_recovered_yield_kg、oracle_recovered_yield_kg、recovered_yield_loss(%)、bfcl_success(%)、core_path_correctness(%)、ktc_score(%)、ktc_adjusted、ktc(%)”
 
+#按如下尺度分别对比：
+1. Thor Qwen 35B 模型不同知识模式相同场景集合汇总
+2. Deepseek-flash模型不同知识模式相同场景集合汇总
+3. 相同知识模式，不同模型相同场景集合汇总
+4. 相同知识模式，不同模型的逐个场景
