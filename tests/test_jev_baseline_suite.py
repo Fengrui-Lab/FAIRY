@@ -141,3 +141,48 @@ def test_region_denial_is_not_zero_yield(tmp_path):
     rows=summarize(tmp_path,{'settings':{'jev_only':[]},'scenarios':[{'id':'s'}],'repeats':1})
     assert rows[0]['infrastructure_error'] is True
     assert rows[0]['recovered_yield_kg'] is None and rows[0]['total_tokens'] is None
+
+
+def test_rejected_prepare_leaves_task_artifacts_unchanged(tmp_path, monkeypatch):
+    from scripts import jev_baseline_suite as suite
+    sid = 'scenario_farm_world_field_prep'
+    monkeypatch.setattr(suite, 'scenario_ids', lambda: [sid])
+    monkeypatch.setattr(suite, 'code_digest', lambda: 'test-code')
+    oracle = tmp_path / 'oracle'
+    write(oracle / f'{sid}.json', {'recovered_yield_kg_total': 1})
+    args = SimpleNamespace(scenarios=sid, seed=0, output_root=tmp_path / 'run',
+                           oracle_baselines=oracle, model='fake', jev_model='fake', repeats=1)
+    suite.prepare(args)
+    task = args.output_root / 'tasks' / f'{sid}.txt'
+    task.write_text('preserve existing evidence', encoding='utf8')
+    before = (args.output_root / 'manifest.json').read_bytes()
+    args.model = 'different-model'
+    with pytest.raises(ValueError, match='Manifest already exists'):
+        suite.prepare(args)
+    assert task.read_text(encoding='utf8') == 'preserve existing evidence'
+    assert (args.output_root / 'manifest.json').read_bytes() == before
+
+
+def test_duplicate_arms_rejected_before_execution(tmp_path, monkeypatch, capsys):
+    import sys
+    from scripts import jev_baseline_suite as suite
+    m = {'settings': {'jev_only': []}, 'code_sha256': 'test-code'}
+    m['config_sha256'] = digest(m)
+    write(tmp_path / 'manifest.json', m)
+    monkeypatch.setattr(suite, 'code_digest', lambda: 'test-code')
+    monkeypatch.setattr(sys, 'argv', ['suite', '--output-root', str(tmp_path), '--run',
+                                    '--settings', 'jev_only,jev_only'])
+    with pytest.raises(SystemExit) as exc:
+        suite.main()
+    assert exc.value.code == 2
+    assert 'Duplicate settings' in capsys.readouterr().err
+
+
+@pytest.mark.parametrize('flag', ['--plan-note', '--budget-note'])
+def test_cli_rejects_misspelled_boolean_before_model_setup(monkeypatch, flag):
+    import sys
+    from fairy import cli
+    monkeypatch.setattr(sys, 'argv', ['fairy', flag, 'tru'])
+    with pytest.raises(SystemExit) as exc:
+        cli.main()
+    assert exc.value.code == 2

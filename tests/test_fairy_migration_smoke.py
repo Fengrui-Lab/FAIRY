@@ -1103,6 +1103,7 @@ def test_llm_max_output_tokens_default_and_environment_override(
 
 def test_openai_compatible_clients_accept_request_timeout(monkeypatch) -> None:
     monkeypatch.setenv("DEEPSEEK_API_KEY", "test-key")
+    monkeypatch.setenv("QWEN_API_KEY", "test-key")
     monkeypatch.setenv("FAIRY_LLM_REQUEST_TIMEOUT_S", "12.5")
 
     deepseek = BaseLLM.llm_builder(

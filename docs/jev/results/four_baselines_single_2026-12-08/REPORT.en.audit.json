@@ -1,0 +1,205 @@
+{
+  "selected_runs": 80,
+  "scenarios_per_arm": 20,
+  "repeat": 1,
+  "unique_cells": 80,
+  "all_usage_complete": true,
+  "same_oracle_per_scenario": true,
+  "aggregate_means_reconciled": true,
+  "terminal_matches": 79,
+  "terminal_audits": 80,
+  "extra": {
+    "llm_only": {
+      "jev_output_tokens": 0,
+      "decisions": {},
+      "tool_errors": 162,
+      "top_errors": [
+        [
+          "Weather conditions do not allow flight (rain or wind >= 12 m/s)",
+          8
+        ],
+        [
+          "Field preparation incomplete: must finish level -> base_fertilize -> form_ridges before planting (missing: ['base_fertilize'])",
+          8
+        ],
+        [
+          "FarmWorldApp.get_ridge_range_state() got an unexpected keyword argument 'end_ridge'",
+          7
+        ],
+        [
+          "Grain bin would overflow: 1025 + 980 kg > 2000 kg. Call unload_grain first.",
+          7
+        ],
+        [
+          "Insufficient fertilizer in warehouse",
+          7
+        ],
+        [
+          "Grain bin would overflow: 1064 + 980 kg > 2000 kg. Call unload_grain first.",
+          5
+        ],
+        [
+          "Grain bin would overflow: 1467 + 980 kg > 2000 kg. Call unload_grain first.",
+          5
+        ],
+        [
+          "Insufficient fertilizer in spreader: need 200.0 kg, have 40.0 kg",
+          4
+        ]
+      ],
+      "harvest_calls": 385,
+      "tool_terminal_records": 2280,
+      "explicit_type_errors": 7
+    },
+    "jev_only": {
+      "jev_output_tokens": 13202360,
+      "decisions": {
+        "jev": 4323,
+        "llm": 0,
+        "llm_arguments": 0
+      },
+      "tool_errors": 1751,
+      "top_errors": [
+        [
+          "Robot is currently charging",
+          841
+        ],
+        [
+          "Drone is currently charging",
+          327
+        ],
+        [
+          "Invalid ridge range [44, 64]",
+          226
+        ],
+        [
+          "Battery 0.1% below minimum 15%",
+          40
+        ],
+        [
+          "Battery 0.2% below minimum 15%",
+          27
+        ],
+        [
+          "Battery 0.0% below minimum 15%",
+          24
+        ],
+        [
+          "Battery 0.3% below minimum 15%",
+          21
+        ],
+        [
+          "Battery 0.4% below minimum 15%",
+          21
+        ]
+      ],
+      "harvest_calls": 0,
+      "tool_terminal_records": 4316,
+      "explicit_type_errors": 0
+    },
+    "reflex_selective": {
+      "jev_output_tokens": 2314005,
+      "decisions": {
+        "jev": 445,
+        "llm": 2353,
+        "llm_arguments": 0
+      },
+      "tool_errors": 77,
+      "top_errors": [
+        [
+          "Weather conditions do not allow flight (rain or wind >= 12 m/s)",
+          16
+        ],
+        [
+          "Insufficient fertilizer in spreader: need 200.0 kg, have 0.0 kg",
+          12
+        ],
+        [
+          "Field preparation incomplete: must finish level -> base_fertilize -> form_ridges before planting (missing: ['base_fertilize'])",
+          10
+        ],
+        [
+          "Grain moisture too high for harvest (>18%) on ridges [0, 1, 2, 3]",
+          9
+        ],
+        [
+          "Robot is currently charging",
+          3
+        ],
+        [
+          "Grain moisture too high for harvest (>18%) on ridges [32, 33, 34, 35]",
+          2
+        ],
+        [
+          "Insufficient fungicide in tank: need 64.0 L, have 16.0 L",
+          2
+        ],
+        [
+          "drying capacity exceeded: 6365.62 kg pending, capacity 5200.00 kg/day",
+          2
+        ]
+      ],
+      "harvest_calls": 325,
+      "tool_terminal_records": 2780,
+      "explicit_type_errors": 0
+    },
+    "our_hybrid": {
+      "jev_output_tokens": 7735868,
+      "decisions": {
+        "jev": 2078,
+        "llm": 823,
+        "llm_arguments": 0
+      },
+      "tool_errors": 468,
+      "top_errors": [
+        [
+          "Battery 0.0% below minimum 15%",
+          122
+        ],
+        [
+          "Robot is currently charging",
+          70
+        ],
+        [
+          "Weather conditions do not allow flight (rain or wind >= 12 m/s)",
+          24
+        ],
+        [
+          "Invalid ridge range [60, 67]",
+          18
+        ],
+        [
+          "Insufficient fertilizer in spreader: need 200.0 kg, have 0.0 kg",
+          16
+        ],
+        [
+          "Insufficient HEINONG84 seeds in hopper: need 27140, have 1460",
+          14
+        ],
+        [
+          "Already have 'grader' attached.",
+          13
+        ],
+        [
+          "No implement attached.",
+          11
+        ]
+      ],
+      "harvest_calls": 410,
+      "tool_terminal_records": 2881,
+      "explicit_type_errors": 10
+    }
+  },
+  "source_sha256": {
+    "D:\\coding\\Farm\\FAIRY-rafactor\\docs\\jev\\results\\four_baselines_single_2026-12-08\\results.json": "02ef2aa12ac7f44d7e93b4acab5e81ffe69b79747fccb176393b648aed63d793",
+    "D:\\coding\\Farm\\FAIRY-rafactor\\docs\\jev\\results\\four_baselines_single_2026-12-08\\statistics.json": "b0fb99e2adbc328012d8820dac81b41e990dbdb9a21f0bfc1848d066e73c569e",
+    "D:\\coding\\Farm\\FAIRY-rafactor\\docs\\jev\\results\\four_baselines_single_2026-12-08\\manifest.json": "4167d060701144d8ccfcd9a42ec4e0be114f5d666b6de1e81578ab311a51797e",
+    "D:\\coding\\Farm\\FAIRY-rafactor\\docs\\jev\\results\\four_baselines_single_2026-12-08\\terminal_audit.json": "a5e2e490edb4c406f17df65056778d5f2890103c72af29f12ab0f65a390d707e",
+    "D:\\coding\\Farm\\FAIRY-rafactor\\validation_runs\\jev_cn_single_v1\\replay_analysis\\rows.json": "7992e430898acd8ef31a6e7129c672eccd3a8661a95cc775bbc8213376c0f1a1",
+    "D:\\coding\\Farm\\FAIRY-rafactor\\validation_runs\\deepseek_jev_four_baselines_v2\\replay_analysis\\rows.json": "8955b95ebfb34eb533b611a9a95666b85a879cdf4bb23bbe1c06a84d3f8c6316",
+    "D:\\coding\\Farm\\FAIRY-rafactor\\validation_runs\\deepseek_jev_four_baselines_v2\\replay_analysis\\terminal_audit.json": "d02de1994b32f14c939efb893502451e7a886c35b292b85807396217778edb8d",
+    "D:\\coding\\Farm\\FAIRY-Jev-LLM\\docs\\jev\\review.md": "1ca937f6cd7060efd1d4dc123b892e288144c3804a789a133a60741775ace317",
+    "D:\\coding\\Farm\\FAIRY-Jev-LLM\\docs\\jev\\better_hybrid.md": "ea6e75465ec17ec94a2bfcc3fa8edb01c66d222e41eafe8d2d46e6df5c711dbb",
+    "D:\\qq文件夹\\丰瑞\\11月\\Experiment Baselines_Comparison Report-261124-EN.md": "12e14fe7054ca20450f34e9b2c8ca9ba15efec03574d55a4b77bcf565dcb134e"
+  }
+}

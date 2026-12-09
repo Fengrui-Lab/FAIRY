@@ -1,6 +1,6 @@
 # Jev / Hybrid 导航与 Fixes03 迁移审计
 
-日期：2026-12-06。本文记录代码迁移，不代表新的在线 baseline 结果。
+历史迁移记录日期：2026-12-06。2026-12-09 补充：当前模式、命令、改动地图和测试限制请先阅读 [当前使用指南](README.md)；正式四组结果见 [英文报告](results/four_baselines_single_2026-12-08/REPORT.en.md)。以下迁移记录中的“尚未运行”描述仅代表当时状态。
 
 ## 提交与工作区
 
@@ -94,4 +94,4 @@ better_hybrid.md 记录：LLM alone 与 old hybrid 各 19 次，新 Hybrid 为 1
 ## 补充阅读（迁移后的复核）
 
 - [PROGRESS 完整中文译本](PROGRESS.zh-CN.md)：保留源项目历史，覆盖 34 个二级章节、32 张表；不代表本分支新实验。
-- [迁移完成度与缺陷审计](REFACTOR_STATUS.zh-CN.md)：已完成能力、尚未验证项目、已知问题及后续验收标准。应以此文补充理解上面的“完成迁移”：目前是兼容接入完成，不是四组 baseline 全量验收完成。
+- 早期迁移完成度与缺陷审计已移至 `D:/coding/Farm/文档/FAIRY-jev-fixes03/intermediate-2026-12-09/REFACTOR_STATUS.zh-CN.md`；其状态已被[当前使用指南](README.md)及正式结果报告更新。

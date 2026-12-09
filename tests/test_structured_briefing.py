@@ -192,10 +192,10 @@ class StructuredBriefingTests(unittest.TestCase):
 
     def test_packaged_guidelines_always_bind_two_external_sources(self):
         path = structured._KNOWLEDGE_ROOT
-        manifest = json.loads((path / "manifest.json").read_text())
-        mappings = json.loads((path / "scenario_guidelines.json").read_text())["scenarios"]
-        guides = json.loads((path / "guides.json").read_text())["guides"]
-        plans = json.loads((path / "plans.json").read_text())["plans"]
+        manifest = json.loads((path / "manifest.json").read_text(encoding="utf8"))
+        mappings = json.loads((path / "scenario_guidelines.json").read_text(encoding="utf8"))["scenarios"]
+        guides = json.loads((path / "guides.json").read_text(encoding="utf8"))["guides"]
+        plans = json.loads((path / "plans.json").read_text(encoding="utf8"))["plans"]
         self.assertEqual(set(mappings), set(manifest["scenario_ids"]))
         self.assertEqual(set(plans), set(manifest["scenario_ids"]))
         self.assertEqual(len(mappings), 90)
@@ -455,7 +455,7 @@ class StructuredScenarioTests(unittest.TestCase):
                 self.assertNotIn("<scenario_specific_plan>", user)
 
     def test_all_formal_scenarios_support_empty_and_full_configuration(self):
-        ids = (ROOT / "scripts/fullseason/formal_90_scenario_ids.txt").read_text().splitlines()
+        ids = (ROOT / "scripts/fullseason/formal_90_scenario_ids.txt").read_text(encoding="utf8").splitlines()
         ids = [s.strip() for s in ids if s.strip() and not s.startswith("#")]
         self.assertEqual(len(ids), 90)
         for scenario_id in ids:

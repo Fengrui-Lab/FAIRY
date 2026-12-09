@@ -58,9 +58,6 @@ def prepare(args):
         _, _, tools = build_toolset(list(scenario.apps), excluded_tool_names=FARM_AGENT_HIDDEN_TOOL_NAMES)
         farm = next(a for a in scenario.apps if a.__class__.__name__ == "FarmWorldApp")
         menus = build_tool_menus(tools, task_text=task, num_ridges=farm.num_ridges)
-        task_path = args.output_root / "tasks" / f"{sid}.txt"
-        task_path.parent.mkdir(parents=True, exist_ok=True)
-        task_path.write_text(task, encoding="utf8")
         scenarios.append({"id": sid, "kwargs": {**kwargs, "agent_task_override": task},
                           "task_sha256": digest(task), "menu_tools": len(menus),
                           "tools_without_jev_menu": sorted(set(tools)-set(menus))})
@@ -83,6 +80,11 @@ def prepare(args):
     path = args.output_root / "manifest.json"
     if path.exists() and json.loads(path.read_text(encoding="utf8")) != manifest:
         raise ValueError("Manifest already exists with different code/configuration; use a new output root")
+    # Validate the complete manifest before touching any existing task artifacts.
+    for scenario in scenarios:
+        task_path = args.output_root / "tasks" / f"{scenario['id']}.txt"
+        task_path.parent.mkdir(parents=True, exist_ok=True)
+        task_path.write_text(scenario["kwargs"]["agent_task_override"], encoding="utf8")
     write(path, manifest)
     print(f"Prepared {len(scenarios)} scenarios x 4 arms x {args.repeats} repeats; no keys used", flush=True)
     return manifest
@@ -223,6 +225,7 @@ def main():
         if code_digest()!=m["code_sha256"]:p.error("Code changed since prepare; create a new manifest/output root")
         selected = args.settings.split(",") if args.settings else list(m["settings"])
         if not selected or set(selected)-set(m["settings"]):p.error("Unknown setting")
+        if len(selected) != len(set(selected)):p.error("Duplicate settings would run the same cell concurrently")
         required = set()
         if any(b != "jev_only" for b in selected): required.add("DEEPSEEK_API_KEY")
         if any(b != "llm_only" for b in selected): required.add("TYPESAFE_API_KEY")

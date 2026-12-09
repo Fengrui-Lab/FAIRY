@@ -59,3 +59,11 @@ def test_reply_looks_like_chat_completion():
     response.status = "incomplete"
     response.incomplete_details = SimpleNamespace(reason="max_output_tokens")
     assert OpenAILLM._as_chat_completion(response).choices[0].finish_reason == "length"
+
+    response.usage = None
+    completion = OpenAILLM._as_chat_completion(response)
+    assert completion.usage is None  # Missing usage must not become a measured zero.
+    from fairy.agents.agent.messages import Messages
+    messages = Messages()
+    messages.llm_response(completion, 0)
+    assert messages.runtime_metrics[-1]['usage_complete'] is False

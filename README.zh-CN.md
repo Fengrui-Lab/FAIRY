@@ -1,5 +1,7 @@
 # FAIRY
 
+[Jev 迁移：模式命令、改动导航与验证](docs/jev/README.md)
+
 [English README](README.md) | [端到端实验复现指南（英文）](docs/replication/README.md)
 
 FAIRY 是一个农场智能体仿真运行时，用于执行 FARM 场景、通过 OpenAI-compatible function calling 暴露农场操作工具、推进天气/土壤/作物生长/产量恢复等物理过程，并生成紧凑的 run bundle，用于检查 workflow、重放轨迹和计算 FOS/yield loss。

@@ -125,7 +125,15 @@ def advance_physics_time(
         }
 
     elapsed = target_sim_time - physics.last_physics_sim_time
-    if elapsed <= 0.0:
+    # Two writes can share a clock tick (especially during fast offline replay).
+    # New queued inputs still need applying; only a repeated read is a no-op.
+    # Otherwise queue batching depends on wall-clock resolution and changes
+    # treatment/management updates for the same recorded action sequence.
+    pending_inputs = (
+        physics.pending_management_actions_by_ridge
+        or physics.pending_treatments_by_ridge
+    )
+    if elapsed < 0.0 or (elapsed == 0.0 and not pending_inputs):
         return {"status": "noop", "day_ticks_run": 0, "elapsed_s": elapsed}
 
     days_to_run = _dates_between(physics.last_physics_sim_time, target_sim_time)

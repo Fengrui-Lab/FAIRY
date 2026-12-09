@@ -225,7 +225,7 @@ class OpenAILLM(BaseLLM):
                 completion_tokens_details=CompletionTokensDetails(
                     reasoning_tokens=getattr(output_details, "reasoning_tokens", 0) or 0
                 ),
-            ),
+            ) if usage is not None else None,
         )
 
     def to_dict(self):
