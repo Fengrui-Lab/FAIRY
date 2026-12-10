@@ -347,6 +347,29 @@
     const delta = Number((value - reference).toFixed(6));
     return (delta < 0 ? '−' : delta > 0 ? '+' : '') + fieldNumber(Math.abs(delta), digits, unit);
   }
+  function changeTag(text, direction, explanation) {
+    return '<span class="farm-delta ' + (direction > 0 ? 'is-up' : 'is-down') +
+      '" title="' + html(explanation) + '" aria-label="' + html('Δ Original ' + text + '. ' + explanation) + '">' +
+      'Δ Original <span class="farm-delta-value">' + html(text) + '</span></span>';
+  }
+  function seasonValue(metrics, key) {
+    const value = metrics?.[key];
+    if (!Number.isFinite(value)) return null;
+    return key === 'recovered_yield_loss(%)' ? 100 - value : value;
+  }
+  function seasonChange(value, original) {
+    if (value === null || original === null || value === original) return '';
+    const difference = value - original;
+    const relative = original !== 0;
+    const change = relative ? difference / original * 100 : difference;
+    const magnitude = Math.abs(change).toFixed(2);
+    const text = (change > 0 ? '+' : '−') + (magnitude === '0.00' ? '<0.01' : magnitude) +
+      (relative ? '%' : ' pp');
+    const explanation = relative
+      ? 'Relative change vs Original (' + original.toFixed(2) + '%).'
+      : 'Change vs Original in percentage points because Original is 0.00%.';
+    return changeTag(text, change, explanation);
+  }
   function seasonResult() {
     const atEnd = archive.length > 1 && farm.step === archive.length - 1;
     const heading = '<h3>Season result</h3>';
@@ -355,18 +378,16 @@
       return heading + '<p>No completed season result</p>';
     }
     return heading + [
-      ['Recovered yield loss', 'recovered_yield_loss(%)', -1],
-      ['KTC', 'ktc(%)', 1]
-    ].map(([label, key, direction]) => {
-      const value = run.metrics[key], original = run.base_metrics?.[key];
-      const hasBoth = Number.isFinite(value) && Number.isFinite(original);
-      const delta = hasBoth ? Number((value - original).toFixed(2)) : 0;
-      const improved = delta * direction > 0;
-      const change = improved ? '<small>' + (delta < 0 ? '−' : '+') +
-        Math.abs(delta).toFixed(2) + ' pp vs Original</small>' : '';
-      return '<div class="farm-season-score' + (improved ? ' is-improved' : '') + '"><span>' +
-        label + '</span><b>' + (Number.isFinite(value) ? value.toFixed(2) + '%' : '—') +
-        '</b>' + change + '</div>';
+      ['Yield preserved', 'yield-preserved', 'recovered_yield_loss(%)',
+        'Recovered yield as a percentage of the Oracle’s recovered yield. It can exceed 100%.'],
+      ['KTC', 'ktc', 'ktc(%)', '']
+    ].map(([label, id, key, hint]) => {
+      const value = seasonValue(run.metrics, key), original = seasonValue(run.base_metrics, key);
+      const description = hint ? ' title="' + html(hint) + '"' : '';
+      return '<div class="farm-season-score" data-score="' + id + '"><span class="farm-score-label"' +
+        description + '>' + label + '</span><span class="farm-reading"><b>' +
+        (value === null ? '—' : value.toFixed(2) + '%') + '</b>' + seasonChange(value, original) +
+        '</span></div>';
     }).join('');
   }
   function metricPanel(state) {
@@ -388,12 +409,14 @@
       const before = digits ? fieldNumber(base, digits, unit) : base || '—';
       const changed = original && formatted !== before;
       const numericChange = Number.isFinite(value) && Number.isFinite(base);
-      const baseline = changed ? '<small>Original ' + html(before) +
-        (numericChange ? ' · Δ ' + fieldDelta(value, base, digits, unit) : '') + '</small>' : '';
+      const change = changed && numericChange ? changeTag(fieldDelta(value, base, digits, unit), value - base,
+        'Change in ' + name.toLowerCase() + ' vs Original (' + before + ').') : '';
+      const baseline = changed ? '<small>Original ' + html(before) + '</small>' : '';
       const oracleDiff = digits ? '<small>Δ Oracle ' + fieldDelta(value, oracle, digits, unit) + '</small>' : '';
       return '<button class="farm-metric' + (changed ? ' is-changed' : '') + '" data-farm-action="library-' +
-        key + '" aria-label="' + name + ' in Agronomic Library"><span class="farm-k">' + name + icon('link', 13) + '</span><b>' +
-        html(formatted) + '</b>' + baseline + oracleDiff + '</button>';
+        key + '" aria-label="' + name + ' in Agronomic Library" aria-describedby="field-reading-' + key +
+        '"><span class="farm-k">' + name + icon('link', 13) + '</span><span class="farm-reading" id="field-reading-' +
+        key + '"><b>' + html(formatted) + '</b>' + change + '</span>' + baseline + oracleDiff + '</button>';
     }).join('');
     const options = state.ridges.map((_, i) => '<option' + (i === farm.ridge ? ' selected' : '') + '>' + i + '</option>').join('');
     return '<aside class="farm-inspector farm-field-inspector"><section class="farm-results">' +
