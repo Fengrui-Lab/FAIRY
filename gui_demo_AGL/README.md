@@ -1,22 +1,28 @@
 # FAIRY Agronomic Workspace
 
-The local Web app has 20 L3-mini entry points. The branch supplies the UI, server and replay code. A separate private ZIP supplies the recorded runs, Oracle workflows, PDFs, evidence indexes, covers and crop illustrations. The app opens on the user's own computer. The Git checkout and the ZIP can be distributed independently.
+The FAIRY workspace connects recorded tool calls with the field state at each step, related agronomic evidence and season outcomes. For example, you can follow a sowing-depth setting from a planting call to the cited page of a field guide, then change the depth in a saved workflow version and replay the season against the same Oracle baseline.
+
+## Demonstration scope
+
+FAIRY's full agronomic knowledge library brings together scenario workflows, agronomic parameters and source-linked evidence. This open-source demonstration uses a curated subset of that library to illustrate the architecture and replay method across 20 L3-mini scenarios. The runtime data pack includes 70 reference Oracle workflows and 34 PDF sources indexed by crop, cultivar, seed spacing, sowing depth and ridge width.
+
+The FAIRY checkout provides the interface, retrieval and replay code. The project team distributes the demonstration data separately as `fairy-agl-runtime-v1.zip`. The same indexing and replay workflow supports additional sources through the extension formats below.
 
 ## Run after cloning
 
-From the root of the FAIRY checkout on macOS or Linux, with Python 3.12 and uv installed:
+Obtain the runtime data pack from the project team. From the root of the FAIRY checkout on macOS or Linux, run the following commands with Python 3.12 and uv installed.
 
 ```sh
 uv sync --frozen
-.venv/bin/python -B gui_demo_AGL/bundle.py install /path/to/fairy-agl-data-v1.zip
+.venv/bin/python -B gui_demo_AGL/bundle.py install /path/to/fairy-agl-runtime-v1.zip
 ./gui_demo_AGL/start.sh
 ```
 
 Open **http://127.0.0.1:4178**. Press Ctrl-C in the launcher terminal to stop. Use `./gui_demo_AGL/start.sh --port 4179` to choose a different local port, or set `AGL_PYTHON` to an existing interpreter with the repository's locked dependencies. An internet connection is needed to fetch uncached dependencies on first setup.
 
-The launcher accepts a DeepSeek API key through a hidden terminal prompt or the `DEEPSEEK_API_KEY` environment variable. Press Enter to use the farm, workflow and library without a key. The star editor displays the key requirement. To enable it later, stop the server and restart the launcher. It keeps the key in process memory. When a user requests a proposal, the backend sends DeepSeek the selected step IDs, their tool names and inputs, and the user's instruction. The default model is `deepseek-flash`; set `AGL_DEEPSEEK_MODEL` to select another DeepSeek tool-calling model.
+Press Enter at the launcher's optional key prompt to explore the farm, workflow and library. For editing proposals, enter a DeepSeek API key at the hidden prompt or set `DEEPSEEK_API_KEY` before starting the launcher. The server keeps the key in process memory. When a user requests a proposal, the backend sends DeepSeek the selected step IDs, their tool names and inputs, and the user's instruction. The default model is `deepseek-flash`. Set `AGL_DEEPSEEK_MODEL` to select another DeepSeek tool-calling model.
 
-## Prepare the private ZIP
+## Build the data packs
 
 In the maintainer checkout, the source collection lives in `gui_demo_AGL/additional-data-sources/`. The runs are read from the selected B-mode batch ending in `DkOhBQ` under `validation_runs/`. The package includes the archived inputs needed for replay and rebuilding both indexes.
 
@@ -24,10 +30,12 @@ In the maintainer checkout, the source collection lives in `gui_demo_AGL/additio
 .venv/bin/python -B gui_demo_AGL/run_data.py
 .venv/bin/python -B gui_demo_AGL/knowledge.py
 .venv/bin/python -B gui_demo_AGL/bundle.py check
-.venv/bin/python -B gui_demo_AGL/bundle.py build
+.venv/bin/python -B gui_demo_AGL/bundle.py build --runtime
 ```
 
-The default output is `gui_demo_AGL/dist/fairy-agl-data-v1.zip`. To produce a later release, pass a new ZIP filename to `build`. The builder prints the archive's SHA-256 for sharing with recipients. The application directory's Git ignore rules cover private data, archives, design examples and local edit history. The installer checks all member digests and the fixed scenario catalog before activating a pack. Installation and edited versions stay inside `gui_demo_AGL/`. Restart the app after importing another pack.
+The runtime build writes `gui_demo_AGL/dist/fairy-agl-runtime-v1.zip`. It selects the PDFs and covers cited by the current indexes, their supporting extraction records, the field illustrations and the archived inputs for workflow replay. To archive the full source collection in the active library, use `bundle.py build`, which writes `gui_demo_AGL/dist/fairy-agl-data-v1.zip`. For a subsequent release, supply a fresh filename, for example `bundle.py build --runtime gui_demo_AGL/dist/fairy-agl-runtime-v2.zip`.
+
+The builder prints the archive's SHA-256 for sharing with recipients. The installer checks all member digests and the scenario catalog before activating the pack. Installation and edited versions stay inside `gui_demo_AGL/`. Restart the app after importing another pack.
 
 `bundle.py paths` prints the active library and archived inputs. In an imported checkout the library is `additional-data-sources/installed/<pack-id>/library/` and archived inputs are under its sibling `archive/`. A previous pack and its saved edits stay on disk when a new one is activated. A saved edit checks its source hashes before opening.
 

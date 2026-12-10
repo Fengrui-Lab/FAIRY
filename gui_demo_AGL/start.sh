@@ -9,7 +9,7 @@ if [[ ! -x "$agl_python" ]]; then
   exit 1
 fi
 if ! ( cd "$agl_dir" && "$agl_python" -B -c 'from data_paths import DATA; import sys; sys.exit(0 if all((DATA / p).is_file() for p in ("indexes/runs.jsonl", "indexes/l3_neighbors.jsonl", "indexes/agronomic_evidence.jsonl", "pics/star.png")) else 1)' ); then
-  echo "Install the private data pack first: python3 gui_demo_AGL/bundle.py install /path/to/fairy-agl-data-v1.zip" >&2
+  echo "Install the UI data pack with: python3 gui_demo_AGL/bundle.py install /path/to/fairy-agl-runtime-v1.zip" >&2
   exit 1
 fi
 if [[ -z "${DEEPSEEK_API_KEY:-}" && -t 0 ]]; then

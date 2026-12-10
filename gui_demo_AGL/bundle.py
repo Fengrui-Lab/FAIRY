@@ -15,6 +15,7 @@ from data_paths import ACTIVE, ARCHIVE_ROOT, DATA, HERE, INSTALLS, REPO
 FORMAT = "fairy-agl-data-v1"
 MANIFEST = "manifest.json"
 DEFAULT_OUTPUT = HERE / "dist" / (FORMAT + ".zip")
+RUNTIME_OUTPUT = HERE / "dist" / "fairy-agl-runtime-v1.zip"
 LIBRARY_FILES = (
     "indexes/*.jsonl", "pdfs/*.pdf", "pdfs/soybean_sources.csv", "extractions/*.csv",
     "agronomic_supplement.json", "knowledge-extensions/**/*.json", "knowledge-extensions/**/*.jsonl",
@@ -102,12 +103,45 @@ def inputs():
     return sources
 
 
-def build(target):
+def runtime_inputs():
+    files = inputs()
+    names = REQUIRED | {name for name in files if name.startswith(("archive/", "library/crop-stages/"))}
+    sources = {}
+    for group in rows(DATA / "indexes/agronomic_evidence.jsonl"):
+        for entry in group["sources"]:
+            sources[entry["source_id"]] = entry["document"]
+            if entry.get("origin", "").startswith("extractions/"):
+                names.add("library/" + entry["origin"])
+
+    for source_id, document in sources.items():
+        names.add("library/pdfs/" + document)
+        names.add(f"library/covers/source-{source_id}.jpg")
+        extraction = f"library/extractions/{source_id}.csv"
+        if extraction in files:
+            names.add(extraction)
+
+    # Extension descriptors are read alongside the document or execution they identify.
+    for descriptor in (DATA / "knowledge-extensions/pdfs").glob("*.json"):
+        if json.loads(descriptor.read_text(encoding="utf-8"))["source_id"] in sources:
+            names.add("library/" + descriptor.relative_to(DATA).as_posix())
+    for group in rows(DATA / "indexes/l3_neighbors.jsonl"):
+        for peer in group["neighbors"]:
+            if peer["workflow_path"].startswith("knowledge-extensions/"):
+                names.add("library/" + peer["workflow_path"])
+                names.add(f"library/knowledge-extensions/l3/{peer['scenario_id']}.json")
+
+    missing = names - files.keys()
+    if missing:
+        raise ValueError("Missing runtime data: " + ", ".join(sorted(missing)))
+    return {name: files[name] for name in names}
+
+
+def build(target, *, runtime=False):
     target = target.resolve()
     target.parent.mkdir(parents=True, exist_ok=True)
     if target.exists():
         raise ValueError("Choose a new output filename to preserve the existing package.")
-    files = inputs()
+    files = runtime_inputs() if runtime else inputs()
     entries = {}
     # Publish a complete archive only after ZipFile writes its central directory.
     with tempfile.NamedTemporaryFile(dir=target.parent, prefix=".packing-", delete=False) as temp:
@@ -187,13 +221,15 @@ def install(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     cmds = parser.add_subparsers(dest="command", required=True)
-    cmds.add_parser("build").add_argument("output", nargs="?", type=Path, default=DEFAULT_OUTPUT)
+    build_cmd = cmds.add_parser("build")
+    build_cmd.add_argument("output", nargs="?", type=Path)
+    build_cmd.add_argument("--runtime", action="store_true", help="Package the sources used by the indexed UI scenarios")
     cmds.add_parser("install").add_argument("zipfile", type=Path)
     cmds.add_parser("check")
     cmds.add_parser("paths")
     args = parser.parse_args()
     if args.command == "build":
-        build(args.output)
+        build(args.output or (RUNTIME_OUTPUT if args.runtime else DEFAULT_OUTPUT), runtime=args.runtime)
     elif args.command == "install":
         install(args.zipfile)
     elif args.command == "check":
