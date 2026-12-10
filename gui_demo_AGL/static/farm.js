@@ -1,9 +1,30 @@
 (() => {
   const farm = { step: 0, ridge: 0, view: '', selection: null, zoom: 1 };
   const orbitPose = {azimuth:-.45,elevation:.72,zoom:1};
-  let observer, timer, orbit;
+  let observer, timer, orbit, motionFrame, actions, stepOptions;
+  let progress=1, originTime=null, paintMotion=null, continuePlayback=false, continueAction=false;
+  function elapsed() {
+    return originTime===null ? progress : Math.min(1,(performance.now()-originTime)/actions[farm.step].duration);
+  }
+  function freeze() {
+    progress=elapsed();originTime=null;
+    cancelAnimationFrame(motionFrame);
+  }
+  function startMotion(from=0) {
+    progress=from;
+    originTime=performance.now()-from*actions[farm.step].duration;
+  }
+  function paint() {
+    cancelAnimationFrame(motionFrame);
+    const time=elapsed();
+    const action=actions[farm.step];
+    const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    paintMotion?.(window.FarmMotion.snapshot(action,reduced?1:time));
+    if(action.actor && time<1 && originTime!==null && !reduced)motionFrame=requestAnimationFrame(paint);
+  }
   function clearView(){
     stop();
+    freeze();paintMotion=null;
     observer?.disconnect(); observer=null;
     orbit?.dispose(); orbit=null;
   }
@@ -31,12 +52,13 @@
   function button(name, action, content, cls='') {
     return '<button type="button" class="'+cls+'" data-farm-action="'+action+'" aria-label="'+name+'" title="'+name+'">'+content+'</button>';
   }
-  function stateAt(step) {
+  function stateAt(step, field = data) {
+    const events = field.archive;
     const empty = () => ({stage:'Unknown',planted:false,harvested:false,cycle:'initial'});
-    const state = {ridges:Array.from({length:data.ridge_count},empty),width:null,devices:{},sensors:{}};
+    const state = {ridges:Array.from({length:field.ridge_count},empty),width:null,devices:{},sensors:{}};
     for (let i=0;i<=step;i++) {
-      const e=archive[i];
-      if (i && archive[i-1].time.slice(0,10)!==e.time.slice(0,10)) {
+      const e=events[i];
+      if (i && events[i-1].time.slice(0,10)!==e.time.slice(0,10)) {
         for (const r of state.ridges) if(r.planted && !r.harvested) r.stage='Unknown';
       }
       if(e.width!=null) {
@@ -94,7 +116,7 @@
     const channels=[1,3,5].map(i=>Math.max(0,Math.min(255,parseInt(color.slice(i,i+2),16)+adjustment)));
     return 'rgb('+channels.join(',')+')';
   }
-  const coord = {tractor:[15.6,-1.48],robot:[6.8,-1.75],mavic:[8.4,-1.9],matrice:[10.4,-1.95],warehouse:[20.4,-2.15],soil:[.35,2.72],canopy:[22.8,2.72]};
+  const yard = {tractor:[15.6,-1.48],robot:[6.8,-1.75],mavic:[8.4,-1.9],matrice:[10.4,-1.95],warehouse:[20.4,-2.15],soil:[.35,2.72],canopy:[22.8,2.72]};
   function seeded(v) { const n=Math.sin(v*78.233+1.31)*43758.5453;return n-Math.floor(n); }
   function renderOverview(canvas,state) {
     if(!canvas.isConnected) return;
@@ -102,6 +124,7 @@
     if(!w || !h) return;
     const dpi=Math.min(devicePixelRatio||1,2); canvas.width=Math.round(w*dpi);canvas.height=Math.round(h*dpi);
     const ctx=canvas.getContext('2d');ctx.scale(dpi,dpi);
+    let coord={...yard};
     const top=true, a=1,b=0;
     const slope=top?1:.59, elev=top?0:.94;
     const project=(x,y,z=0)=>[x*a-y*b,(x*b+y*a)*slope-z*elev];
@@ -196,10 +219,6 @@
     // Back row of the equipment yard, then the recorded field strips.
     const equipmentIds=new Set(devices.map(([id])=>id));
     if(equipmentIds.has('warehouse')) warehouse();
-    if(equipmentIds.has('tractor')) tractor();
-    if(equipmentIds.has('matrice')) drone('matrice',true);
-    if(equipmentIds.has('mavic')) drone('mavic',false);
-    if(equipmentIds.has('robot')) robot();
     for(let id=0;id<state.ridges.length;id++){
       const y=ymin+id*dy,r=state.ridges[id],color=stageColor(r);
       const green=!r.harvested && color;
@@ -232,20 +251,16 @@
     canvas.farmHit=(clientX,clientY)=>{
       const u=clientX-rect.left,v=clientY-rect.top;
       const sensor=sensorHits.find(s=>Math.hypot(s.screen[0]-u,s.screen[1]-v)<7);
-      if(sensor) return {key:sensor.group,id:sensor.id};
       const pts=Object.entries(coord).filter(([key])=>equipmentIds.has(key) && !['soil','canopy'].includes(key)).map(([key,[x,y]])=>[key,p(x,y,top?0:key==='warehouse'?.6:.22)]);
       let near=null,dist=Infinity;
       for(const [key,q] of pts){const d=Math.hypot(q[0]-u,q[1]-v);if(d<dist){dist=d;near=key;}}
       if(dist<Math.max(12,scale*.90))return {key:near};
+      if(sensor) return {key:sensor.group,id:sensor.id};
       const xx=(u-tx)/scale,yy=(v-ty)/scale/slope;
       const wx=xx*a+yy*b,wy=-xx*b+yy*a;
       if(wx>=xmin && wx<=xmax && wy>=ymin && wy<=ymax) return {key:'crop',ridge:Math.min(state.ridges.length-1,Math.floor((wy-ymin)/dy))};
       return null;
     };
-    if (farm.selection && coord[farm.selection] && !['soil','canopy'].includes(farm.selection)){
-      const q=p(...coord[farm.selection],.65);
-      ctx.beginPath();ctx.ellipse(q[0],q[1]+2,scale*1.15,scale*.61,-.25,0,Math.PI*2);ctx.strokeStyle='#416860';ctx.lineWidth=1.8;ctx.stroke();
-    }
     function mapLabel(text,anchor,offsetX,offsetY,align='center') {
       const x=anchor[0]+offsetX,y=anchor[1]+offsetY;
       ctx.font='500 10px -apple-system, BlinkMacSystemFont, sans-serif';
@@ -257,10 +272,6 @@
       ctx.fillStyle='#51604d';ctx.fillText(text,x,y);
     }
     if (top && scale>12) {
-      for (const [key,dx,dy] of [['robot',-12,-25],['mavic',1,25],['matrice',8,-25],['tractor',0,27],['warehouse',0,-scale*1.8]]) {
-        if(!equipmentIds.has(key)) continue;
-        const origin=coord[key];mapLabel(devices.find(d=>d[0]===key)[1],p(...origin),dx,dy);
-      }
       for (const id of new Set([0,Math.floor((state.ridges.length-1)/2),state.ridges.length-1])) {
         const origin=p(xmin,ymin+(id+.5)*dy);
         mapLabel('R'+id,origin,-13,0,'right');
@@ -274,6 +285,38 @@
     const dx=-b, dyNorth=-a*slope, mag=Math.hypot(dx,dyNorth);
     const north=document.querySelector('#panel .farm-north i');
     if(north) north.style.transform='rotate('+Math.atan2(-dx/mag,-dyNorth/mag)+'rad)';
+    // Keep the textured field in a backing canvas; only devices and work overlays change per frame.
+    const background=document.createElement('canvas');
+    background.width=canvas.width;background.height=canvas.height;
+    background.getContext('2d').drawImage(canvas,0,0);
+    function ring(point,radius,color) {
+      ctx.beginPath();ctx.ellipse(...point,radius,radius*.70,0,0,Math.PI*2);
+      ctx.strokeStyle=color;ctx.lineWidth=1.8;ctx.stroke();
+    }
+    paintMotion=({action,positions,t})=>{
+      ctx.drawImage(background,0,0,w,h);
+      coord={...yard};
+      for(const [key,{point:[x,z]}] of Object.entries(positions))coord[key]=[xmin+x*(xmax-xmin),ymin+z*(ymax-ymin)];
+      for(const id of action.ridges){
+        const y=ymin+id*dy;
+        surf(xmin,y,xmax,y+dy,0,'rgba(53,144,157,.21)');
+        line([xmin,y+dy*.5],[xmin+.45,y+dy*.5],'#267984',1.4);
+      }
+      for(const [key,draw] of [['tractor',tractor],['robot',robot],['mavic',()=>drone('mavic',false)],['matrice',()=>drone('matrice',true)]]){
+        if(!equipmentIds.has(key))continue;
+        const [u,v]=p(...coord[key]);
+        ctx.save();ctx.translate(u,v);ctx.rotate(positions[key]?.angle??0);ctx.translate(-u,-v);draw();ctx.restore();
+      }
+      if(farm.selection && coord[farm.selection] && !['soil','canopy'].includes(farm.selection))ring(p(...coord[farm.selection]),scale*1.16,'#416860');
+      const active=action.failed?'#a16b42':'#267984', wave=1+.13*Math.sin(Math.PI*t);
+      if(action.actor && ['soil','canopy'].includes(action.actor)){
+        for(const s of sensorHits)if(s.group===action.actor && action.sensorIds.includes(s.id))ring(s.screen,5*wave,active);
+      }else if(action.actor && coord[action.actor])ring(p(...coord[action.actor]),Math.max(8,scale*(action.actor==='warehouse'?2.55:1.14))*wave,active);
+      if(scale>12)for(const [key,dx,dy] of [['robot',-12,-25],['mavic',1,25],['matrice',8,-25],['tractor',0,27],['warehouse',0,-scale*1.8]]){
+        if(equipmentIds.has(key))mapLabel(devices.find(d=>d[0]===key)[1],p(...coord[key]),dx,dy);
+      }
+    };
+    paint();
   }
   function stageImage(r) {
     if (data.crop !== 'Soybean' || !r.planted || r.harvested) return '';
@@ -293,29 +336,69 @@
     renderFarm();
     document.querySelector('.farm-popup button')?.focus({preventScroll:true});
   }
-  function metricPanel(state) {
-    const r=state.ridges[farm.ridge], history=data.oracle.ridges[farm.ridge] || {};
-    const expected=history[r.cycle] || history.initial || {};
-    function number(value,digits,unit) {return Number.isFinite(value)?value.toFixed(digits)+unit:'—';}
-    function diff(value,reference,digits,unit) {
-      if(!Number.isFinite(value) || !Number.isFinite(reference))return '—';
-      const delta=value-reference;
-      return (delta>0?'+':'')+delta.toFixed(digits).replace('-','−')+unit;
+  const fieldNumbers = [1, 2].map(digits => new Intl.NumberFormat('en-GB', {
+    minimumFractionDigits: digits, maximumFractionDigits: 6, useGrouping: false
+  }));
+  function fieldNumber(value, digits, unit) {
+    return Number.isFinite(value) ? fieldNumbers[digits - 1].format(value) + unit : '—';
+  }
+  function fieldDelta(value, reference, digits, unit) {
+    if (!Number.isFinite(value) || !Number.isFinite(reference)) return '—';
+    const delta = Number((value - reference).toFixed(6));
+    return (delta < 0 ? '−' : delta > 0 ? '+' : '') + fieldNumber(Math.abs(delta), digits, unit);
+  }
+  function seasonResult() {
+    const atEnd = archive.length > 1 && farm.step === archive.length - 1;
+    const heading = '<h3>Season result</h3>';
+    if (!atEnd) return heading + '<p>Available at the final step</p>';
+    if (run.status !== 'completed' && run.terminal_verified !== true) {
+      return heading + '<p>No completed season result</p>';
     }
-    const metrics=[
-      ['Crop',data.crop,'crop'],['Cultivar',r.seed||'—','cultivar'],
-      ['Seed spacing',number(r.spacing,1,' cm'),'spacing',diff(r.spacing,expected.spacing,1,' cm')],
-      ['Sowing depth',number(r.depth,1,' cm'),'depth',diff(r.depth,expected.depth,1,' cm')],
-      ['Ridge width',number(state.width,2,' m'),'width',diff(state.width,data.oracle.width,2,' m')]
-    ];
-    const rows=metrics.map(([name,val,key,delta])=>'<button class="farm-metric" data-farm-action="library-'+key+'" aria-label="'+name+' in Agronomic Library"><span class="farm-k">'+name+icon('link',12)+'</span><b>'+html(val)+'</b>'+(delta?'<small>Δ Oracle <span>'+delta+'</span></small>':'')+'</button>').join('');
-    const scores=['recovered_yield_loss(%)','ktc(%)'].map((key,i)=>{
-      const score=run.metrics[key];
-      const change=run.base_metrics?'<small class="farm-score-delta">Δ Original '+diff(score,run.base_metrics[key],2,' pp')+'</small>':'';
-      return '<span>'+['Recovered yield loss','KTC'][i]+'</span><b>'+number(score,2,'')+
-        (Number.isFinite(score)?'<small>%</small>':'')+change+'</b>';
+    return heading + [
+      ['Recovered yield loss', 'recovered_yield_loss(%)', -1],
+      ['KTC', 'ktc(%)', 1]
+    ].map(([label, key, direction]) => {
+      const value = run.metrics[key], original = run.base_metrics?.[key];
+      const hasBoth = Number.isFinite(value) && Number.isFinite(original);
+      const delta = hasBoth ? Number((value - original).toFixed(2)) : 0;
+      const improved = delta * direction > 0;
+      const change = improved ? '<small>' + (delta < 0 ? '−' : '+') +
+        Math.abs(delta).toFixed(2) + ' pp vs Original</small>' : '';
+      return '<div class="farm-season-score' + (improved ? ' is-improved' : '') + '"><span>' +
+        label + '</span><b>' + (Number.isFinite(value) ? value.toFixed(2) + '%' : '—') +
+        '</b>' + change + '</div>';
     }).join('');
-    return '<aside class="farm-inspector"><header><h3>Field parameters</h3><label>Ridge <select class="farm-ridge" aria-label="Selected ridge">'+state.ridges.map((_,i)=>'<option '+(i===farm.ridge?'selected':'')+'>'+i+'</option>').join('')+'</select></label></header><div class="farm-params">'+rows+'</div><div class="farm-results"><h3>Season result</h3>'+scores+'</div></aside>';
+  }
+  function metricPanel(state) {
+    const r = state.ridges[farm.ridge], history = data.oracle.ridges[farm.ridge] || {};
+    const expected = history[r.cycle] || history.initial || {};
+    const baseField = run.original_farm;
+    const originalStep = baseField?.archive.findIndex(event => event.step === archive[farm.step].step);
+    const original = originalStep >= 0 ? stateAt(originalStep, baseField) : null;
+    const baseRidge = original?.ridges[farm.ridge];
+    const metrics = [
+      {name:'Crop', key:'crop', value:data.crop, base:baseField?.crop},
+      {name:'Cultivar', key:'cultivar', value:r.seed, base:baseRidge?.seed},
+      {name:'Seed spacing', key:'spacing', value:r.spacing, base:baseRidge?.spacing, oracle:expected.spacing, digits:1, unit:' cm'},
+      {name:'Sowing depth', key:'depth', value:r.depth, base:baseRidge?.depth, oracle:expected.depth, digits:1, unit:' cm'},
+      {name:'Ridge width', key:'width', value:state.width, base:original?.width, oracle:data.oracle.width, digits:2, unit:' m'}
+    ];
+    const rows = metrics.map(({name, key, value, base, oracle, digits, unit}) => {
+      const formatted = digits ? fieldNumber(value, digits, unit) : value || '—';
+      const before = digits ? fieldNumber(base, digits, unit) : base || '—';
+      const changed = original && formatted !== before;
+      const numericChange = Number.isFinite(value) && Number.isFinite(base);
+      const baseline = changed ? '<small>Original ' + html(before) +
+        (numericChange ? ' · Δ ' + fieldDelta(value, base, digits, unit) : '') + '</small>' : '';
+      const oracleDiff = digits ? '<small>Δ Oracle ' + fieldDelta(value, oracle, digits, unit) + '</small>' : '';
+      return '<button class="farm-metric' + (changed ? ' is-changed' : '') + '" data-farm-action="library-' +
+        key + '" aria-label="' + name + ' in Agronomic Library"><span class="farm-k">' + name + icon('link', 13) + '</span><b>' +
+        html(formatted) + '</b>' + baseline + oracleDiff + '</button>';
+    }).join('');
+    const options = state.ridges.map((_, i) => '<option' + (i === farm.ridge ? ' selected' : '') + '>' + i + '</option>').join('');
+    return '<aside class="farm-inspector farm-field-inspector"><section class="farm-results">' +
+      seasonResult() + '</section><div class="farm-ridge-bar"><label>Ridge <select class="farm-ridge" aria-label="Selected ridge">' +
+      options + '</select></label></div><div class="farm-params">' + rows + '</div></aside>';
   }
   function equipmentPanel(){
     return '<aside class="farm-inspector"><header><h3>Equipment</h3></header><div class="farm-equipment-list">'+devices.map(([key,label])=>
@@ -333,16 +416,27 @@
       (fields.length?'<dl>'+fields.map(([k,v])=>'<div><dt>'+html(k)+'</dt><dd>'+html(v)+'</dd></div>').join('')+'</dl>':'')+
       (reading&&!crop?'<small>Recorded at step '+reading.step+'</small>':'')+'</section>';
   }
-  function stop(){clearInterval(timer);timer=null;}
-  function jump(step) {
+  function stop(){clearTimeout(timer);timer=null;}
+  function nextAfterAction(){
+    stop();
+    if(farm.step<archive.length-1){
+      timer=setTimeout(()=>jump(farm.step+1,true),Math.max(100,(1-elapsed())*actions[farm.step].duration)+120);
+    }
+  }
+  function jump(step,playing=false) {
+    stop();
     farm.step=Math.max(0,Math.min(archive.length-1,step));
-    if(farm.step===archive.length-1)stop();
     if(!document.querySelector('#panel .farm-viewport')) {stop();return;}
+    startMotion();
+    if(playing)nextAfterAction();
     renderFarm();
   }
   function renderFarm(){
     const rail=document.getElementById('rail'),panel=document.getElementById('panel');
+    const inspectorScroll = panel.querySelector('.farm-field-inspector')?.scrollTop || 0;
     const state=stateAt(farm.step),e=archive[farm.step],top=farm.view==='farm-2d';
+    const action=actions[farm.step];
+    cancelAnimationFrame(motionFrame);paintMotion=null;
     const plotName=data.crop==='Unknown'?'Field':html(data.crop)+' field';
     rail.innerHTML='<div class="farm-rail"><div class="farm-smallhead">FARM PLOTS</div><div class="farm-active-plot">'+icon('plot',23)+'<div><b>'+plotName+'</b><small>'+state.ridges.length+' ridges</small></div></div></div>';
     const r=state.ridges[farm.ridge];
@@ -355,8 +449,21 @@
       '<section class="farm-timeline"><div class="farm-tline-info"><div class="farm-tline-title">'+icon('clock')+'<b>Action timeline</b></div><span class="farm-time">'+dateLabel(e.time)+'</span></div>'+
       '<div class="farm-playbar">'+button('Previous action','prev',icon('prev',14))+button(timer?'Pause playback':'Play actions','play',icon(timer?'pause':'play',14))+button('Next action','next',icon('arrow',14))+
       '<input aria-label="Action timeline" type="range" min="0" max="'+(archive.length-1)+'" value="'+farm.step+'" style="--pos:'+(farm.step/Math.max(1,archive.length-1)*100)+'%"><span class="farm-counter">Step <b>'+e.step+'</b> / '+archive[archive.length-1].step+'</span></div>'+
-      '<div class="farm-tool-name">'+(e.error?'<em>Tool error</em>':'') +html(e.tool)+'</div></section></div>';
+      '<div class="farm-tool-name"><select aria-label="Tool call" class="farm-step-select">'+stepOptions+'</select>'+
+      (action.actor||action.ridges.length?button('Replay this action','replay','Replay'):'')+
+      (e.error?'<em>Tool error</em>':'')+'<span class="farm-coverage">'+window.FarmMotion.caption(action)+'</span></div></section></div>';
+    const stepSelect=panel.querySelector('.farm-step-select');
+    stepSelect.value=String(farm.step);
+    function pauseControls() {
+      if(!timer)return;
+      stop();freeze();
+      const play=panel.querySelector('[data-farm-action="play"]');
+      play.innerHTML=icon('play',14);play.setAttribute('aria-label','Play actions');play.title='Play actions';
+    }
+    stepSelect.onpointerdown=stepSelect.onkeydown=pauseControls;
+    stepSelect.onchange=()=>{jump(Number(stepSelect.value));panel.querySelector('.farm-step-select')?.focus({preventScroll:true});};
     const ridgeSelect=panel.querySelector('.farm-ridge'),sensorSelect=panel.querySelector('.farm-sensor');
+    if (inspectorScroll && ridgeSelect) ridgeSelect.closest('.farm-field-inspector').scrollTop = inspectorScroll;
     if(ridgeSelect) ridgeSelect.onchange=()=>{farm.ridge=Number(ridgeSelect.value);renderFarm();};
     if(sensorSelect) sensorSelect.onchange=()=>{sensorId=sensorSelect.value;renderFarm();panel.querySelector('.farm-sensor')?.focus();};
     window.agl.farmStep=e.step;
@@ -370,6 +477,7 @@
       if(orbit){
         canvas.replaceWith(orbit.canvas);canvas=orbit.canvas;
         orbit.update(state,stageColor);
+        paintMotion=orbit.drawActivity;paint();
       }else{
         import('./farm-orbit.js').then(({createFarmOrbit})=>{
           if(!canvas.isConnected)return;
@@ -378,6 +486,7 @@
             else if(farm.selection)setSelection(null);
           });
           orbit.update(state,stageColor);
+          paintMotion=orbit.drawActivity;paint();
         }).catch(()=>{
           if(!canvas.isConnected)return;
           const message=document.createElement('p');
@@ -390,9 +499,19 @@
     panel.querySelectorAll('[data-farm-action]').forEach(el=>{
       el.onclick=()=>{
         const act=el.dataset.farmAction;
-        if(act.startsWith('library-')||act.startsWith('farm-')){stop();window.navigate(act);return;}
+        if(act.startsWith('library-')||act.startsWith('farm-')){
+          continuePlayback=act.startsWith('farm-')&&Boolean(timer);
+          continueAction=act.startsWith('farm-')&&originTime!==null&&elapsed()<1;
+          window.navigate(act);return;
+        }
         if(act==='prev'||act==='next'){stop();jump(farm.step+(act==='prev'?-1:1));return;}
-        if(act==='play'){if(timer){stop();renderFarm();}else{if(farm.step===archive.length-1)farm.step=0;timer=setInterval(()=>jump(farm.step+1),850);renderFarm();}return;}
+        if(act==='replay'){jump(farm.step);return;}
+        if(act==='play'){
+          if(timer){stop();freeze();renderFarm();}
+          else if(farm.step===archive.length-1){jump(0,true);}
+          else {startMotion(elapsed()<1?elapsed():0);nextAfterAction();renderFarm();}
+          return;
+        }
         if(act==='close'){setSelection(null);return;}
         if(act.startsWith('device-')){setSelection(act.slice(7));return;}
         if(!top){
@@ -407,7 +526,7 @@
     });
     const range=panel.querySelector('input[type=range]');
     // Re-rendering on change keeps dragging native until the pointer is released.
-    range.oninput=ev=>{ev.target.style.setProperty('--pos',ev.target.value/Math.max(1,archive.length-1)*100+'%');panel.querySelector('.farm-counter b').textContent=archive[Number(ev.target.value)].step;};
+    range.oninput=ev=>{pauseControls();freeze();ev.target.style.setProperty('--pos',ev.target.value/Math.max(1,archive.length-1)*100+'%');panel.querySelector('.farm-counter b').textContent=archive[Number(ev.target.value)].step;};
     range.onchange=ev=>{stop();jump(Number(ev.target.value));panel.querySelector('input[type=range]').focus({preventScroll:true});};
     canvas.tabIndex=0;
     canvas.onkeydown=ev=>{
@@ -436,6 +555,9 @@
     if(next!==run){
       const sameRun=next.id===run?.id;
       run=next;data=run.farm;archive=data.archive;devices=data.devices;
+      actions=window.FarmMotion.build(run.agent,data.ridge_count);
+      stepOptions=archive.map((e,i)=>'<option value="'+i+'">'+e.step+' · '+html(e.tool)+'</option>').join('');
+      originTime=null;progress=1;continuePlayback=false;continueAction=false;
       if(sameRun){
         farm.ridge=Math.min(farm.ridge,Math.max(0,data.ridge_count-1));
         farm.step=Math.min(farm.step,archive.length-1);
@@ -446,6 +568,9 @@
       }
     }
     farm.view=view;farm.selection=null;sensorId=null;
+    if(continueAction||continuePlayback)startMotion(progress);
+    if(continuePlayback)nextAfterAction();
+    continueAction=false;continuePlayback=false;
     if (!data.ridge_count) {
       document.getElementById('rail').replaceChildren();
       document.getElementById('panel').innerHTML='<h1>Farm plots</h1><p>Field geometry unavailable for this run.</p>';

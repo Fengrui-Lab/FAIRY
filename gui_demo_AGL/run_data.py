@@ -209,7 +209,7 @@ def normalize_workflow(workflow):
     return calls
 
 
-def get_oracle(scenario_id):
+def oracle_path(scenario_id):
     if not re.fullmatch(r"[A-Za-z0-9_-]+", scenario_id):
         raise KeyError("Unknown scenario")
     path = ORACLES / "execution_workflows" / (scenario_id+".json")
@@ -221,7 +221,11 @@ def get_oracle(scenario_id):
         path = extension_oracle_path(scenario_id)
         if path is None:
             raise KeyError("Oracle workflow unavailable")
-    return normalize_workflow(read_json(path))
+    return path
+
+
+def get_oracle(scenario_id):
+    return normalize_workflow(read_json(oracle_path(scenario_id)))
 
 
 def _observations(out):
@@ -351,6 +355,10 @@ def project_variant(run_id, workflow, metrics, variant_id=None):
     record = get_run_record(run_id)
     result = _project(record,workflow,metrics)
     result["base_metrics"] = record["metrics"]
+    # Every version, including an edit of an edit, is compared to the
+    # immutable run at the same call and ridge.
+    original = get_run(run_id)["farm"]
+    result["original_farm"] = {key: original[key] for key in ("archive", "ridge_count", "crop")}
     if variant_id is not None:
         result["variant_id"]=variant_id
     return result

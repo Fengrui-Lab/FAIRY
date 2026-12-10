@@ -113,6 +113,17 @@ export function createFarmOrbit(canvas, pose, devices, ridgeCount, onPick) {
   }
   const sensors=new THREE.Group();scene.add(sensors);
   const markers=new Map();
+  const ringGeometry=geometry(new THREE.RingGeometry(.90,1,40));
+  function activityRing(parent,radius) {
+    const ring=new THREE.Mesh(ringGeometry,material(0x267984));
+    ring.rotation.x=-Math.PI/2;ring.scale.setScalar(radius);ring.position.y=.20;
+    ring.visible=false;parent.add(ring);return ring;
+  }
+  const activeRing=activityRing(scene,1);
+  const coverageMaterial=new THREE.MeshBasicMaterial({color:0x55c6cc,transparent:true,opacity:.28,depthWrite:false});
+  const coverage=new THREE.InstancedMesh(box,coverageMaterial,ridgeCount);
+  coverage.count=0;scene.add(coverage);
+  const yards=new Map([...groups].map(([key,g])=>[key,g.position.clone()]));
   function updateSensors(readings) {
     const visible=new Set();
     for(const [group,items] of Object.entries(readings))for(const s of Object.values(items)){
@@ -122,6 +133,7 @@ export function createFarmOrbit(canvas, pose, devices, ridgeCount, onPick) {
         pin=new THREE.Group();pin.userData.hit={key:group,id:s.id};
         shape(pin,cylinder,0x657567,0,.32,0,.05,.55,.05);
         shape(pin,cylinder,0xe3e6d0,0,.60,0,.16,.09,.16);
+        pin.userData.ring=activityRing(pin,.32);
         markers.set(id,pin); sensors.add(pin);
       }
       pin.position.set((group==='soil'?-1:1)*(field.length/2-.07),0,firstZ+(s.ridge+.5)*pitch);
@@ -131,11 +143,15 @@ export function createFarmOrbit(canvas, pose, devices, ridgeCount, onPick) {
   const color=new THREE.Color(), ray=new THREE.Raycaster(), pointerNdc=new THREE.Vector2();
   const target=new THREE.Vector3(0,.25,0),north=new THREE.Vector3();
   let frame=0, closed=false;
+  let width=0,height=0,ratio=0;
   function draw() {
     frame=0;if(closed || !canvas.isConnected)return;
     const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
-    renderer.setSize(w,h,false);
+    const nextRatio=Math.min(window.devicePixelRatio||1,2);
+    if(w!==width||h!==height||ratio!==nextRatio){
+      width=w;height=h;ratio=nextRatio;
+      renderer.setDrawingBufferSize(w,h,ratio);
+    }
     const a=pose.azimuth, e=pose.elevation;
     camera.position.set(50*Math.sin(a)*Math.cos(e),50*Math.sin(e),50*Math.cos(a)*Math.cos(e)).add(target);
     camera.lookAt(target);
@@ -150,6 +166,41 @@ export function createFarmOrbit(canvas, pose, devices, ridgeCount, onPick) {
     if(needle)needle.style.transform='rotate('+Math.atan2(north.x*w,north.y*h)+'rad)';
   }
   function schedule(){if(!closed&&!frame)frame=requestAnimationFrame(draw);}
+  let shownAction=null;
+  function drawActivity({action,positions,t}){
+    if(action!==shownAction){
+      shownAction=action;
+      action.ridges.forEach((ridge,i)=>{
+        dummy.rotation.set(0,0,0);
+        dummy.position.set(0,.205,firstZ+(ridge+.5)*pitch);
+        dummy.scale.set(field.length,.012,pitch*.97);
+        dummy.updateMatrix();coverage.setMatrixAt(i,dummy.matrix);
+      });
+      coverage.count=action.ridges.length;
+      coverage.instanceMatrix.needsUpdate=true;
+      coverage.computeBoundingSphere();
+      for(const pin of markers.values()){
+        const {key,id}=pin.userData.hit;
+        pin.userData.ring.visible=pin.visible && key===action.actor && action.sensorIds?.includes(id);
+      }
+    }
+    for(const [key,group] of groups){
+      const pose=positions[key];
+      if(!pose){group.position.copy(yards.get(key));group.rotation.y=0;continue;}
+      const [x,z]=pose.point;
+      const airborne=(key==='mavic'||key==='matrice') && action.actor===key && action.route.length;
+      group.position.set((x-.5)*field.length,airborne?.16+1.45*Math.sin(Math.PI*t):.16,firstZ+z*field.width);
+      group.rotation.y=-pose.angle;
+    }
+    const targetGroup=groups.get(action.actor);
+    activeRing.visible=Boolean(targetGroup);
+    if(targetGroup){
+      activeRing.material=material(action.failed?0xaa7046:0x267984);
+      activeRing.position.set(targetGroup.position.x,.22,targetGroup.position.z);
+      activeRing.scale.setScalar((action.actor==='warehouse'?2.62:1.14)*(1+.13*Math.sin(Math.PI*t)));
+    }
+    schedule();
+  }
   const observer=new ResizeObserver(schedule);observer.observe(canvas);
   function update(state,stageColor) {
     let count=0;
@@ -241,9 +292,9 @@ export function createFarmOrbit(canvas, pose, devices, ridgeCount, onPick) {
     }
     e.preventDefault();schedule();
   });
-  return {canvas,update,zoomBy,reset,dispose(){
+  return {canvas,update,drawActivity,zoomBy,reset,dispose(){
     closed=true;events.abort();observer.disconnect();cancelAnimationFrame(frame);
-    rows.dispose();plants.dispose();grid.material.dispose();grid.geometry.dispose();
+    rows.dispose();plants.dispose();coverage.dispose();coverageMaterial.dispose();grid.material.dispose();grid.geometry.dispose();
     geometries.forEach(g=>g.dispose()); materials.forEach(m=>m.dispose());
     renderer.dispose();renderer.forceContextLoss();
   }};

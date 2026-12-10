@@ -1,0 +1,6 @@
+.farm-tool-name {display:flex;align-items:center;gap:.5rem;min-width:0;white-space:normal}
+.farm-tool-name select {max-width:100%;min-width:0;flex:0 1 auto;font:inherit;color:#47624f;border:1px solid #ced9ce;border-radius:4px;background:#fff;padding:2px 4px}
+.farm-tool-name button {font:inherit;font-weight:600;color:#466455;padding:2px 5px;cursor:pointer;background:transparent;border:0;border-radius:3px}
+.farm-tool-name button:hover {background:#eaf0e9}
+.farm-tool-name .farm-coverage {color:#4d665a;white-space:nowrap}
+@media(max-width:830px){.farm-tool-name {padding-left:0;flex-wrap:wrap;row-gap:2px}}

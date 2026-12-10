@@ -98,6 +98,11 @@ async def oracle(request):
     return JSONResponse(await run_in_threadpool(run_data.get_oracle, sid))
 
 
+async def raw_oracle(request):
+    path = await run_in_threadpool(run_data.oracle_path, request.path_params["scenario_id"])
+    return FileResponse(path, media_type="application/json")
+
+
 async def document(request):
     path = knowledge.document_path(request.path_params["source_id"])
     return FileResponse(path, media_type="application/pdf")
@@ -168,6 +173,7 @@ routes = [
     Route("/api/runs/{run_id}/proposals", proposal, methods=["POST"]),
     Route("/api/runs/{run_id}/proposals/{token}", job, methods=["GET", "POST"]),
     Route("/api/oracle/{scenario_id}", oracle),
+    Route("/api/oracle/{scenario_id}/raw", raw_oracle),
     Route("/api/document/{source_id}", document),
     Mount("/assets/pics", StaticFiles(directory=ASSETS / "pics")),
     Mount("/assets/crop-stages", StaticFiles(directory=ASSETS / "crop-stages")),

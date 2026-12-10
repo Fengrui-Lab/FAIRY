@@ -12,7 +12,7 @@
 .al-collection {display:flex;width:100%;align-items:center;text-align:left;gap:10px;padding:10px 8px;border:1px solid transparent;background:transparent;border-radius:5px;font:inherit;font-size:12px;color:#667474;cursor:pointer}
 .al-collection.is-active {background:#ecf1ed;border-color:#dbe3db;color:#405951}
 .al-collection:hover {background:#edf0ec}
-.al-workspace {display:grid;flex:1;min-height:0;grid-template-columns:minmax(0,1fr) minmax(205px,26%);border:1px solid #d5dfd6;border-radius:10px;overflow:hidden}
+.al-workspace {display:grid;flex:1;min-height:0;grid-template-columns:minmax(0,1fr) minmax(0,39%);border:1px solid #d5dfd6;border-radius:10px;overflow:hidden}
 .al-visual {display:flex;flex-direction:column;min-width:0;min-height:350px;background-color:#f6f8f5;background-image:radial-gradient(#8ba29535 .8px, transparent .9px);background-size:17px 17px}
 .al-graph-top {display:flex;align-items:flex-start;gap:8px;padding:17px 16px 3px}
 .al-graph-top .al-icon {color:#60816d;margin-top:2px}
@@ -49,12 +49,13 @@ agl-library-orbit {position:relative;display:block;min-height:230px;min-width:0;
 .al-stepper button {width:24px;height:23px}
 .al-camera .al-icon,.al-stepper .al-icon {width:14px;height:14px}
 .al-legend,#al-gestures {margin:0 15px}
-.al-legend {display:flex;align-items:center;gap:15px;padding:7px 0 2px;color:#5e7364;font-size:10px}
+.al-legend {display:flex;align-items:center;gap:8px;padding:7px 0 2px;color:#5e7364;font-size:10px}
 .al-legend span {display:inline-flex;align-items:center;gap:4px}
 .al-legend b {font-weight:600}
-.al-legend i {border-radius:50%;display:inline-block}
-.al-key-top {width:9px;height:9px;background:#517761}
-.al-key-other {width:6px;height:6px;background:#a9b8af}
+.al-legend>span {flex:none}
+.al-ranks {display:flex;gap:4px;overflow-x:auto;padding:3px 2px;scrollbar-width:thin}
+.al-ranks button {flex:none;border:1px solid #d5ded7;border-radius:5px;background:#fbfcfa;color:var(--rank-color);padding:3px 6px;font:600 11px/1.4 system-ui;cursor:pointer;font-variant-numeric:tabular-nums}
+.al-ranks button[aria-pressed=true],.al-ranks button:hover {border-color:var(--rank-color)}
 #al-gestures {padding:3px 0 12px;font-size:10px;color:#68796d}
 .al-inspector {background:#fbfcfa;border-left:1px solid #d6dfd7;padding:15px;min-width:0;overflow:auto;scrollbar-width:thin}
 .al-inspect-nav {display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:7px}
@@ -72,13 +73,23 @@ agl-library-orbit {position:relative;display:block;min-height:230px;min-width:0;
 .al-source-link:hover,.al-action:hover {text-decoration:underline}
 .al-source-link .al-icon,.al-action .al-icon {width:13px;height:13px}
 .al-paper-head {display:flex;gap:9px;align-items:flex-start}
-.al-paper-head a {flex:none}
+.al-paper-head img {flex:none}
 .al-paper-head img {width:clamp(39px,5cqw,62px);height:auto;border:1px solid #cfd9d0;background:#fff;box-shadow:2px 2px 0 #e1e8e2;vertical-align:top}
 .al-paper-head h2 {margin:4px 0 6px;font-size:clamp(14px,1.65cqw,20px)}
 .al-meta {font-size:10px;margin-top:9px;color:#6c7a70}
 .al-value {display:block;font-weight:530;font-size:clamp(20px,2.4cqw,30px);line-height:1.15;color:#42664b;letter-spacing:-.7px;margin-top:15px}
 .al-evidence-details {margin-top:15px;border-top:1px solid #e0e7df;padding-top:10px}
 .al-evidence-details summary {color:#546e5c;font-size:11px;cursor:pointer}
+.al-reader {margin:14px 0 4px;border-top:1px solid #d6dfd7;padding-top:12px}
+.al-reader>summary {color:#355e49;font-weight:600;font-size:12px;cursor:pointer}
+.al-reader-body {margin-top:10px;color:#56695e;font-size:12px}
+.al-pdf-frame {display:block;width:100%;height:clamp(330px,58dvh,720px);border:1px solid #d3ddd5;border-radius:5px;background:white}
+.al-json-record {max-height:65dvh;overflow:auto;overscroll-behavior:contain;border:1px solid #d3ddd5;border-radius:5px;padding:9px;background:#fff;font:11px/1.55 ui-monospace,Menlo,monospace;color:#344a42}
+.al-json-record details {margin-left:1ch}
+.al-json-record summary {cursor:pointer;padding:4px 0;overflow-wrap:anywhere;color:#355b69}
+.al-json-record summary span {color:#73847b}
+.al-json-record details[open]>summary>span {display:none}
+.al-json-record pre {margin:0 0 8px 2ch;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
 .al-empty {padding:30px;color:#586d60}
 @container (max-width:680px) {
   .al-workspace {grid-template-columns:minmax(0,1fr);grid-template-rows:clamp(310px,62vw,470px) auto;overflow:auto;min-height:0}
