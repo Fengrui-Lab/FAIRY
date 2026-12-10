@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>FAIRY · Farm plots</title>
+  <link rel="icon" href="/assets/pics/Fairy.png">
+  <link rel="stylesheet" href="shell.css">
+  <link rel="stylesheet" href="farm.css">
+  <link rel="stylesheet" href="workflow.css">
+  <link rel="stylesheet" href="library.css">
+  <script defer src="farm.js"></script>
+  <script defer src="workflow.js"></script>
+  <script defer src="library.js"></script>
+  <script defer src="editor.js"></script>
+  <script defer src="shell.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" class="icon-definitions" aria-hidden="true">
+    <defs>
+      <symbol id="i-plots" viewBox="0 0 24 24"><path d="m2.5 12 9.5-6 9.5 6-9.5 6zM3 16l9 5 9-5M7 9.5l9.5 6M10 7.5l9.5 6"/></symbol>
+      <symbol id="i-tools" viewBox="0 0 24 24"><rect x="2.5" y="9" width="6" height="6" rx="1.4"/><rect x="15.5" y="3.5" width="6" height="6" rx="1.4"/><rect x="15.5" y="14.5" width="6" height="6" rx="1.4"/><path d="M8.5 12H12m0 0V6.5h3.5M12 12v5.5h3.5"/></symbol>
+      <symbol id="i-library" viewBox="0 0 24 24"><path d="M3 4.5h3.5v15H3zM9 4.5h3.5v15H9zM15 6l3.4-.9 3.7 14.5-3.4.8z"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 18V6m-5 5 5-5 5 5"/></symbol>
+    </defs>
+  </svg>
+  <header class="shell-header">
+    <div class="shell-brand"><img src="/assets/pics/Fairy.png" alt=""><strong>FAIRY</strong><span>Agronomic workspace</span></div>
+    <div class="shell-context"><label for="run-select">Scenario</label><select id="run-select" aria-label="Scenario"></select><label for="version-select">Version</label><select id="version-select" aria-label="Workflow version"><option value="">Original run</option></select></div>
+    <button type="button" id="global-editor" title="Open workflow editor" aria-label="Open workflow editor"><img src="/assets/pics/star.png" alt=""></button>
+  </header>
+  <div class="shell-layout">
+    <aside class="shell-sidebar">
+      <nav class="shell-nav" aria-label="Workspace modes">
+        <button data-mode="farm" data-view="farm-3d"><svg><use href="#i-plots"></use></svg>Farm plots</button>
+        <button data-mode="tools" data-view="tools-current"><svg><use href="#i-tools"></use></svg>Agent tools</button>
+        <button data-mode="library" data-view="library-default"><svg><use href="#i-library"></use></svg>Knowledge·Guidance</button>
+      </nav>
+      <section id="rail" aria-label="View options"></section>
+      <footer class="shell-footer"><span class="shell-dot"></span><div><strong id="run-model">FAIRY</strong><small id="run-meta"></small></div></footer>
+    </aside>
+    <main id="panel"></main>
+  </div>
+  <dialog id="editor-dialog" aria-labelledby="editor-title">
+    <header class="editor-head">
+      <img src="/assets/pics/star.png" alt="">
+      <div><h2 id="editor-title">Workflow editor</h2><span id="editor-context"></span></div>
+      <button type="button" id="editor-close" aria-label="Close workflow editor"><svg><use href="#i-close"></use></svg></button>
+    </header>
+    <form id="editor-form">
+      <div class="edit-pickers">
+        <div><label for="edit-scope">Apply to</label><select id="edit-scope">
+          <option value="single">This step</option><option value="custom">Select steps</option>
+          <option value="planting">All planting calls</option><option value="both">Planting + replanting</option>
+        </select></div>
+        <div id="edit-single-picker"><label for="edit-step">Workflow step</label><select id="edit-step"></select></div>
+        <label id="edit-success-filter" hidden><input type="checkbox" id="edit-success"> Previously successful only</label>
+      </div>
+      <div class="edit-selection-bar"><strong id="edit-count" aria-live="polite"></strong><span id="edit-select-buttons" hidden>
+        <button id="edit-select-all" type="button">Select all</button><button id="edit-clear" type="button">Clear</button>
+      </span></div>
+      <div class="edit-scroll" tabindex="0" aria-label="Selected steps and parameter values">
+        <table class="edit-table"><thead><tr><th scope="col">Step</th><th scope="col">Tool / ridges</th><th scope="col">Recorded status</th><th scope="col">Parameters</th></tr></thead><tbody id="edit-rows"></tbody></table>
+      </div>
+      <label for="edit-instruction">Ask the model</label>
+      <div class="editor-composer"><textarea id="edit-instruction" rows="2" placeholder="Set the seed spacing at this step to 7.9 cm."></textarea>
+        <button type="button" id="ask-model" title="Preview model proposal" aria-label="Preview model proposal"><svg><use href="#i-send"></use></svg></button>
+      </div>
+      <p id="model-note"></p>
+      <details id="editor-details"><summary>Tool call</summary><pre id="editor-payload"></pre></details>
+      <div class="edit-actions"><span id="editor-status" role="status"></span><button type="submit" id="apply-edit">Save &amp; replay</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
