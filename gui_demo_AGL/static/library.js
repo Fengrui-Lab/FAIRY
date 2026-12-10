@@ -163,27 +163,6 @@
         const [x,y,z]=project(point), scale=radius*Math.sqrt(15)/(4-z);
         return {x:cx+x*scale,y:cy-y*scale,z};
       };
-      const mesh=[];
-      function meridianPath(atAngle) {
-        const paths=['','']; let previous;
-        for(let i=0;i<=64;i++) {
-          const q=screen(atAngle(i*Math.PI/32));
-          if(previous) {
-            const front=(q.z+previous.z)/2>.25 ? 1 : 0;
-            paths[front]+='M'+previous.x.toFixed(1)+' '+previous.y.toFixed(1)+'L'+q.x.toFixed(1)+' '+q.y.toFixed(1);
-          }
-          previous=q;
-        }
-        for(const [i,d] of paths.entries())mesh.push('<path class="al-grid-'+(i?'front':'back')+'" d="'+d+'"/>');
-      }
-      for(const latitude of [-55,-28,0,28,55]){
-        const a=latitude*Math.PI/180;
-        meridianPath(t=>[Math.cos(a)*Math.cos(t),Math.sin(a),Math.cos(a)*Math.sin(t)]);
-      }
-      for(const longitude of [0,36,72,108,144]){
-        const a=longitude*Math.PI/180;
-        meridianPath(t=>[Math.cos(a)*Math.cos(t),Math.sin(t),Math.sin(a)*Math.cos(t)]);
-      }
       const nodes=points.map((p,i)=>({...screen(p),i})).sort((a,b)=>a.z-b.z);
       const edge=q=>{
         const high=q.i<k, zero=items[q.i].score===0;
@@ -191,7 +170,6 @@
           '" stroke-dasharray="'+(zero?'2 5':'none')+'" style="stroke:'+(high?rankColor(q.i):'#87968c')+
           ';opacity:'+(zero?.1:high?.8:.17+.10*q.z)+'"/>';
       };
-      const background='<circle cx="'+cx+'" cy="'+cy+'" r="'+radius+'" fill="url(#al-orb-light)" stroke="#b9c9bf" stroke-width="1"/><g class="al-graticule">'+mesh.join('')+'</g>';
       const hubWidth=Math.min(width*.50,180);
       const hubLines=captionLines(windowTitle,Math.floor((hubWidth-12)/6));
       const hubHeight=hubLines.length*14+27;
@@ -240,7 +218,7 @@
         hubLines.map((line,n)=>'<text class="al-hub-name" y="'+(31+n*14-hubHeight/2)+'">'+esc(line)+'</text>').join('')+'</g>';
       // Active targets sit above other points at a shared projection. The list also reaches every node.
       const ordered=nodes.filter(q=>q.i>=k&&q.i!==selected).concat(nodes.filter(q=>q.i<k&&q.i!==selected),nodes.filter(q=>q.i===selected));
-      scene.innerHTML=background+nodes.filter(q=>q.i>=k).map(edge).join('')+nodes.filter(q=>q.i<k).map(edge).join('')+
+      scene.innerHTML=nodes.filter(q=>q.i>=k).map(edge).join('')+nodes.filter(q=>q.i<k).map(edge).join('')+
         ordered.map(dot).join('')+hub+labels.join('');
     }
     function schedule(){if(!frame)frame=requestAnimationFrame(draw);}
@@ -318,8 +296,8 @@
     const idKey=pdf?'source_id':'scenario_id';
     const selected=Math.max(0,rows.findIndex(row=>row[idKey]===candidateByView.get(viewKey)));
     panel.innerHTML='<section class="al-view"><header class="al-heading"><h1>Agronomic Library</h1><div class="al-selectors"><label>Explore <select id="al-field">'+options(Object.entries(fields),field)+'</select></label><label>Top k <select id="al-k" '+(!count?'disabled':'')+'>'+options(ranges,count)+'</select></label></div></header>'+
-      (rows.length?'<div class="al-workspace"><div class="al-visual"><header class="al-graph-top">'+icon('graph')+'<div><h2>'+esc(heading)+'</h2><p>Nearer the center · higher '+(pdf?'evidence match within this field':'scenario similarity')+'</p></div></header>'+
-        '<agl-library-orbit><svg class="al-sphere" tabindex="0" role="group" aria-label="Interactive sphere, '+rows.length+' ranked '+kind+'" aria-describedby="al-gestures"><defs><radialGradient id="al-orb-light" cx="32%" cy="24%" r="80%"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#f2f7f3"/><stop offset=".78" stop-color="#dbe7de"/><stop offset="1" stop-color="#b7cbbf"/></radialGradient></defs><g class="al-scene"></g></svg><div class="al-camera" role="group" aria-label="Graph view">'+control('minus','Zoom out')+control('plus','Zoom in')+control('reset','Reset view')+'</div></agl-library-orbit>'+
+      (rows.length?'<div class="al-workspace"><div class="al-visual"><header class="al-graph-top">'+icon('graph')+'<div><h2>'+esc(heading)+'</h2><p>Closer to the center in 3D · higher '+(pdf?'evidence match within this field':'scenario similarity')+'</p></div></header>'+
+        '<agl-library-orbit><svg class="al-sphere" tabindex="0" role="group" aria-label="Interactive 3D graph, '+rows.length+' ranked '+kind+'" aria-describedby="al-gestures"><g class="al-scene"></g></svg><div class="al-camera" role="group" aria-label="Graph view">'+control('minus','Zoom out')+control('plus','Zoom in')+control('reset','Reset view')+'</div></agl-library-orbit>'+
         '<div class="al-legend"><span>Top <b id="al-count">'+count+'</b> / '+rows.length+'</span><div class="al-ranks" aria-label="Highlighted '+kind+'"></div></div>'+
         '<div id="al-gestures">Drag to rotate · Scroll to zoom<span> · Arrow keys rotate, Home resets</span></div></div>'+
         '<aside class="al-inspector" aria-label="Candidate details"><div class="al-inspect-nav"><label for="al-candidate">Inspect '+(pdf?'source':'workflow')+'</label><div class="al-stepper">'+control('prev','Previous candidate')+control('next','Next candidate')+'</div></div>'+

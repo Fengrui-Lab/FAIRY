@@ -22,9 +22,6 @@ agl-library-orbit {position:relative;display:block;min-height:230px;min-width:0;
 .al-sphere {position:absolute;inset:0;width:100%;height:100%;touch-action:none;user-select:none;cursor:grab}
 .al-sphere:focus-visible {outline:2px solid #769a85;outline-offset:-3px;border-radius:6px}
 .is-dragging .al-sphere {cursor:grabbing}
-.al-graticule {fill:none;pointer-events:none}
-.al-grid-front {stroke:#9bb3a3;stroke-width:1;opacity:.48}
-.al-grid-back {stroke:#b1c2b7;stroke-width:.6;opacity:.3}
 .al-edge {stroke:#829488;stroke-width:1;pointer-events:none}
 .al-edge.is-highlight {stroke:#4c7961;stroke-width:1.4}
 .al-node {cursor:pointer}
