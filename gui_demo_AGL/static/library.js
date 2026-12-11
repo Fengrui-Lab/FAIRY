@@ -52,13 +52,13 @@
   const scoreText = (item, pdf) => pdf ? Number(item.score).toString() : Number(item.score).toFixed(3);
 
   function inspector(item, index, pdf) {
-    const label=pdf?'PDF':'Oracle record';
+    const label=pdf?'Open PDF':'Open Skill-card';
     const page=pdf && Number.isInteger(item.page) && item.page>0 ? item.page : null;
     const url=pdf?'/api/document/'+encodeURIComponent(item.source_id)+(page?'#page='+page:''):
       '/api/oracle/'+encodeURIComponent(item.scenario_id)+'/raw';
-    const reader='<details class="al-reader" data-url="'+esc(url)+'"><summary>Open '+label+
+    const reader='<details class="al-reader" data-url="'+esc(url)+'"><summary>'+label+
       (page?' · p. '+page:'')+'</summary><div class="al-reader-body"></div></details>';
-    if(!pdf) return '<article class="al-case"><div class="al-kind">Oracle workflow</div><h2>'+esc(item.title)+'</h2><p>'+esc(item.reason)+'</p><dl><dt>Similarity</dt><dd>'+scoreText(item,false)+'</dd></dl>'+
+    if(!pdf) return '<article class="al-case"><div class="al-kind">Operational workflow</div><h2>'+esc(item.title)+'</h2><p>'+esc(item.reason)+'</p><dl><dt>Similarity</dt><dd>'+scoreText(item,false)+'</dd></dl>'+
       (index===0?'<a class="al-action" href="#tools-relevant">Compare workflows '+icon('next')+'</a>':'')+reader+'</article>';
     const details=[['Region',item.region],['Named cultivars',(item.cultivars||[]).join(', ')],
       ['Matching conditions',(item.matched_factors||[]).join(', ')],['Source location',item.locator],['Extraction record',item.record_id]];
@@ -71,7 +71,7 @@
   function prettyRecord(record){
     const root=document.createElement('div');
     root.className='al-json-record';
-    root.setAttribute('aria-label','Oracle record · formatted JSON');
+    root.setAttribute('aria-label','Skill-card · formatted JSON');
     if(!record || typeof record!=='object' || Array.isArray(record)){
       const pre=document.createElement('pre');pre.textContent=JSON.stringify(record,null,2);root.append(pre);
       return root;
@@ -115,16 +115,16 @@
         body.replaceChildren(frame,link);
         return;
       }
-      body.textContent='Loading Oracle record…';
+      body.textContent='Loading skill-card…';
       try{
         const res=await fetch(details.dataset.url,{signal});
-        if(!res.ok)throw Error('Record unavailable ('+res.status+').');
+        if(!res.ok)throw Error('Skill-card unavailable ('+res.status+').');
         const record=await res.json();
         if(!signal.aborted)body.replaceChildren(prettyRecord(record));
       }catch(error){
         if(signal.aborted)return;
         loaded=false;
-        body.textContent='Could not load the Oracle record. Close and reopen to retry.';
+        body.textContent='Could not load the skill-card. Close and reopen to retry.';
       }
     },{signal});
   }
@@ -285,24 +285,24 @@
     if(pdf)lastField=field;
     const rows=pdf?library.evidence[field]||[]:library.neighbors;
     const count=Math.min(requestedCount,rows.length);
-    const kind=pdf?'sources':'workflows';
+    const kind=pdf?'sources':'skill-cards';
     const rail=document.getElementById('rail'),panel=document.getElementById('panel');
     const collection=(key,symbol,caption,active)=>'<button class="al-collection '+(active?'is-active':'')+'" data-lib="'+key+'">'+icon(symbol)+esc(caption)+'</button>';
-    rail.innerHTML='<div class="al-rail"><h3>Source collection</h3>'+collection('default','graph','Scenario workflows',!pdf)+collection(lastField,'file','PDF evidence',pdf)+'</div>';
-    const heading=pdf?fields[field]+' evidence':'Related L3 scenarios';
+    rail.innerHTML='<div class="al-rail"><h3>Source collection</h3>'+collection('default','graph','Operational skill-cards',!pdf)+collection(lastField,'file','PDF evidence',pdf)+'</div>';
+    const heading=pdf?fields[field]+' evidence':'Related full-season scenarios';
     const ranges=rows.map((_,i)=>[i+1,i+1]);
     const name=run.title || run.scenario_id;
     const viewKey=run.scenario_id+'|'+field;
     const idKey=pdf?'source_id':'scenario_id';
     const selected=Math.max(0,rows.findIndex(row=>row[idKey]===candidateByView.get(viewKey)));
-    panel.innerHTML='<section class="al-view"><header class="al-heading"><h1>Agronomic Library</h1><div class="al-selectors"><label>Explore <select id="al-field">'+options(Object.entries(fields),field)+'</select></label><label>Top k <select id="al-k" '+(!count?'disabled':'')+'>'+options(ranges,count)+'</select></label></div></header>'+
+    panel.innerHTML='<section class="al-view"><header class="al-heading"><h1>Agronomic Knowledge Library</h1><div class="al-selectors"><label>Explore <select id="al-field">'+options(Object.entries(fields),field)+'</select></label><label>Top k <select id="al-k" '+(!count?'disabled':'')+'>'+options(ranges,count)+'</select></label></div></header>'+
       (rows.length?'<div class="al-workspace"><div class="al-visual"><header class="al-graph-top">'+icon('graph')+'<div><h2>'+esc(heading)+'</h2><p>Closer to the center in 3D · higher '+(pdf?'evidence match within this field':'scenario similarity')+'</p></div></header>'+
         '<agl-library-orbit><svg class="al-sphere" tabindex="0" role="group" aria-label="Interactive 3D graph, '+rows.length+' ranked '+kind+'" aria-describedby="al-gestures"><g class="al-scene"></g></svg><div class="al-camera" role="group" aria-label="Graph view">'+control('minus','Zoom out')+control('plus','Zoom in')+control('reset','Reset view')+'</div></agl-library-orbit>'+
         '<div class="al-legend"><span>Top <b id="al-count">'+count+'</b> / '+rows.length+'</span><div class="al-ranks" aria-label="Highlighted '+kind+'"></div></div>'+
         '<div id="al-gestures">Drag to rotate · Scroll to zoom<span> · Arrow keys rotate, Home resets</span></div></div>'+
-        '<aside class="al-inspector" aria-label="Candidate details"><div class="al-inspect-nav"><label for="al-candidate">Inspect '+(pdf?'source':'workflow')+'</label><div class="al-stepper">'+control('prev','Previous candidate')+control('next','Next candidate')+'</div></div>'+
+        '<aside class="al-inspector" aria-label="Candidate details"><div class="al-inspect-nav"><label for="al-candidate">Inspect '+(pdf?'source':'skill-card')+'</label><div class="al-stepper">'+control('prev','Previous candidate')+control('next','Next candidate')+'</div></div>'+
         '<select id="al-candidate">'+options(rows.map((r,i)=>[i,'#'+(i+1)+' · '+r.title]),selected)+'</select><div class="al-inspected"></div></aside></div>':
-        '<p class="al-empty">No indexed '+(pdf?'PDF evidence for this field.':'comparison workflows for this scenario.')+'</p>')+
+        '<p class="al-empty">No indexed '+(pdf?'PDF evidence for this field.':'operational skill-cards for this scenario.')+'</p>')+
       '</section>';
     rail.querySelectorAll('[data-lib]').forEach(b=>b.onclick=()=>window.navigate('library-'+b.dataset.lib));
     panel.querySelector('#al-field').onchange=e=>window.navigate('library-'+e.target.value);

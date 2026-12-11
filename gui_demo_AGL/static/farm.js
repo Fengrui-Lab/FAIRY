@@ -414,7 +414,7 @@
       const baseline = changed ? '<small>Original ' + html(before) + '</small>' : '';
       const oracleDiff = digits ? '<small>Δ Oracle ' + fieldDelta(value, oracle, digits, unit) + '</small>' : '';
       return '<button class="farm-metric' + (changed ? ' is-changed' : '') + '" data-farm-action="library-' +
-        key + '" aria-label="' + name + ' in Agronomic Library" aria-describedby="field-reading-' + key +
+        key + '" aria-label="' + name + ' in Agronomic Knowledge Library" aria-describedby="field-reading-' + key +
         '"><span class="farm-k">' + name + icon('link', 13) + '</span><span class="farm-reading" id="field-reading-' +
         key + '"><b>' + html(formatted) + '</b>' + change + '</span>' + baseline + oracleDiff + '</button>';
     }).join('');

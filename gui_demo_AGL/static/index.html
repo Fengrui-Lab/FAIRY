@@ -6,17 +6,17 @@
   <meta name="color-scheme" content="light">
   <title>FAIRY · Farm plots</title>
   <link rel="icon" href="/assets/pics/Fairy.png">
-  <link rel="stylesheet" href="shell.css">
-  <link rel="stylesheet" href="farm.css">
-  <link rel="stylesheet" href="farm-motion.css">
-  <link rel="stylesheet" href="workflow.css">
-  <link rel="stylesheet" href="library.css">
-  <script defer src="farm-motion.js"></script>
-  <script defer src="farm.js"></script>
-  <script defer src="workflow.js"></script>
-  <script defer src="library.js"></script>
-  <script defer src="editor.js"></script>
-  <script defer src="shell.js"></script>
+  <link rel="stylesheet" href="shell.css?v=2">
+  <link rel="stylesheet" href="farm.css?v=2">
+  <link rel="stylesheet" href="farm-motion.css?v=2">
+  <link rel="stylesheet" href="workflow.css?v=2">
+  <link rel="stylesheet" href="library.css?v=2">
+  <script defer src="farm-motion.js?v=2"></script>
+  <script defer src="farm.js?v=2"></script>
+  <script defer src="workflow.js?v=2"></script>
+  <script defer src="library.js?v=2"></script>
+  <script defer src="editor.js?v=2"></script>
+  <script defer src="shell.js?v=2"></script>
 </head>
 <body>
   <svg width="0" height="0" class="icon-definitions" aria-hidden="true">
@@ -29,16 +29,16 @@
     </defs>
   </svg>
   <header class="shell-header">
-    <div class="shell-brand"><img src="/assets/pics/Fairy.png" alt=""><strong>FAIRY</strong><span>Agronomic workspace</span></div>
+    <div class="shell-brand" role="img" aria-label="FAIRY｜AGL"><img src="/assets/pics/Fairy.png" alt=""><strong>FAIRY<span class="brand-separator"></span>AGL</strong></div>
     <div class="shell-context"><label for="run-select">Scenario</label><select id="run-select" aria-label="Scenario"></select><label for="version-select">Version</label><select id="version-select" aria-label="Workflow version"><option value="">Original run</option></select></div>
-    <button type="button" id="global-editor" title="Open workflow editor" aria-label="Open workflow editor"><img src="/assets/pics/star.png" alt=""></button>
+    <button type="button" id="global-editor" title="Open FAIRY-AGL Agent Interface" aria-label="Open FAIRY-AGL Agent Interface"><img src="/assets/pics/star.png" alt=""></button>
   </header>
   <div class="shell-layout">
     <aside class="shell-sidebar">
       <nav class="shell-nav" aria-label="Workspace modes">
         <button data-mode="farm" data-view="farm-3d"><svg><use href="#i-plots"></use></svg>Farm plots</button>
         <button data-mode="tools" data-view="tools-current"><svg><use href="#i-tools"></use></svg>Agent tools</button>
-        <button data-mode="library" data-view="library-default"><svg><use href="#i-library"></use></svg>Knowledge·Guidance</button>
+        <button data-mode="library" data-view="library-default"><svg><use href="#i-library"></use></svg>Knowledge library</button>
       </nav>
       <section id="rail" aria-label="View options"></section>
       <footer class="shell-footer"><span class="shell-dot"></span><div><strong id="run-model">FAIRY</strong><small id="run-meta"></small></div></footer>
@@ -48,8 +48,8 @@
   <dialog id="editor-dialog" aria-labelledby="editor-title">
     <header class="editor-head">
       <img src="/assets/pics/star.png" alt="">
-      <div><h2 id="editor-title">Workflow editor</h2><span id="editor-context"></span></div>
-      <button type="button" id="editor-close" aria-label="Close workflow editor"><svg><use href="#i-close"></use></svg></button>
+      <div><h2 id="editor-title">FAIRY-AGL Agent Interface</h2><span id="editor-context"></span></div>
+      <button type="button" id="editor-close" aria-label="Close FAIRY-AGL Agent Interface"><svg><use href="#i-close"></use></svg></button>
     </header>
     <form id="editor-form">
       <div class="edit-pickers">

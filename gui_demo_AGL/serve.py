@@ -35,6 +35,13 @@ proposals: dict[str, dict] = {}
 replay_pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix="agl-replay")
 
 
+class WorkspaceStaticFiles(StaticFiles):
+    async def get_response(self, path, scope):
+        response = await super().get_response(path, scope)
+        response.headers["Cache-Control"] = "no-cache"
+        return response
+
+
 def error(message, status):
     return JSONResponse({"error": str(message)}, status_code=status)
 
@@ -178,7 +185,7 @@ routes = [
     Mount("/assets/pics", StaticFiles(directory=ASSETS / "pics")),
     Mount("/assets/crop-stages", StaticFiles(directory=ASSETS / "crop-stages")),
     Mount("/assets/covers", StaticFiles(directory=ASSETS / "covers", check_dir=False)),
-    Mount("/", StaticFiles(directory=STATIC, html=True)),
+    Mount("/", WorkspaceStaticFiles(directory=STATIC, html=True)),
 ]
 app = Starlette(routes=routes, exception_handlers={KeyError:handle_error, ValueError:handle_error,
                                                     deepseek_editor.ModelUnavailable:handle_error})

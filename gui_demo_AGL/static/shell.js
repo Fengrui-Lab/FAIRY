@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const modes = {farm:"Farm plots",tools:"Agent tools",library:"Agronomic Library"};
+  const modes = {farm:"Farm plots",tools:"Agent tools",library:"Agronomic Knowledge Library"};
   const views = new Set(["farm-3d","farm-2d","tools-current","tools-relevant",
     "library-default","library-crop","library-cultivar","library-spacing","library-depth","library-width"]);
   const panel=document.getElementById("panel"), rail=document.getElementById("rail");
