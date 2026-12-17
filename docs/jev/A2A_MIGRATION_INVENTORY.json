@@ -1,0 +1,417 @@
+[
+  {
+    "path": "docs/jev/PROGRESS.md",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "docs/jev/a2a_log.md",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "docs/jev/better_hybrid.md",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "docs/jev/recap.md",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "docs/jev/results/comparison.csv",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "docs/jev/results/summary.md",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "docs/jev/review.md",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "docs/jev/status_report.html",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "docs/jev/tasks_en/REVIEW.md",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "docs/jev/tasks_en/scenario_farm_world_drone_survey.txt",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "docs/jev/tasks_en/scenario_farm_world_drone_survey_plus.txt",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "docs/jev/tasks_en/scenario_farm_world_fertilizer.txt",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "docs/jev/tasks_en/scenario_farm_world_field_prep.txt",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "docs/jev/tasks_en/scenario_farm_world_field_prep_planting.txt",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "docs/jev/tasks_en/scenario_farm_world_field_prep_plus.txt",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "docs/jev/tasks_en/scenario_farm_world_harvest.txt",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "docs/jev/tasks_en/scenario_farm_world_irrigation.txt",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "docs/jev/tasks_en/scenario_farm_world_pesticide.txt",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "docs/jev/tasks_en/scenario_farm_world_pesticide_outbreak.txt",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "docs/jev/tasks_en/scenario_farm_world_pesticide_outbreak_plus.txt",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "docs/jev/tasks_en/scenario_farm_world_planting.txt",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "docs/jev/tasks_en/scenario_farm_world_planting_plus.txt",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "docs/jev/tasks_en/scenario_farm_world_survey_fertilizer_irrigation.txt",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "docs/jev/tasks_en/scenario_farm_world_survey_pesticide_irrigation.txt",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "docs/jev/tasks_en/scenario_full_season_hb_cloudy_wet_low_radiation_biomass.txt",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "docs/jev/tasks_en/scenario_full_season_hb_compacted_headland_stand_recovery.txt",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "docs/jev/tasks_en/scenario_full_season_hb_cool_august_lategrain_laterain.txt",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "docs/jev/tasks_en/scenario_full_season_hb_drought_recovery_false_disease_signal.txt",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "docs/jev/tasks_en/scenario_full_season_hb_dryer_capacity_batch_harvest_storage.txt",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "docs/jev/tasks_en/scenario_full_season_hb_dryr5r6_hn58_std_waterlimit.txt",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "docs/jev/tasks_en/scenario_full_season_hb_dryr5r6_insect_threshold_waterstress.txt",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "docs/jev/tasks_en/scenario_full_season_hb_grain_moisture_sensor_failure_harvest.txt",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "docs/jev/tasks_en/scenario_full_season_hb_heinong58_resistant_biotic_water_budget_priority.txt",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "docs/jev/tasks_en/scenario_full_season_hb_hn60_high_fastdrain_dryr5r6.txt",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "docs/jev/tasks_en/scenario_full_season_hb_laterain_shattering_drying_tradeoff.txt",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "docs/jev/tasks_en/scenario_full_season_hb_local_soil_constraint_nutrition_patch.txt",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "docs/jev/tasks_en/scenario_full_season_hb_micronutrient_deficiency_flowering_patch.txt",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "docs/jev/tasks_en/scenario_full_season_hb_organic_patch_weed_mechanical_capacity.txt",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "docs/jev/tasks_en/scenario_full_season_hb_organic_residue_weed_establishment.txt",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "docs/jev/tasks_en/scenario_full_season_hb_poordrainage_wetjune_disease_trafficability.txt",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "docs/jev/tasks_en/scenario_full_season_hb_soy_after_soy_wetjune_disease.txt",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "docs/jev/tasks_en/scenario_full_season_hb_staggered_wetjune_canopy_disease.txt",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "docs/jev/tasks_en/scenario_full_season_heinong84_edge_low_fertility.txt",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "docs/jev/tasks_en/scenario_l1_hb_coldspring_heihe50_harvest_store_ready.txt",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "docs/jev/tasks_en/scenario_l1_hb_heihe43_apply_targeted_herbicide.txt",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "docs/jev/tasks_en/scenario_l1_hb_wetcold_high_residue_planting_execution.txt",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "docs/jev/tasks_en/scenario_l2_hb_coldspring_heihe50_harvest_drydown_store.txt",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "docs/jev/tasks_en/scenario_l2_hb_wetcold_high_residue_replant_recovery.txt",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "fairy/agents/agent/agent.py",
+    "status": "合并保留 Fixes03 / 当前修复",
+    "exists": true
+  },
+  {
+    "path": "fairy/agents/agent/base_agent.py",
+    "status": "合并保留 Fixes03 / 当前修复",
+    "exists": true
+  },
+  {
+    "path": "fairy/agents/jev/__init__.py",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "fairy/agents/jev/a2a_expert.py",
+    "status": "合并保留 Fixes03 / 当前修复",
+    "exists": true
+  },
+  {
+    "path": "fairy/agents/jev/done_check.py",
+    "status": "合并保留 Fixes03 / 当前修复",
+    "exists": true
+  },
+  {
+    "path": "fairy/agents/jev/jev_agent.py",
+    "status": "合并保留 Fixes03 / 当前修复",
+    "exists": true
+  },
+  {
+    "path": "fairy/agents/jev/llm_driven_agent.py",
+    "status": "合并保留 Fixes03 / 当前修复",
+    "exists": true
+  },
+  {
+    "path": "fairy/agents/jev/menu.py",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "fairy/agents/jev/snapshot.py",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "fairy/agents/llm/base_llm.py",
+    "status": "合并保留 Fixes03 / 当前修复",
+    "exists": true
+  },
+  {
+    "path": "fairy/agents/llm/openai_llm.py",
+    "status": "合并保留 Fixes03 / 当前修复",
+    "exists": true
+  },
+  {
+    "path": "fairy/agents/llm/typesafe_client.py",
+    "status": "合并保留 Fixes03 / 当前修复",
+    "exists": true
+  },
+  {
+    "path": "fairy/cli.py",
+    "status": "合并保留 Fixes03 / 当前修复",
+    "exists": true
+  },
+  {
+    "path": "fairy/controllers/agent_builder.py",
+    "status": "合并保留 Fixes03 / 当前修复",
+    "exists": true
+  },
+  {
+    "path": "fairy/controllers/app_agent.py",
+    "status": "合并保留 Fixes03 / 当前修复",
+    "exists": true
+  },
+  {
+    "path": "fairy/controllers/engine.py",
+    "status": "合并保留 Fixes03 / 当前修复",
+    "exists": true
+  },
+  {
+    "path": "fairy/scenarios/scenario.py",
+    "status": "合并保留 Fixes03 / 当前修复",
+    "exists": true
+  },
+  {
+    "path": "pyproject.toml",
+    "status": "合并保留 Fixes03 / 当前修复",
+    "exists": true
+  },
+  {
+    "path": "scripts/build_oracle_baselines.py",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "scripts/iclr_validation_runner.py",
+    "status": "保留目标版本；来源历史模型价格未加入现行价格表",
+    "exists": true
+  },
+  {
+    "path": "scripts/jev_a2a_summary.py",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "scripts/jev_compare_better_hybrid.py",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "scripts/jev_compare_table.py",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "scripts/jev_hybrid_summary.py",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "scripts/jev_offline_check.py",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "scripts/jev_probe.py",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "scripts/jev_run_l3mini.py",
+    "status": "合并保留 Fixes03 / 当前修复",
+    "exists": true
+  },
+  {
+    "path": "scripts/jev_run_small15.py",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "scripts/rebatch_fos_from_traces.py",
+    "status": "合并保留 Fixes03 / 当前修复",
+    "exists": true
+  },
+  {
+    "path": "tests/test_a2a_hybrid_experts.py",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "tests/test_a2a_jev.py",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "tests/test_jev_agent.py",
+    "status": "合并保留 Fixes03 / 当前修复",
+    "exists": true
+  },
+  {
+    "path": "tests/test_jev_better_hybrid.py",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "tests/test_llm_driven_jev.py",
+    "status": "来源一致",
+    "exists": true
+  },
+  {
+    "path": "tests/test_openai_responses.py",
+    "status": "合并保留 Fixes03 / 当前修复",
+    "exists": true
+  }
+]

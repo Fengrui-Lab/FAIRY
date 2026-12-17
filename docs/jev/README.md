@@ -103,3 +103,7 @@ The excluded module imports `scripts/fullseason/build_time_control_references.py
 Final result: **232 tests passed, 933 subtests passed**, one dependency deprecation warning. `git diff --check` passed; the Git index has no unmerged entries, and Python sources have no conflict markers. Current report source hashes and knowledge-resource hashes were verified. Remote branch heads were not fetched, so this is a local conflict check rather than a guarantee about a future merge. The deletion of `JEV_NETWORK_DIAGNOSTIC.zh-CN.md` already existed when this review started and was left untouched.
 
 The Hybrid replay mismatch was resolved on 2026-12-09; [the new audit](results/four_baselines_single_2026-12-08/REPLAY_RESOLUTION.en.md) matches 80/80 terminal outcomes. Subsequent offline verification passed 234 tests and 933 subtests. Known experimental limitations remain: Jev-only action loops and early completion; a two-refusal completion safeguard rather than guaranteed task completion; no proof of strict REFLEX reproduction. Passing offline tests does not establish universal bug-freedom or online provider availability. No new paid experiments were launched by this review.
+
+## A2A 迁移更新（2026-12-12）
+
+Jev/Hybrid 专家扩展已迁入，离线验证与边界说明见 [A2A 迁移报告](A2A_MIGRATION_2026-12-12.zh-CN.md)。原四组结果仍为非 A2A；尚未启动本基底在线 A2A 实验。
