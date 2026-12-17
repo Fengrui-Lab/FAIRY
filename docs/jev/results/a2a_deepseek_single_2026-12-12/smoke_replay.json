@@ -1,0 +1,289 @@
+{
+  "tolerance": 1e-06,
+  "runs": 2,
+  "matches": 2,
+  "results_sha256": "950a345c70b86348ad58256edd46b3d15df409a5cf81d1818d485199732b6c17",
+  "physics_source_sha256": "6604ccb339303095fa72707ea08d126ba2c417a3e30abd061efac9c81a9bc88b",
+  "records": [
+    {
+      "setting": "a2a_jev",
+      "scenario": "scenario_full_season_hb_organic_residue_weed_establishment",
+      "artifact_dir": "D:\\coding\\Farm\\FAIRY-rafactor\\validation_runs\\a2a_deepseek_single_v1\\a2a_jev\\scenario_full_season_hb_organic_residue_weed_establishment\\r1\\attempt-001",
+      "outcome_equal": true,
+      "live_outcome": {
+        "inventory": {
+          "seed_stock": {
+            "STANDARD": 1000000,
+            "EARLY_COLD": 1000000,
+            "HIGH_DENSITY": 1000000,
+            "STRESS_TOLERANT": 1000000,
+            "HEIHE43": 1000000,
+            "HEIHE50": 1000000,
+            "HEINONG58": 1000000,
+            "HEINONG60": 1000000,
+            "HEINONG84": 500000,
+            "HEIKE71": 1000000
+          },
+          "pesticide_liters": 1200.0,
+          "fertilizer_kg": 1900.0,
+          "fuel_liters": 1200.0,
+          "harvest_grain_kg": 0.0,
+          "warehouse_grain_kg": 7103.15,
+          "grain_dried": true,
+          "management_regime": {
+            "regime": "organic",
+            "max_insecticide_applications": null,
+            "max_fungicide_applications": null,
+            "active_ingredient_cap_kg": null,
+            "irrigation_quota_mm_total": null,
+            "fertilizer_quota_kg": null,
+            "max_machine_passes": 46,
+            "max_mechanical_weed_ridges": null,
+            "insecticide_applications_used": 0,
+            "fungicide_applications_used": 0,
+            "last_insecticide_application_day": null,
+            "last_fungicide_application_day": null,
+            "active_ingredient_used_kg": 0.0,
+            "irrigation_used_mm_total": 0.0,
+            "fertilizer_used_kg": 700.0,
+            "machine_passes_used": 7,
+            "mechanical_weed_ridges_treated": 64
+          },
+          "postharvest_market": {
+            "name": "commodity",
+            "market_moisture_pct": 13.0,
+            "max_storage_moisture_pct": 13.5,
+            "drying_capacity_kg_per_day": null,
+            "storage_capacity_kg": null,
+            "quality_discount_wet": 0.0,
+            "quality_discount_damage": 0.0,
+            "grade": "commodity"
+          }
+        },
+        "yield_recovery": {
+          "recovered_yield_kg_total": 7103.157076,
+          "ridges": 64,
+          "harvested_ridges": 64,
+          "avg_field_loss_fraction": 0.0493,
+          "avg_machine_loss_fraction": 0.05,
+          "avg_recovered_yield_g_m2_at_market_moisture": 376.481782,
+          "avg_quality_discount_fraction": 0.05
+        }
+      },
+      "replay_outcome": {
+        "inventory": {
+          "seed_stock": {
+            "STANDARD": 1000000,
+            "EARLY_COLD": 1000000,
+            "HIGH_DENSITY": 1000000,
+            "STRESS_TOLERANT": 1000000,
+            "HEIHE43": 1000000,
+            "HEIHE50": 1000000,
+            "HEINONG58": 1000000,
+            "HEINONG60": 1000000,
+            "HEINONG84": 500000,
+            "HEIKE71": 1000000
+          },
+          "pesticide_liters": 1200.0,
+          "fertilizer_kg": 1900.0,
+          "fuel_liters": 1200.0,
+          "harvest_grain_kg": 0.0,
+          "warehouse_grain_kg": 7103.15,
+          "grain_dried": true,
+          "management_regime": {
+            "regime": "organic",
+            "max_insecticide_applications": null,
+            "max_fungicide_applications": null,
+            "active_ingredient_cap_kg": null,
+            "irrigation_quota_mm_total": null,
+            "fertilizer_quota_kg": null,
+            "max_machine_passes": 46,
+            "max_mechanical_weed_ridges": null,
+            "insecticide_applications_used": 0,
+            "fungicide_applications_used": 0,
+            "last_insecticide_application_day": null,
+            "last_fungicide_application_day": null,
+            "active_ingredient_used_kg": 0.0,
+            "irrigation_used_mm_total": 0.0,
+            "fertilizer_used_kg": 700.0,
+            "machine_passes_used": 7,
+            "mechanical_weed_ridges_treated": 64
+          },
+          "postharvest_market": {
+            "name": "commodity",
+            "market_moisture_pct": 13.0,
+            "max_storage_moisture_pct": 13.5,
+            "drying_capacity_kg_per_day": null,
+            "storage_capacity_kg": null,
+            "quality_discount_wet": 0.0,
+            "quality_discount_damage": 0.0,
+            "grade": "commodity"
+          }
+        },
+        "yield_recovery": {
+          "recovered_yield_kg_total": 7103.157076,
+          "ridges": 64,
+          "harvested_ridges": 64,
+          "avg_field_loss_fraction": 0.0493,
+          "avg_machine_loss_fraction": 0.05,
+          "avg_recovered_yield_g_m2_at_market_moisture": 376.481782,
+          "avg_quality_discount_fraction": 0.05
+        }
+      },
+      "replay_info": {
+        "scenario_id": "scenario_full_season_hb_organic_residue_weed_establishment",
+        "start_time": 1778454000.0,
+        "seed": 0,
+        "n_completed_events": 187,
+        "n_replayed": 187,
+        "n_executed": 187,
+        "n_restored_error_events": 0,
+        "n_skipped": 0,
+        "skipped_reasons": {},
+        "exec_errors": 0,
+        "exact_timing_steps": 187,
+        "legacy_timing_steps": 0
+      }
+    },
+    {
+      "setting": "a2a_hybrid",
+      "scenario": "scenario_full_season_hb_organic_residue_weed_establishment",
+      "artifact_dir": "D:\\coding\\Farm\\FAIRY-rafactor\\validation_runs\\a2a_deepseek_single_v1\\a2a_hybrid\\scenario_full_season_hb_organic_residue_weed_establishment\\r1\\attempt-001",
+      "outcome_equal": true,
+      "live_outcome": {
+        "inventory": {
+          "seed_stock": {
+            "STANDARD": 1000000,
+            "EARLY_COLD": 1000000,
+            "HIGH_DENSITY": 1000000,
+            "STRESS_TOLERANT": 1000000,
+            "HEIHE43": 1000000,
+            "HEIHE50": 1000000,
+            "HEINONG58": 1000000,
+            "HEINONG60": 1000000,
+            "HEINONG84": 401460,
+            "HEIKE71": 1000000
+          },
+          "pesticide_liters": 1200.0,
+          "fertilizer_kg": 1400.0,
+          "fuel_liters": 1200.0,
+          "harvest_grain_kg": 0.0,
+          "warehouse_grain_kg": 5920.9,
+          "grain_dried": true,
+          "management_regime": {
+            "regime": "organic",
+            "max_insecticide_applications": null,
+            "max_fungicide_applications": null,
+            "active_ingredient_cap_kg": null,
+            "irrigation_quota_mm_total": null,
+            "fertilizer_quota_kg": null,
+            "max_machine_passes": 46,
+            "max_mechanical_weed_ridges": null,
+            "insecticide_applications_used": 0,
+            "fungicide_applications_used": 0,
+            "last_insecticide_application_day": null,
+            "last_fungicide_application_day": null,
+            "active_ingredient_used_kg": 0.0,
+            "irrigation_used_mm_total": 0.0,
+            "fertilizer_used_kg": 1200.0,
+            "machine_passes_used": 1,
+            "mechanical_weed_ridges_treated": 8
+          },
+          "postharvest_market": {
+            "name": "commodity",
+            "market_moisture_pct": 13.0,
+            "max_storage_moisture_pct": 13.5,
+            "drying_capacity_kg_per_day": null,
+            "storage_capacity_kg": null,
+            "quality_discount_wet": 0.0,
+            "quality_discount_damage": 0.0,
+            "grade": "commodity"
+          }
+        },
+        "yield_recovery": {
+          "recovered_yield_kg_total": 5920.904417,
+          "ridges": 64,
+          "harvested_ridges": 64,
+          "avg_field_loss_fraction": 0.068776,
+          "avg_machine_loss_fraction": 0.05,
+          "avg_recovered_yield_g_m2_at_market_moisture": 313.819985,
+          "avg_quality_discount_fraction": 0.05
+        }
+      },
+      "replay_outcome": {
+        "inventory": {
+          "seed_stock": {
+            "STANDARD": 1000000,
+            "EARLY_COLD": 1000000,
+            "HIGH_DENSITY": 1000000,
+            "STRESS_TOLERANT": 1000000,
+            "HEIHE43": 1000000,
+            "HEIHE50": 1000000,
+            "HEINONG58": 1000000,
+            "HEINONG60": 1000000,
+            "HEINONG84": 401460,
+            "HEIKE71": 1000000
+          },
+          "pesticide_liters": 1200.0,
+          "fertilizer_kg": 1400.0,
+          "fuel_liters": 1200.0,
+          "harvest_grain_kg": 0.0,
+          "warehouse_grain_kg": 5920.9,
+          "grain_dried": true,
+          "management_regime": {
+            "regime": "organic",
+            "max_insecticide_applications": null,
+            "max_fungicide_applications": null,
+            "active_ingredient_cap_kg": null,
+            "irrigation_quota_mm_total": null,
+            "fertilizer_quota_kg": null,
+            "max_machine_passes": 46,
+            "max_mechanical_weed_ridges": null,
+            "insecticide_applications_used": 0,
+            "fungicide_applications_used": 0,
+            "last_insecticide_application_day": null,
+            "last_fungicide_application_day": null,
+            "active_ingredient_used_kg": 0.0,
+            "irrigation_used_mm_total": 0.0,
+            "fertilizer_used_kg": 1200.0,
+            "machine_passes_used": 1,
+            "mechanical_weed_ridges_treated": 8
+          },
+          "postharvest_market": {
+            "name": "commodity",
+            "market_moisture_pct": 13.0,
+            "max_storage_moisture_pct": 13.5,
+            "drying_capacity_kg_per_day": null,
+            "storage_capacity_kg": null,
+            "quality_discount_wet": 0.0,
+            "quality_discount_damage": 0.0,
+            "grade": "commodity"
+          }
+        },
+        "yield_recovery": {
+          "recovered_yield_kg_total": 5920.904417,
+          "ridges": 64,
+          "harvested_ridges": 64,
+          "avg_field_loss_fraction": 0.068776,
+          "avg_machine_loss_fraction": 0.05,
+          "avg_recovered_yield_g_m2_at_market_moisture": 313.819985,
+          "avg_quality_discount_fraction": 0.05
+        }
+      },
+      "replay_info": {
+        "scenario_id": "scenario_full_season_hb_organic_residue_weed_establishment",
+        "start_time": 1778454000.0,
+        "seed": 0,
+        "n_completed_events": 148,
+        "n_replayed": 148,
+        "n_executed": 148,
+        "n_restored_error_events": 0,
+        "n_skipped": 0,
+        "skipped_reasons": {},
+        "exec_errors": 0,
+        "exact_timing_steps": 148,
+        "legacy_timing_steps": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,375 @@
+{
+  "criteria": "positive finite yield; normal successful termination; all ridges harvested; token means require complete positive usage",
+  "summary": [
+    {
+      "setting": "llm_only",
+      "retained": 19,
+      "excluded": 1,
+      "mean_recovered_kg": 7548.303031157895,
+      "mean_loss_pct": 5.550899617409596,
+      "mean_total_tokens": 4751432.2105263155,
+      "token_observations": 19
+    },
+    {
+      "setting": "jev_only",
+      "retained": 0,
+      "excluded": 20,
+      "mean_recovered_kg": null,
+      "mean_loss_pct": null,
+      "mean_total_tokens": null,
+      "token_observations": 0
+    },
+    {
+      "setting": "reflex_selective",
+      "retained": 18,
+      "excluded": 2,
+      "mean_recovered_kg": 7449.035321888889,
+      "mean_loss_pct": 6.000996106591821,
+      "mean_total_tokens": 4967812.055555556,
+      "token_observations": 18
+    },
+    {
+      "setting": "our_hybrid",
+      "retained": 20,
+      "excluded": 0,
+      "mean_recovered_kg": 7457.67501825,
+      "mean_loss_pct": 6.370649770860599,
+      "mean_total_tokens": 3152767.85,
+      "token_observations": 20
+    },
+    {
+      "setting": "a2a_jev",
+      "retained": 20,
+      "excluded": 0,
+      "mean_recovered_kg": 7447.8084509,
+      "mean_loss_pct": 6.222120814432932,
+      "mean_total_tokens": 5613618.8,
+      "token_observations": 20
+    },
+    {
+      "setting": "a2a_hybrid",
+      "retained": 19,
+      "excluded": 1,
+      "mean_recovered_kg": 7471.334871368421,
+      "mean_loss_pct": 5.811901850662198,
+      "mean_total_tokens": 4463402.263157895,
+      "token_observations": 19
+    }
+  ],
+  "excluded": [
+    {
+      "setting": "llm_only",
+      "scenario": "scenario_full_season_hb_hn50_hn84_hn58_mixed_stress",
+      "reasons": [
+        "zero, missing or invalid yield",
+        "incomplete harvest"
+      ]
+    },
+    {
+      "setting": "jev_only",
+      "scenario": "scenario_full_season_hb_organic_residue_weed_establishment",
+      "reasons": [
+        "zero, missing or invalid yield",
+        "unsuccessful/abnormal run termination",
+        "incomplete harvest"
+      ]
+    },
+    {
+      "setting": "jev_only",
+      "scenario": "scenario_full_season_hb_organic_patch_weed_mechanical_capacity",
+      "reasons": [
+        "zero, missing or invalid yield",
+        "unsuccessful/abnormal run termination",
+        "incomplete harvest"
+      ]
+    },
+    {
+      "setting": "jev_only",
+      "scenario": "scenario_full_season_hb_micronutrient_deficiency_flowering_patch",
+      "reasons": [
+        "zero, missing or invalid yield",
+        "unsuccessful/abnormal run termination",
+        "incomplete harvest"
+      ]
+    },
+    {
+      "setting": "jev_only",
+      "scenario": "scenario_full_season_hb_local_soil_constraint_nutrition_patch",
+      "reasons": [
+        "zero, missing or invalid yield",
+        "unsuccessful/abnormal run termination",
+        "incomplete harvest"
+      ]
+    },
+    {
+      "setting": "jev_only",
+      "scenario": "scenario_full_season_heinong84_edge_low_fertility",
+      "reasons": [
+        "zero, missing or invalid yield",
+        "unsuccessful/abnormal run termination",
+        "incomplete harvest"
+      ]
+    },
+    {
+      "setting": "jev_only",
+      "scenario": "scenario_full_season_hb_cloudy_wet_low_radiation_biomass",
+      "reasons": [
+        "zero, missing or invalid yield",
+        "incomplete harvest"
+      ]
+    },
+    {
+      "setting": "jev_only",
+      "scenario": "scenario_full_season_hb_poordrainage_wetjune_disease_trafficability",
+      "reasons": [
+        "zero, missing or invalid yield",
+        "unsuccessful/abnormal run termination",
+        "incomplete harvest"
+      ]
+    },
+    {
+      "setting": "jev_only",
+      "scenario": "scenario_full_season_hb_staggered_wetjune_canopy_disease",
+      "reasons": [
+        "zero, missing or invalid yield",
+        "unsuccessful/abnormal run termination",
+        "incomplete harvest"
+      ]
+    },
+    {
+      "setting": "jev_only",
+      "scenario": "scenario_full_season_hb_soy_after_soy_wetjune_disease",
+      "reasons": [
+        "zero, missing or invalid yield",
+        "unsuccessful/abnormal run termination",
+        "incomplete harvest"
+      ]
+    },
+    {
+      "setting": "jev_only",
+      "scenario": "scenario_full_season_hb_dryr5r6_hn58_std_waterlimit",
+      "reasons": [
+        "zero, missing or invalid yield",
+        "unsuccessful/abnormal run termination",
+        "incomplete harvest"
+      ]
+    },
+    {
+      "setting": "jev_only",
+      "scenario": "scenario_full_season_hb_drought_recovery_false_disease_signal",
+      "reasons": [
+        "zero, missing or invalid yield",
+        "incomplete harvest"
+      ]
+    },
+    {
+      "setting": "jev_only",
+      "scenario": "scenario_full_season_hb_heinong58_resistant_biotic_water_budget_priority",
+      "reasons": [
+        "zero, missing or invalid yield",
+        "unsuccessful/abnormal run termination",
+        "incomplete harvest"
+      ]
+    },
+    {
+      "setting": "jev_only",
+      "scenario": "scenario_full_season_hb_hn60_high_fastdrain_dryr5r6",
+      "reasons": [
+        "zero, missing or invalid yield",
+        "unsuccessful/abnormal run termination",
+        "incomplete harvest"
+      ]
+    },
+    {
+      "setting": "jev_only",
+      "scenario": "scenario_full_season_hb_dryr5r6_insect_threshold_waterstress",
+      "reasons": [
+        "zero, missing or invalid yield",
+        "incomplete harvest"
+      ]
+    },
+    {
+      "setting": "jev_only",
+      "scenario": "scenario_full_season_hb_dryer_capacity_batch_harvest_storage",
+      "reasons": [
+        "zero, missing or invalid yield",
+        "incomplete harvest"
+      ]
+    },
+    {
+      "setting": "jev_only",
+      "scenario": "scenario_full_season_hb_grain_moisture_sensor_failure_harvest",
+      "reasons": [
+        "zero, missing or invalid yield",
+        "incomplete harvest"
+      ]
+    },
+    {
+      "setting": "jev_only",
+      "scenario": "scenario_full_season_hb_laterain_shattering_drying_tradeoff",
+      "reasons": [
+        "zero, missing or invalid yield",
+        "incomplete harvest"
+      ]
+    },
+    {
+      "setting": "jev_only",
+      "scenario": "scenario_full_season_hb_cool_august_lategrain_laterain",
+      "reasons": [
+        "zero, missing or invalid yield",
+        "incomplete harvest"
+      ]
+    },
+    {
+      "setting": "jev_only",
+      "scenario": "scenario_full_season_hb_compacted_headland_stand_recovery",
+      "reasons": [
+        "zero, missing or invalid yield",
+        "unsuccessful/abnormal run termination",
+        "incomplete harvest"
+      ]
+    },
+    {
+      "setting": "jev_only",
+      "scenario": "scenario_full_season_hb_hn50_hn84_hn58_mixed_stress",
+      "reasons": [
+        "zero, missing or invalid yield",
+        "unsuccessful/abnormal run termination",
+        "incomplete harvest"
+      ]
+    },
+    {
+      "setting": "reflex_selective",
+      "scenario": "scenario_full_season_hb_local_soil_constraint_nutrition_patch",
+      "reasons": [
+        "unsuccessful/abnormal run termination"
+      ]
+    },
+    {
+      "setting": "reflex_selective",
+      "scenario": "scenario_full_season_heinong84_edge_low_fertility",
+      "reasons": [
+        "zero, missing or invalid yield",
+        "unsuccessful/abnormal run termination",
+        "incomplete harvest"
+      ]
+    },
+    {
+      "setting": "a2a_hybrid",
+      "scenario": "scenario_full_season_hb_dryer_capacity_batch_harvest_storage",
+      "reasons": [
+        "zero, missing or invalid yield",
+        "incomplete harvest"
+      ]
+    }
+  ],
+  "retained_scenarios": {
+    "llm_only": [
+      "scenario_full_season_hb_organic_residue_weed_establishment",
+      "scenario_full_season_hb_organic_patch_weed_mechanical_capacity",
+      "scenario_full_season_hb_micronutrient_deficiency_flowering_patch",
+      "scenario_full_season_hb_local_soil_constraint_nutrition_patch",
+      "scenario_full_season_heinong84_edge_low_fertility",
+      "scenario_full_season_hb_cloudy_wet_low_radiation_biomass",
+      "scenario_full_season_hb_poordrainage_wetjune_disease_trafficability",
+      "scenario_full_season_hb_staggered_wetjune_canopy_disease",
+      "scenario_full_season_hb_soy_after_soy_wetjune_disease",
+      "scenario_full_season_hb_dryr5r6_hn58_std_waterlimit",
+      "scenario_full_season_hb_drought_recovery_false_disease_signal",
+      "scenario_full_season_hb_heinong58_resistant_biotic_water_budget_priority",
+      "scenario_full_season_hb_hn60_high_fastdrain_dryr5r6",
+      "scenario_full_season_hb_dryr5r6_insect_threshold_waterstress",
+      "scenario_full_season_hb_dryer_capacity_batch_harvest_storage",
+      "scenario_full_season_hb_grain_moisture_sensor_failure_harvest",
+      "scenario_full_season_hb_laterain_shattering_drying_tradeoff",
+      "scenario_full_season_hb_cool_august_lategrain_laterain",
+      "scenario_full_season_hb_compacted_headland_stand_recovery"
+    ],
+    "jev_only": [],
+    "reflex_selective": [
+      "scenario_full_season_hb_organic_residue_weed_establishment",
+      "scenario_full_season_hb_organic_patch_weed_mechanical_capacity",
+      "scenario_full_season_hb_micronutrient_deficiency_flowering_patch",
+      "scenario_full_season_hb_cloudy_wet_low_radiation_biomass",
+      "scenario_full_season_hb_poordrainage_wetjune_disease_trafficability",
+      "scenario_full_season_hb_staggered_wetjune_canopy_disease",
+      "scenario_full_season_hb_soy_after_soy_wetjune_disease",
+      "scenario_full_season_hb_dryr5r6_hn58_std_waterlimit",
+      "scenario_full_season_hb_drought_recovery_false_disease_signal",
+      "scenario_full_season_hb_heinong58_resistant_biotic_water_budget_priority",
+      "scenario_full_season_hb_hn60_high_fastdrain_dryr5r6",
+      "scenario_full_season_hb_dryr5r6_insect_threshold_waterstress",
+      "scenario_full_season_hb_dryer_capacity_batch_harvest_storage",
+      "scenario_full_season_hb_grain_moisture_sensor_failure_harvest",
+      "scenario_full_season_hb_laterain_shattering_drying_tradeoff",
+      "scenario_full_season_hb_cool_august_lategrain_laterain",
+      "scenario_full_season_hb_compacted_headland_stand_recovery",
+      "scenario_full_season_hb_hn50_hn84_hn58_mixed_stress"
+    ],
+    "our_hybrid": [
+      "scenario_full_season_hb_organic_residue_weed_establishment",
+      "scenario_full_season_hb_organic_patch_weed_mechanical_capacity",
+      "scenario_full_season_hb_micronutrient_deficiency_flowering_patch",
+      "scenario_full_season_hb_local_soil_constraint_nutrition_patch",
+      "scenario_full_season_heinong84_edge_low_fertility",
+      "scenario_full_season_hb_cloudy_wet_low_radiation_biomass",
+      "scenario_full_season_hb_poordrainage_wetjune_disease_trafficability",
+      "scenario_full_season_hb_staggered_wetjune_canopy_disease",
+      "scenario_full_season_hb_soy_after_soy_wetjune_disease",
+      "scenario_full_season_hb_dryr5r6_hn58_std_waterlimit",
+      "scenario_full_season_hb_drought_recovery_false_disease_signal",
+      "scenario_full_season_hb_heinong58_resistant_biotic_water_budget_priority",
+      "scenario_full_season_hb_hn60_high_fastdrain_dryr5r6",
+      "scenario_full_season_hb_dryr5r6_insect_threshold_waterstress",
+      "scenario_full_season_hb_dryer_capacity_batch_harvest_storage",
+      "scenario_full_season_hb_grain_moisture_sensor_failure_harvest",
+      "scenario_full_season_hb_laterain_shattering_drying_tradeoff",
+      "scenario_full_season_hb_cool_august_lategrain_laterain",
+      "scenario_full_season_hb_compacted_headland_stand_recovery",
+      "scenario_full_season_hb_hn50_hn84_hn58_mixed_stress"
+    ],
+    "a2a_jev": [
+      "scenario_full_season_hb_organic_residue_weed_establishment",
+      "scenario_full_season_hb_organic_patch_weed_mechanical_capacity",
+      "scenario_full_season_hb_micronutrient_deficiency_flowering_patch",
+      "scenario_full_season_hb_local_soil_constraint_nutrition_patch",
+      "scenario_full_season_heinong84_edge_low_fertility",
+      "scenario_full_season_hb_cloudy_wet_low_radiation_biomass",
+      "scenario_full_season_hb_poordrainage_wetjune_disease_trafficability",
+      "scenario_full_season_hb_staggered_wetjune_canopy_disease",
+      "scenario_full_season_hb_soy_after_soy_wetjune_disease",
+      "scenario_full_season_hb_dryr5r6_hn58_std_waterlimit",
+      "scenario_full_season_hb_drought_recovery_false_disease_signal",
+      "scenario_full_season_hb_heinong58_resistant_biotic_water_budget_priority",
+      "scenario_full_season_hb_hn60_high_fastdrain_dryr5r6",
+      "scenario_full_season_hb_dryr5r6_insect_threshold_waterstress",
+      "scenario_full_season_hb_dryer_capacity_batch_harvest_storage",
+      "scenario_full_season_hb_grain_moisture_sensor_failure_harvest",
+      "scenario_full_season_hb_laterain_shattering_drying_tradeoff",
+      "scenario_full_season_hb_cool_august_lategrain_laterain",
+      "scenario_full_season_hb_compacted_headland_stand_recovery",
+      "scenario_full_season_hb_hn50_hn84_hn58_mixed_stress"
+    ],
+    "a2a_hybrid": [
+      "scenario_full_season_hb_organic_residue_weed_establishment",
+      "scenario_full_season_hb_organic_patch_weed_mechanical_capacity",
+      "scenario_full_season_hb_micronutrient_deficiency_flowering_patch",
+      "scenario_full_season_hb_local_soil_constraint_nutrition_patch",
+      "scenario_full_season_heinong84_edge_low_fertility",
+      "scenario_full_season_hb_cloudy_wet_low_radiation_biomass",
+      "scenario_full_season_hb_poordrainage_wetjune_disease_trafficability",
+      "scenario_full_season_hb_staggered_wetjune_canopy_disease",
+      "scenario_full_season_hb_soy_after_soy_wetjune_disease",
+      "scenario_full_season_hb_dryr5r6_hn58_std_waterlimit",
+      "scenario_full_season_hb_drought_recovery_false_disease_signal",
+      "scenario_full_season_hb_heinong58_resistant_biotic_water_budget_priority",
+      "scenario_full_season_hb_hn60_high_fastdrain_dryr5r6",
+      "scenario_full_season_hb_dryr5r6_insect_threshold_waterstress",
+      "scenario_full_season_hb_grain_moisture_sensor_failure_harvest",
+      "scenario_full_season_hb_laterain_shattering_drying_tradeoff",
+      "scenario_full_season_hb_cool_august_lategrain_laterain",
+      "scenario_full_season_hb_compacted_headland_stand_recovery",
+      "scenario_full_season_hb_hn50_hn84_hn58_mixed_stress"
+    ]
+  }
+}

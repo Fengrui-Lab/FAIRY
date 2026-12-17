@@ -1,0 +1,40 @@
+{
+  "a2a_jev": {
+    "runs": 20,
+    "full_harvest": 20,
+    "mean_recovered_kg": 7447.8084509,
+    "mean_loss_pct": 6.222120814432932,
+    "median_loss_pct": 5.865492611282075,
+    "mean_total_tokens": 5613618.8,
+    "complete_usage": 20,
+    "stop_reasons": {
+      "agent_finished": 20
+    },
+    "mean_minutes": 3.3643489975,
+    "handbacks": 213,
+    "jobs": 2146,
+    "errors": 0
+  },
+  "a2a_hybrid": {
+    "runs": 20,
+    "full_harvest": 19,
+    "mean_recovered_kg": 7097.7681278,
+    "mean_loss_pct": 10.521306758129088,
+    "median_loss_pct": 6.438990538637091,
+    "mean_total_tokens": 4329602.45,
+    "complete_usage": 20,
+    "stop_reasons": {
+      "agent_finished": 20
+    },
+    "mean_minutes": 3.0792698916666668,
+    "handbacks": 0,
+    "jobs": 1659,
+    "errors": 0
+  },
+  "audit": {
+    "formal_runs": 40,
+    "batch_replay_matches": 38,
+    "smoke_replay_matches": 2,
+    "attempts": 40
+  }
+}

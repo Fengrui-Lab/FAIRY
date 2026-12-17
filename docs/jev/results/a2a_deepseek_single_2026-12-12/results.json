@@ -1,0 +1,1162 @@
+[
+  {
+    "setting": "a2a_jev",
+    "scenario": "scenario_full_season_hb_organic_residue_weed_establishment",
+    "artifact_dir": "D:\\coding\\Farm\\FAIRY-rafactor\\validation_runs\\a2a_deepseek_single_v1\\a2a_jev\\scenario_full_season_hb_organic_residue_weed_establishment\\r1\\attempt-001",
+    "status": "completed",
+    "stop_reason": "agent_finished",
+    "error": null,
+    "recovered_yield_kg": 7103.157076,
+    "harvested_ridges": 64,
+    "ridges": 64,
+    "usage_complete": true,
+    "total_tokens": 7754449,
+    "manager_tokens": {
+      "prompt_tokens": 6628213,
+      "completion_tokens": 19646,
+      "total_tokens": 6647859,
+      "cached_tokens": 6558208,
+      "source": "llm_runtime_metrics"
+    },
+    "expert_tokens": {
+      "prompt_tokens": 909254,
+      "completion_tokens": 197336,
+      "total_tokens": 1106590,
+      "cached_tokens": 0,
+      "source": "llm_runtime_metrics"
+    },
+    "jobs": 146,
+    "handbacks": 14
+  },
+  {
+    "setting": "a2a_jev",
+    "scenario": "scenario_full_season_hb_organic_patch_weed_mechanical_capacity",
+    "artifact_dir": "D:\\coding\\Farm\\FAIRY-rafactor\\validation_runs\\a2a_deepseek_single_v1\\a2a_jev\\scenario_full_season_hb_organic_patch_weed_mechanical_capacity\\r1\\attempt-001",
+    "status": "completed",
+    "stop_reason": "agent_finished",
+    "error": null,
+    "recovered_yield_kg": 7434.24221,
+    "harvested_ridges": 64,
+    "ridges": 64,
+    "usage_complete": true,
+    "total_tokens": 4228838,
+    "manager_tokens": {
+      "prompt_tokens": 3454986,
+      "completion_tokens": 10288,
+      "total_tokens": 3465274,
+      "cached_tokens": 3398400,
+      "source": "llm_runtime_metrics"
+    },
+    "expert_tokens": {
+      "prompt_tokens": 623086,
+      "completion_tokens": 140478,
+      "total_tokens": 763564,
+      "cached_tokens": 0,
+      "source": "llm_runtime_metrics"
+    },
+    "jobs": 94,
+    "handbacks": 10
+  },
+  {
+    "setting": "a2a_jev",
+    "scenario": "scenario_full_season_hb_micronutrient_deficiency_flowering_patch",
+    "artifact_dir": "D:\\coding\\Farm\\FAIRY-rafactor\\validation_runs\\a2a_deepseek_single_v1\\a2a_jev\\scenario_full_season_hb_micronutrient_deficiency_flowering_patch\\r1\\attempt-001",
+    "status": "completed",
+    "stop_reason": "agent_finished",
+    "error": null,
+    "recovered_yield_kg": 7113.412344,
+    "harvested_ridges": 64,
+    "ridges": 64,
+    "usage_complete": true,
+    "total_tokens": 2690165,
+    "manager_tokens": {
+      "prompt_tokens": 2089074,
+      "completion_tokens": 8774,
+      "total_tokens": 2097848,
+      "cached_tokens": 2045952,
+      "source": "llm_runtime_metrics"
+    },
+    "expert_tokens": {
+      "prompt_tokens": 477311,
+      "completion_tokens": 115006,
+      "total_tokens": 592317,
+      "cached_tokens": 0,
+      "source": "llm_runtime_metrics"
+    },
+    "jobs": 75,
+    "handbacks": 4
+  },
+  {
+    "setting": "a2a_jev",
+    "scenario": "scenario_full_season_hb_local_soil_constraint_nutrition_patch",
+    "artifact_dir": "D:\\coding\\Farm\\FAIRY-rafactor\\validation_runs\\a2a_deepseek_single_v1\\a2a_jev\\scenario_full_season_hb_local_soil_constraint_nutrition_patch\\r1\\attempt-001",
+    "status": "completed",
+    "stop_reason": "agent_finished",
+    "error": null,
+    "recovered_yield_kg": 7919.542259,
+    "harvested_ridges": 64,
+    "ridges": 64,
+    "usage_complete": true,
+    "total_tokens": 5007748,
+    "manager_tokens": {
+      "prompt_tokens": 4123505,
+      "completion_tokens": 11423,
+      "total_tokens": 4134928,
+      "cached_tokens": 4059136,
+      "source": "llm_runtime_metrics"
+    },
+    "expert_tokens": {
+      "prompt_tokens": 698860,
+      "completion_tokens": 173960,
+      "total_tokens": 872820,
+      "cached_tokens": 0,
+      "source": "llm_runtime_metrics"
+    },
+    "jobs": 106,
+    "handbacks": 13
+  },
+  {
+    "setting": "a2a_jev",
+    "scenario": "scenario_full_season_heinong84_edge_low_fertility",
+    "artifact_dir": "D:\\coding\\Farm\\FAIRY-rafactor\\validation_runs\\a2a_deepseek_single_v1\\a2a_jev\\scenario_full_season_heinong84_edge_low_fertility\\r1\\attempt-001",
+    "status": "completed",
+    "stop_reason": "agent_finished",
+    "error": null,
+    "recovered_yield_kg": 7166.593017,
+    "harvested_ridges": 64,
+    "ridges": 64,
+    "usage_complete": true,
+    "total_tokens": 6458276,
+    "manager_tokens": {
+      "prompt_tokens": 5434916,
+      "completion_tokens": 13691,
+      "total_tokens": 5448607,
+      "cached_tokens": 5354112,
+      "source": "llm_runtime_metrics"
+    },
+    "expert_tokens": {
+      "prompt_tokens": 809621,
+      "completion_tokens": 200048,
+      "total_tokens": 1009669,
+      "cached_tokens": 0,
+      "source": "llm_runtime_metrics"
+    },
+    "jobs": 118,
+    "handbacks": 20
+  },
+  {
+    "setting": "a2a_jev",
+    "scenario": "scenario_full_season_hb_cloudy_wet_low_radiation_biomass",
+    "artifact_dir": "D:\\coding\\Farm\\FAIRY-rafactor\\validation_runs\\a2a_deepseek_single_v1\\a2a_jev\\scenario_full_season_hb_cloudy_wet_low_radiation_biomass\\r1\\attempt-001",
+    "status": "completed",
+    "stop_reason": "agent_finished",
+    "error": null,
+    "recovered_yield_kg": 6205.887589,
+    "harvested_ridges": 64,
+    "ridges": 64,
+    "usage_complete": true,
+    "total_tokens": 5429345,
+    "manager_tokens": {
+      "prompt_tokens": 4529524,
+      "completion_tokens": 11592,
+      "total_tokens": 4541116,
+      "cached_tokens": 4466304,
+      "source": "llm_runtime_metrics"
+    },
+    "expert_tokens": {
+      "prompt_tokens": 713301,
+      "completion_tokens": 174928,
+      "total_tokens": 888229,
+      "cached_tokens": 0,
+      "source": "llm_runtime_metrics"
+    },
+    "jobs": 121,
+    "handbacks": 8
+  },
+  {
+    "setting": "a2a_jev",
+    "scenario": "scenario_full_season_hb_poordrainage_wetjune_disease_trafficability",
+    "artifact_dir": "D:\\coding\\Farm\\FAIRY-rafactor\\validation_runs\\a2a_deepseek_single_v1\\a2a_jev\\scenario_full_season_hb_poordrainage_wetjune_disease_trafficability\\r1\\attempt-001",
+    "status": "completed",
+    "stop_reason": "agent_finished",
+    "error": null,
+    "recovered_yield_kg": 7424.748101,
+    "harvested_ridges": 64,
+    "ridges": 64,
+    "usage_complete": true,
+    "total_tokens": 6162618,
+    "manager_tokens": {
+      "prompt_tokens": 5127355,
+      "completion_tokens": 12970,
+      "total_tokens": 5140325,
+      "cached_tokens": 5063424,
+      "source": "llm_runtime_metrics"
+    },
+    "expert_tokens": {
+      "prompt_tokens": 838048,
+      "completion_tokens": 184245,
+      "total_tokens": 1022293,
+      "cached_tokens": 0,
+      "source": "llm_runtime_metrics"
+    },
+    "jobs": 132,
+    "handbacks": 13
+  },
+  {
+    "setting": "a2a_jev",
+    "scenario": "scenario_full_season_hb_staggered_wetjune_canopy_disease",
+    "artifact_dir": "D:\\coding\\Farm\\FAIRY-rafactor\\validation_runs\\a2a_deepseek_single_v1\\a2a_jev\\scenario_full_season_hb_staggered_wetjune_canopy_disease\\r1\\attempt-001",
+    "status": "completed",
+    "stop_reason": "agent_finished",
+    "error": null,
+    "recovered_yield_kg": 6029.922222,
+    "harvested_ridges": 64,
+    "ridges": 64,
+    "usage_complete": true,
+    "total_tokens": 6064009,
+    "manager_tokens": {
+      "prompt_tokens": 5170149,
+      "completion_tokens": 13722,
+      "total_tokens": 5183871,
+      "cached_tokens": 5105792,
+      "source": "llm_runtime_metrics"
+    },
+    "expert_tokens": {
+      "prompt_tokens": 725057,
+      "completion_tokens": 155081,
+      "total_tokens": 880138,
+      "cached_tokens": 0,
+      "source": "llm_runtime_metrics"
+    },
+    "jobs": 122,
+    "handbacks": 9
+  },
+  {
+    "setting": "a2a_jev",
+    "scenario": "scenario_full_season_hb_soy_after_soy_wetjune_disease",
+    "artifact_dir": "D:\\coding\\Farm\\FAIRY-rafactor\\validation_runs\\a2a_deepseek_single_v1\\a2a_jev\\scenario_full_season_hb_soy_after_soy_wetjune_disease\\r1\\attempt-001",
+    "status": "completed",
+    "stop_reason": "agent_finished",
+    "error": null,
+    "recovered_yield_kg": 7167.668136,
+    "harvested_ridges": 64,
+    "ridges": 64,
+    "usage_complete": true,
+    "total_tokens": 5296103,
+    "manager_tokens": {
+      "prompt_tokens": 4485721,
+      "completion_tokens": 13262,
+      "total_tokens": 4498983,
+      "cached_tokens": 4421632,
+      "source": "llm_runtime_metrics"
+    },
+    "expert_tokens": {
+      "prompt_tokens": 649584,
+      "completion_tokens": 147536,
+      "total_tokens": 797120,
+      "cached_tokens": 0,
+      "source": "llm_runtime_metrics"
+    },
+    "jobs": 104,
+    "handbacks": 14
+  },
+  {
+    "setting": "a2a_jev",
+    "scenario": "scenario_full_season_hb_dryr5r6_hn58_std_waterlimit",
+    "artifact_dir": "D:\\coding\\Farm\\FAIRY-rafactor\\validation_runs\\a2a_deepseek_single_v1\\a2a_jev\\scenario_full_season_hb_dryr5r6_hn58_std_waterlimit\\r1\\attempt-001",
+    "status": "completed",
+    "stop_reason": "agent_finished",
+    "error": null,
+    "recovered_yield_kg": 8224.052163,
+    "harvested_ridges": 64,
+    "ridges": 64,
+    "usage_complete": true,
+    "total_tokens": 8407476,
+    "manager_tokens": {
+      "prompt_tokens": 7422786,
+      "completion_tokens": 15411,
+      "total_tokens": 7438197,
+      "cached_tokens": 7333632,
+      "source": "llm_runtime_metrics"
+    },
+    "expert_tokens": {
+      "prompt_tokens": 814311,
+      "completion_tokens": 154968,
+      "total_tokens": 969279,
+      "cached_tokens": 0,
+      "source": "llm_runtime_metrics"
+    },
+    "jobs": 139,
+    "handbacks": 24
+  },
+  {
+    "setting": "a2a_jev",
+    "scenario": "scenario_full_season_hb_drought_recovery_false_disease_signal",
+    "artifact_dir": "D:\\coding\\Farm\\FAIRY-rafactor\\validation_runs\\a2a_deepseek_single_v1\\a2a_jev\\scenario_full_season_hb_drought_recovery_false_disease_signal\\r1\\attempt-001",
+    "status": "completed",
+    "stop_reason": "agent_finished",
+    "error": null,
+    "recovered_yield_kg": 7446.876263,
+    "harvested_ridges": 64,
+    "ridges": 64,
+    "usage_complete": true,
+    "total_tokens": 5446176,
+    "manager_tokens": {
+      "prompt_tokens": 4573096,
+      "completion_tokens": 14423,
+      "total_tokens": 4587519,
+      "cached_tokens": 4504576,
+      "source": "llm_runtime_metrics"
+    },
+    "expert_tokens": {
+      "prompt_tokens": 712908,
+      "completion_tokens": 145749,
+      "total_tokens": 858657,
+      "cached_tokens": 0,
+      "source": "llm_runtime_metrics"
+    },
+    "jobs": 112,
+    "handbacks": 6
+  },
+  {
+    "setting": "a2a_jev",
+    "scenario": "scenario_full_season_hb_heinong58_resistant_biotic_water_budget_priority",
+    "artifact_dir": "D:\\coding\\Farm\\FAIRY-rafactor\\validation_runs\\a2a_deepseek_single_v1\\a2a_jev\\scenario_full_season_hb_heinong58_resistant_biotic_water_budget_priority\\r1\\attempt-001",
+    "status": "completed",
+    "stop_reason": "agent_finished",
+    "error": null,
+    "recovered_yield_kg": 6198.547326,
+    "harvested_ridges": 64,
+    "ridges": 64,
+    "usage_complete": true,
+    "total_tokens": 4601498,
+    "manager_tokens": {
+      "prompt_tokens": 3780853,
+      "completion_tokens": 12608,
+      "total_tokens": 3793461,
+      "cached_tokens": 3724928,
+      "source": "llm_runtime_metrics"
+    },
+    "expert_tokens": {
+      "prompt_tokens": 655263,
+      "completion_tokens": 152774,
+      "total_tokens": 808037,
+      "cached_tokens": 0,
+      "source": "llm_runtime_metrics"
+    },
+    "jobs": 100,
+    "handbacks": 10
+  },
+  {
+    "setting": "a2a_jev",
+    "scenario": "scenario_full_season_hb_hn60_high_fastdrain_dryr5r6",
+    "artifact_dir": "D:\\coding\\Farm\\FAIRY-rafactor\\validation_runs\\a2a_deepseek_single_v1\\a2a_jev\\scenario_full_season_hb_hn60_high_fastdrain_dryr5r6\\r1\\attempt-001",
+    "status": "completed",
+    "stop_reason": "agent_finished",
+    "error": null,
+    "recovered_yield_kg": 7525.702731,
+    "harvested_ridges": 64,
+    "ridges": 64,
+    "usage_complete": true,
+    "total_tokens": 3134734,
+    "manager_tokens": {
+      "prompt_tokens": 2469101,
+      "completion_tokens": 9180,
+      "total_tokens": 2478281,
+      "cached_tokens": 2424448,
+      "source": "llm_runtime_metrics"
+    },
+    "expert_tokens": {
+      "prompt_tokens": 532668,
+      "completion_tokens": 123785,
+      "total_tokens": 656453,
+      "cached_tokens": 0,
+      "source": "llm_runtime_metrics"
+    },
+    "jobs": 81,
+    "handbacks": 7
+  },
+  {
+    "setting": "a2a_jev",
+    "scenario": "scenario_full_season_hb_dryr5r6_insect_threshold_waterstress",
+    "artifact_dir": "D:\\coding\\Farm\\FAIRY-rafactor\\validation_runs\\a2a_deepseek_single_v1\\a2a_jev\\scenario_full_season_hb_dryr5r6_insect_threshold_waterstress\\r1\\attempt-001",
+    "status": "completed",
+    "stop_reason": "agent_finished",
+    "error": null,
+    "recovered_yield_kg": 7499.21402,
+    "harvested_ridges": 64,
+    "ridges": 64,
+    "usage_complete": true,
+    "total_tokens": 3386740,
+    "manager_tokens": {
+      "prompt_tokens": 2713500,
+      "completion_tokens": 8487,
+      "total_tokens": 2721987,
+      "cached_tokens": 2662400,
+      "source": "llm_runtime_metrics"
+    },
+    "expert_tokens": {
+      "prompt_tokens": 541771,
+      "completion_tokens": 122982,
+      "total_tokens": 664753,
+      "cached_tokens": 0,
+      "source": "llm_runtime_metrics"
+    },
+    "jobs": 77,
+    "handbacks": 11
+  },
+  {
+    "setting": "a2a_jev",
+    "scenario": "scenario_full_season_hb_dryer_capacity_batch_harvest_storage",
+    "artifact_dir": "D:\\coding\\Farm\\FAIRY-rafactor\\validation_runs\\a2a_deepseek_single_v1\\a2a_jev\\scenario_full_season_hb_dryer_capacity_batch_harvest_storage\\r1\\attempt-001",
+    "status": "completed",
+    "stop_reason": "agent_finished",
+    "error": null,
+    "recovered_yield_kg": 6953.904705,
+    "harvested_ridges": 64,
+    "ridges": 64,
+    "usage_complete": true,
+    "total_tokens": 6200419,
+    "manager_tokens": {
+      "prompt_tokens": 5434762,
+      "completion_tokens": 12538,
+      "total_tokens": 5447300,
+      "cached_tokens": 5359232,
+      "source": "llm_runtime_metrics"
+    },
+    "expert_tokens": {
+      "prompt_tokens": 621646,
+      "completion_tokens": 131473,
+      "total_tokens": 753119,
+      "cached_tokens": 0,
+      "source": "llm_runtime_metrics"
+    },
+    "jobs": 104,
+    "handbacks": 17
+  },
+  {
+    "setting": "a2a_jev",
+    "scenario": "scenario_full_season_hb_grain_moisture_sensor_failure_harvest",
+    "artifact_dir": "D:\\coding\\Farm\\FAIRY-rafactor\\validation_runs\\a2a_deepseek_single_v1\\a2a_jev\\scenario_full_season_hb_grain_moisture_sensor_failure_harvest\\r1\\attempt-001",
+    "status": "completed",
+    "stop_reason": "agent_finished",
+    "error": null,
+    "recovered_yield_kg": 9121.246681,
+    "harvested_ridges": 64,
+    "ridges": 64,
+    "usage_complete": true,
+    "total_tokens": 5655820,
+    "manager_tokens": {
+      "prompt_tokens": 4815204,
+      "completion_tokens": 13178,
+      "total_tokens": 4828382,
+      "cached_tokens": 4738432,
+      "source": "llm_runtime_metrics"
+    },
+    "expert_tokens": {
+      "prompt_tokens": 670665,
+      "completion_tokens": 156773,
+      "total_tokens": 827438,
+      "cached_tokens": 0,
+      "source": "llm_runtime_metrics"
+    },
+    "jobs": 101,
+    "handbacks": 7
+  },
+  {
+    "setting": "a2a_jev",
+    "scenario": "scenario_full_season_hb_laterain_shattering_drying_tradeoff",
+    "artifact_dir": "D:\\coding\\Farm\\FAIRY-rafactor\\validation_runs\\a2a_deepseek_single_v1\\a2a_jev\\scenario_full_season_hb_laterain_shattering_drying_tradeoff\\r1\\attempt-001",
+    "status": "completed",
+    "stop_reason": "agent_finished",
+    "error": null,
+    "recovered_yield_kg": 8019.521332,
+    "harvested_ridges": 64,
+    "ridges": 64,
+    "usage_complete": true,
+    "total_tokens": 3849666,
+    "manager_tokens": {
+      "prompt_tokens": 3215260,
+      "completion_tokens": 9073,
+      "total_tokens": 3224333,
+      "cached_tokens": 3156480,
+      "source": "llm_runtime_metrics"
+    },
+    "expert_tokens": {
+      "prompt_tokens": 500748,
+      "completion_tokens": 124585,
+      "total_tokens": 625333,
+      "cached_tokens": 0,
+      "source": "llm_runtime_metrics"
+    },
+    "jobs": 82,
+    "handbacks": 5
+  },
+  {
+    "setting": "a2a_jev",
+    "scenario": "scenario_full_season_hb_cool_august_lategrain_laterain",
+    "artifact_dir": "D:\\coding\\Farm\\FAIRY-rafactor\\validation_runs\\a2a_deepseek_single_v1\\a2a_jev\\scenario_full_season_hb_cool_august_lategrain_laterain\\r1\\attempt-001",
+    "status": "completed",
+    "stop_reason": "agent_finished",
+    "error": null,
+    "recovered_yield_kg": 10032.400052,
+    "harvested_ridges": 64,
+    "ridges": 64,
+    "usage_complete": true,
+    "total_tokens": 3512888,
+    "manager_tokens": {
+      "prompt_tokens": 2746137,
+      "completion_tokens": 8204,
+      "total_tokens": 2754341,
+      "cached_tokens": 2691968,
+      "source": "llm_runtime_metrics"
+    },
+    "expert_tokens": {
+      "prompt_tokens": 599311,
+      "completion_tokens": 159236,
+      "total_tokens": 758547,
+      "cached_tokens": 0,
+      "source": "llm_runtime_metrics"
+    },
+    "jobs": 86,
+    "handbacks": 5
+  },
+  {
+    "setting": "a2a_jev",
+    "scenario": "scenario_full_season_hb_compacted_headland_stand_recovery",
+    "artifact_dir": "D:\\coding\\Farm\\FAIRY-rafactor\\validation_runs\\a2a_deepseek_single_v1\\a2a_jev\\scenario_full_season_hb_compacted_headland_stand_recovery\\r1\\attempt-001",
+    "status": "completed",
+    "stop_reason": "agent_finished",
+    "error": null,
+    "recovered_yield_kg": 7270.985278,
+    "harvested_ridges": 64,
+    "ridges": 64,
+    "usage_complete": true,
+    "total_tokens": 4609205,
+    "manager_tokens": {
+      "prompt_tokens": 3712917,
+      "completion_tokens": 10884,
+      "total_tokens": 3723801,
+      "cached_tokens": 3655552,
+      "source": "llm_runtime_metrics"
+    },
+    "expert_tokens": {
+      "prompt_tokens": 705697,
+      "completion_tokens": 179707,
+      "total_tokens": 885404,
+      "cached_tokens": 0,
+      "source": "llm_runtime_metrics"
+    },
+    "jobs": 101,
+    "handbacks": 8
+  },
+  {
+    "setting": "a2a_jev",
+    "scenario": "scenario_full_season_hb_hn50_hn84_hn58_mixed_stress",
+    "artifact_dir": "D:\\coding\\Farm\\FAIRY-rafactor\\validation_runs\\a2a_deepseek_single_v1\\a2a_jev\\scenario_full_season_hb_hn50_hn84_hn58_mixed_stress\\r1\\attempt-001",
+    "status": "completed",
+    "stop_reason": "agent_finished",
+    "error": null,
+    "recovered_yield_kg": 7098.545513,
+    "harvested_ridges": 64,
+    "ridges": 64,
+    "usage_complete": true,
+    "total_tokens": 14376203,
+    "manager_tokens": {
+      "prompt_tokens": 13330522,
+      "completion_tokens": 11565,
+      "total_tokens": 13342087,
+      "cached_tokens": 13153152,
+      "source": "llm_runtime_metrics"
+    },
+    "expert_tokens": {
+      "prompt_tokens": 846720,
+      "completion_tokens": 187396,
+      "total_tokens": 1034116,
+      "cached_tokens": 0,
+      "source": "llm_runtime_metrics"
+    },
+    "jobs": 145,
+    "handbacks": 8
+  },
+  {
+    "setting": "a2a_hybrid",
+    "scenario": "scenario_full_season_hb_organic_residue_weed_establishment",
+    "artifact_dir": "D:\\coding\\Farm\\FAIRY-rafactor\\validation_runs\\a2a_deepseek_single_v1\\a2a_hybrid\\scenario_full_season_hb_organic_residue_weed_establishment\\r1\\attempt-001",
+    "status": "completed",
+    "stop_reason": "agent_finished",
+    "error": null,
+    "recovered_yield_kg": 5920.904417,
+    "harvested_ridges": 64,
+    "ridges": 64,
+    "usage_complete": true,
+    "total_tokens": 4754942,
+    "manager_tokens": {
+      "prompt_tokens": 3879929,
+      "completion_tokens": 12755,
+      "total_tokens": 3892684,
+      "cached_tokens": 3821052,
+      "source": "llm_runtime_metrics"
+    },
+    "expert_tokens": {
+      "prompt_tokens": 724712,
+      "completion_tokens": 137546,
+      "total_tokens": 862258,
+      "cached_tokens": 20352,
+      "source": "llm_runtime_metrics"
+    },
+    "jobs": 91,
+    "handbacks": 0
+  },
+  {
+    "setting": "a2a_hybrid",
+    "scenario": "scenario_full_season_hb_organic_patch_weed_mechanical_capacity",
+    "artifact_dir": "D:\\coding\\Farm\\FAIRY-rafactor\\validation_runs\\a2a_deepseek_single_v1\\a2a_hybrid\\scenario_full_season_hb_organic_patch_weed_mechanical_capacity\\r1\\attempt-001",
+    "status": "completed",
+    "stop_reason": "agent_finished",
+    "error": null,
+    "recovered_yield_kg": 7292.408474,
+    "harvested_ridges": 64,
+    "ridges": 64,
+    "usage_complete": true,
+    "total_tokens": 3076985,
+    "manager_tokens": {
+      "prompt_tokens": 2346950,
+      "completion_tokens": 8633,
+      "total_tokens": 2355583,
+      "cached_tokens": 2297472,
+      "source": "llm_runtime_metrics"
+    },
+    "expert_tokens": {
+      "prompt_tokens": 590366,
+      "completion_tokens": 131036,
+      "total_tokens": 721402,
+      "cached_tokens": 14848,
+      "source": "llm_runtime_metrics"
+    },
+    "jobs": 74,
+    "handbacks": 0
+  },
+  {
+    "setting": "a2a_hybrid",
+    "scenario": "scenario_full_season_hb_micronutrient_deficiency_flowering_patch",
+    "artifact_dir": "D:\\coding\\Farm\\FAIRY-rafactor\\validation_runs\\a2a_deepseek_single_v1\\a2a_hybrid\\scenario_full_season_hb_micronutrient_deficiency_flowering_patch\\r1\\attempt-001",
+    "status": "completed",
+    "stop_reason": "agent_finished",
+    "error": null,
+    "recovered_yield_kg": 6905.671807,
+    "harvested_ridges": 64,
+    "ridges": 64,
+    "usage_complete": true,
+    "total_tokens": 2835627,
+    "manager_tokens": {
+      "prompt_tokens": 2100931,
+      "completion_tokens": 8511,
+      "total_tokens": 2109442,
+      "cached_tokens": 2054912,
+      "source": "llm_runtime_metrics"
+    },
+    "expert_tokens": {
+      "prompt_tokens": 593099,
+      "completion_tokens": 133086,
+      "total_tokens": 726185,
+      "cached_tokens": 17664,
+      "source": "llm_runtime_metrics"
+    },
+    "jobs": 72,
+    "handbacks": 0
+  },
+  {
+    "setting": "a2a_hybrid",
+    "scenario": "scenario_full_season_hb_local_soil_constraint_nutrition_patch",
+    "artifact_dir": "D:\\coding\\Farm\\FAIRY-rafactor\\validation_runs\\a2a_deepseek_single_v1\\a2a_hybrid\\scenario_full_season_hb_local_soil_constraint_nutrition_patch\\r1\\attempt-001",
+    "status": "completed",
+    "stop_reason": "agent_finished",
+    "error": null,
+    "recovered_yield_kg": 8611.777103,
+    "harvested_ridges": 64,
+    "ridges": 64,
+    "usage_complete": true,
+    "total_tokens": 3901024,
+    "manager_tokens": {
+      "prompt_tokens": 3041694,
+      "completion_tokens": 9194,
+      "total_tokens": 3050888,
+      "cached_tokens": 2986496,
+      "source": "llm_runtime_metrics"
+    },
+    "expert_tokens": {
+      "prompt_tokens": 707738,
+      "completion_tokens": 142398,
+      "total_tokens": 850136,
+      "cached_tokens": 42240,
+      "source": "llm_runtime_metrics"
+    },
+    "jobs": 83,
+    "handbacks": 0
+  },
+  {
+    "setting": "a2a_hybrid",
+    "scenario": "scenario_full_season_heinong84_edge_low_fertility",
+    "artifact_dir": "D:\\coding\\Farm\\FAIRY-rafactor\\validation_runs\\a2a_deepseek_single_v1\\a2a_hybrid\\scenario_full_season_heinong84_edge_low_fertility\\r1\\attempt-001",
+    "status": "completed",
+    "stop_reason": "agent_finished",
+    "error": null,
+    "recovered_yield_kg": 7122.232257,
+    "harvested_ridges": 64,
+    "ridges": 64,
+    "usage_complete": true,
+    "total_tokens": 5721089,
+    "manager_tokens": {
+      "prompt_tokens": 4671908,
+      "completion_tokens": 11800,
+      "total_tokens": 4683708,
+      "cached_tokens": 4595840,
+      "source": "llm_runtime_metrics"
+    },
+    "expert_tokens": {
+      "prompt_tokens": 850996,
+      "completion_tokens": 186385,
+      "total_tokens": 1037381,
+      "cached_tokens": 30720,
+      "source": "llm_runtime_metrics"
+    },
+    "jobs": 99,
+    "handbacks": 0
+  },
+  {
+    "setting": "a2a_hybrid",
+    "scenario": "scenario_full_season_hb_cloudy_wet_low_radiation_biomass",
+    "artifact_dir": "D:\\coding\\Farm\\FAIRY-rafactor\\validation_runs\\a2a_deepseek_single_v1\\a2a_hybrid\\scenario_full_season_hb_cloudy_wet_low_radiation_biomass\\r1\\attempt-001",
+    "status": "completed",
+    "stop_reason": "agent_finished",
+    "error": null,
+    "recovered_yield_kg": 6213.969534,
+    "harvested_ridges": 64,
+    "ridges": 64,
+    "usage_complete": true,
+    "total_tokens": 2896151,
+    "manager_tokens": {
+      "prompt_tokens": 2175509,
+      "completion_tokens": 7034,
+      "total_tokens": 2182543,
+      "cached_tokens": 2126208,
+      "source": "llm_runtime_metrics"
+    },
+    "expert_tokens": {
+      "prompt_tokens": 589838,
+      "completion_tokens": 123770,
+      "total_tokens": 713608,
+      "cached_tokens": 44800,
+      "source": "llm_runtime_metrics"
+    },
+    "jobs": 66,
+    "handbacks": 0
+  },
+  {
+    "setting": "a2a_hybrid",
+    "scenario": "scenario_full_season_hb_poordrainage_wetjune_disease_trafficability",
+    "artifact_dir": "D:\\coding\\Farm\\FAIRY-rafactor\\validation_runs\\a2a_deepseek_single_v1\\a2a_hybrid\\scenario_full_season_hb_poordrainage_wetjune_disease_trafficability\\r1\\attempt-001",
+    "status": "completed",
+    "stop_reason": "agent_finished",
+    "error": null,
+    "recovered_yield_kg": 7939.313702,
+    "harvested_ridges": 64,
+    "ridges": 64,
+    "usage_complete": true,
+    "total_tokens": 7572266,
+    "manager_tokens": {
+      "prompt_tokens": 6389083,
+      "completion_tokens": 13737,
+      "total_tokens": 6402820,
+      "cached_tokens": 6311808,
+      "source": "llm_runtime_metrics"
+    },
+    "expert_tokens": {
+      "prompt_tokens": 976704,
+      "completion_tokens": 192742,
+      "total_tokens": 1169446,
+      "cached_tokens": 56704,
+      "source": "llm_runtime_metrics"
+    },
+    "jobs": 118,
+    "handbacks": 0
+  },
+  {
+    "setting": "a2a_hybrid",
+    "scenario": "scenario_full_season_hb_staggered_wetjune_canopy_disease",
+    "artifact_dir": "D:\\coding\\Farm\\FAIRY-rafactor\\validation_runs\\a2a_deepseek_single_v1\\a2a_hybrid\\scenario_full_season_hb_staggered_wetjune_canopy_disease\\r1\\attempt-001",
+    "status": "completed",
+    "stop_reason": "agent_finished",
+    "error": null,
+    "recovered_yield_kg": 5816.919103,
+    "harvested_ridges": 64,
+    "ridges": 64,
+    "usage_complete": true,
+    "total_tokens": 5251172,
+    "manager_tokens": {
+      "prompt_tokens": 4325686,
+      "completion_tokens": 11753,
+      "total_tokens": 4337439,
+      "cached_tokens": 4264448,
+      "source": "llm_runtime_metrics"
+    },
+    "expert_tokens": {
+      "prompt_tokens": 751201,
+      "completion_tokens": 162532,
+      "total_tokens": 913733,
+      "cached_tokens": 38528,
+      "source": "llm_runtime_metrics"
+    },
+    "jobs": 105,
+    "handbacks": 0
+  },
+  {
+    "setting": "a2a_hybrid",
+    "scenario": "scenario_full_season_hb_soy_after_soy_wetjune_disease",
+    "artifact_dir": "D:\\coding\\Farm\\FAIRY-rafactor\\validation_runs\\a2a_deepseek_single_v1\\a2a_hybrid\\scenario_full_season_hb_soy_after_soy_wetjune_disease\\r1\\attempt-001",
+    "status": "completed",
+    "stop_reason": "agent_finished",
+    "error": null,
+    "recovered_yield_kg": 6401.142825,
+    "harvested_ridges": 64,
+    "ridges": 64,
+    "usage_complete": true,
+    "total_tokens": 4127461,
+    "manager_tokens": {
+      "prompt_tokens": 3216428,
+      "completion_tokens": 10348,
+      "total_tokens": 3226776,
+      "cached_tokens": 3156864,
+      "source": "llm_runtime_metrics"
+    },
+    "expert_tokens": {
+      "prompt_tokens": 744750,
+      "completion_tokens": 155935,
+      "total_tokens": 900685,
+      "cached_tokens": 53120,
+      "source": "llm_runtime_metrics"
+    },
+    "jobs": 68,
+    "handbacks": 0
+  },
+  {
+    "setting": "a2a_hybrid",
+    "scenario": "scenario_full_season_hb_dryr5r6_hn58_std_waterlimit",
+    "artifact_dir": "D:\\coding\\Farm\\FAIRY-rafactor\\validation_runs\\a2a_deepseek_single_v1\\a2a_hybrid\\scenario_full_season_hb_dryr5r6_hn58_std_waterlimit\\r1\\attempt-001",
+    "status": "completed",
+    "stop_reason": "agent_finished",
+    "error": null,
+    "recovered_yield_kg": 8453.150383,
+    "harvested_ridges": 64,
+    "ridges": 64,
+    "usage_complete": true,
+    "total_tokens": 4210777,
+    "manager_tokens": {
+      "prompt_tokens": 3380613,
+      "completion_tokens": 10440,
+      "total_tokens": 3391053,
+      "cached_tokens": 3319038,
+      "source": "llm_runtime_metrics"
+    },
+    "expert_tokens": {
+      "prompt_tokens": 677530,
+      "completion_tokens": 142194,
+      "total_tokens": 819724,
+      "cached_tokens": 24320,
+      "source": "llm_runtime_metrics"
+    },
+    "jobs": 87,
+    "handbacks": 0
+  },
+  {
+    "setting": "a2a_hybrid",
+    "scenario": "scenario_full_season_hb_drought_recovery_false_disease_signal",
+    "artifact_dir": "D:\\coding\\Farm\\FAIRY-rafactor\\validation_runs\\a2a_deepseek_single_v1\\a2a_hybrid\\scenario_full_season_hb_drought_recovery_false_disease_signal\\r1\\attempt-001",
+    "status": "completed",
+    "stop_reason": "agent_finished",
+    "error": null,
+    "recovered_yield_kg": 7458.322933,
+    "harvested_ridges": 64,
+    "ridges": 64,
+    "usage_complete": true,
+    "total_tokens": 5886020,
+    "manager_tokens": {
+      "prompt_tokens": 4682743,
+      "completion_tokens": 10739,
+      "total_tokens": 4693482,
+      "cached_tokens": 4609536,
+      "source": "llm_runtime_metrics"
+    },
+    "expert_tokens": {
+      "prompt_tokens": 985955,
+      "completion_tokens": 206583,
+      "total_tokens": 1192538,
+      "cached_tokens": 64000,
+      "source": "llm_runtime_metrics"
+    },
+    "jobs": 95,
+    "handbacks": 0
+  },
+  {
+    "setting": "a2a_hybrid",
+    "scenario": "scenario_full_season_hb_heinong58_resistant_biotic_water_budget_priority",
+    "artifact_dir": "D:\\coding\\Farm\\FAIRY-rafactor\\validation_runs\\a2a_deepseek_single_v1\\a2a_hybrid\\scenario_full_season_hb_heinong58_resistant_biotic_water_budget_priority\\r1\\attempt-001",
+    "status": "completed",
+    "stop_reason": "agent_finished",
+    "error": null,
+    "recovered_yield_kg": 6253.494041,
+    "harvested_ridges": 64,
+    "ridges": 64,
+    "usage_complete": true,
+    "total_tokens": 5777817,
+    "manager_tokens": {
+      "prompt_tokens": 4641221,
+      "completion_tokens": 13328,
+      "total_tokens": 4654549,
+      "cached_tokens": 4577920,
+      "source": "llm_runtime_metrics"
+    },
+    "expert_tokens": {
+      "prompt_tokens": 940849,
+      "completion_tokens": 182419,
+      "total_tokens": 1123268,
+      "cached_tokens": 47104,
+      "source": "llm_runtime_metrics"
+    },
+    "jobs": 102,
+    "handbacks": 0
+  },
+  {
+    "setting": "a2a_hybrid",
+    "scenario": "scenario_full_season_hb_hn60_high_fastdrain_dryr5r6",
+    "artifact_dir": "D:\\coding\\Farm\\FAIRY-rafactor\\validation_runs\\a2a_deepseek_single_v1\\a2a_hybrid\\scenario_full_season_hb_hn60_high_fastdrain_dryr5r6\\r1\\attempt-001",
+    "status": "completed",
+    "stop_reason": "agent_finished",
+    "error": null,
+    "recovered_yield_kg": 7748.612787,
+    "harvested_ridges": 64,
+    "ridges": 64,
+    "usage_complete": true,
+    "total_tokens": 2328103,
+    "manager_tokens": {
+      "prompt_tokens": 1676478,
+      "completion_tokens": 6870,
+      "total_tokens": 1683348,
+      "cached_tokens": 1637120,
+      "source": "llm_runtime_metrics"
+    },
+    "expert_tokens": {
+      "prompt_tokens": 523839,
+      "completion_tokens": 120916,
+      "total_tokens": 644755,
+      "cached_tokens": 28928,
+      "source": "llm_runtime_metrics"
+    },
+    "jobs": 60,
+    "handbacks": 0
+  },
+  {
+    "setting": "a2a_hybrid",
+    "scenario": "scenario_full_season_hb_dryr5r6_insect_threshold_waterstress",
+    "artifact_dir": "D:\\coding\\Farm\\FAIRY-rafactor\\validation_runs\\a2a_deepseek_single_v1\\a2a_hybrid\\scenario_full_season_hb_dryr5r6_insect_threshold_waterstress\\r1\\attempt-001",
+    "status": "completed",
+    "stop_reason": "agent_finished",
+    "error": null,
+    "recovered_yield_kg": 8320.715682,
+    "harvested_ridges": 64,
+    "ridges": 64,
+    "usage_complete": true,
+    "total_tokens": 3402806,
+    "manager_tokens": {
+      "prompt_tokens": 2653506,
+      "completion_tokens": 8754,
+      "total_tokens": 2662260,
+      "cached_tokens": 2603264,
+      "source": "llm_runtime_metrics"
+    },
+    "expert_tokens": {
+      "prompt_tokens": 603104,
+      "completion_tokens": 137442,
+      "total_tokens": 740546,
+      "cached_tokens": 27264,
+      "source": "llm_runtime_metrics"
+    },
+    "jobs": 77,
+    "handbacks": 0
+  },
+  {
+    "setting": "a2a_hybrid",
+    "scenario": "scenario_full_season_hb_dryer_capacity_batch_harvest_storage",
+    "artifact_dir": "D:\\coding\\Farm\\FAIRY-rafactor\\validation_runs\\a2a_deepseek_single_v1\\a2a_hybrid\\scenario_full_season_hb_dryer_capacity_batch_harvest_storage\\r1\\attempt-001",
+    "status": "completed",
+    "stop_reason": "agent_finished",
+    "error": null,
+    "recovered_yield_kg": 0.0,
+    "harvested_ridges": 0,
+    "ridges": 64,
+    "usage_complete": true,
+    "total_tokens": 1787406,
+    "manager_tokens": {
+      "prompt_tokens": 1134036,
+      "completion_tokens": 13937,
+      "total_tokens": 1147973,
+      "cached_tokens": 1108352,
+      "source": "llm_runtime_metrics"
+    },
+    "expert_tokens": {
+      "prompt_tokens": 513108,
+      "completion_tokens": 126325,
+      "total_tokens": 639433,
+      "cached_tokens": 44160,
+      "source": "llm_runtime_metrics"
+    },
+    "jobs": 53,
+    "handbacks": 0
+  },
+  {
+    "setting": "a2a_hybrid",
+    "scenario": "scenario_full_season_hb_grain_moisture_sensor_failure_harvest",
+    "artifact_dir": "D:\\coding\\Farm\\FAIRY-rafactor\\validation_runs\\a2a_deepseek_single_v1\\a2a_hybrid\\scenario_full_season_hb_grain_moisture_sensor_failure_harvest\\r1\\attempt-001",
+    "status": "completed",
+    "stop_reason": "agent_finished",
+    "error": null,
+    "recovered_yield_kg": 8538.055999,
+    "harvested_ridges": 64,
+    "ridges": 64,
+    "usage_complete": true,
+    "total_tokens": 3514263,
+    "manager_tokens": {
+      "prompt_tokens": 2823375,
+      "completion_tokens": 8795,
+      "total_tokens": 2832170,
+      "cached_tokens": 2758528,
+      "source": "llm_runtime_metrics"
+    },
+    "expert_tokens": {
+      "prompt_tokens": 552030,
+      "completion_tokens": 130063,
+      "total_tokens": 682093,
+      "cached_tokens": 17024,
+      "source": "llm_runtime_metrics"
+    },
+    "jobs": 71,
+    "handbacks": 0
+  },
+  {
+    "setting": "a2a_hybrid",
+    "scenario": "scenario_full_season_hb_laterain_shattering_drying_tradeoff",
+    "artifact_dir": "D:\\coding\\Farm\\FAIRY-rafactor\\validation_runs\\a2a_deepseek_single_v1\\a2a_hybrid\\scenario_full_season_hb_laterain_shattering_drying_tradeoff\\r1\\attempt-001",
+    "status": "completed",
+    "stop_reason": "agent_finished",
+    "error": null,
+    "recovered_yield_kg": 7924.531081,
+    "harvested_ridges": 64,
+    "ridges": 64,
+    "usage_complete": true,
+    "total_tokens": 2302056,
+    "manager_tokens": {
+      "prompt_tokens": 1695140,
+      "completion_tokens": 5706,
+      "total_tokens": 1700846,
+      "cached_tokens": 1652096,
+      "source": "llm_runtime_metrics"
+    },
+    "expert_tokens": {
+      "prompt_tokens": 491774,
+      "completion_tokens": 109436,
+      "total_tokens": 601210,
+      "cached_tokens": 36992,
+      "source": "llm_runtime_metrics"
+    },
+    "jobs": 60,
+    "handbacks": 0
+  },
+  {
+    "setting": "a2a_hybrid",
+    "scenario": "scenario_full_season_hb_cool_august_lategrain_laterain",
+    "artifact_dir": "D:\\coding\\Farm\\FAIRY-rafactor\\validation_runs\\a2a_deepseek_single_v1\\a2a_hybrid\\scenario_full_season_hb_cool_august_lategrain_laterain\\r1\\attempt-001",
+    "status": "completed",
+    "stop_reason": "agent_finished",
+    "error": null,
+    "recovered_yield_kg": 10224.250384,
+    "harvested_ridges": 64,
+    "ridges": 64,
+    "usage_complete": true,
+    "total_tokens": 2568169,
+    "manager_tokens": {
+      "prompt_tokens": 1862830,
+      "completion_tokens": 6727,
+      "total_tokens": 1869557,
+      "cached_tokens": 1821568,
+      "source": "llm_runtime_metrics"
+    },
+    "expert_tokens": {
+      "prompt_tokens": 560496,
+      "completion_tokens": 138116,
+      "total_tokens": 698612,
+      "cached_tokens": 21632,
+      "source": "llm_runtime_metrics"
+    },
+    "jobs": 61,
+    "handbacks": 0
+  },
+  {
+    "setting": "a2a_hybrid",
+    "scenario": "scenario_full_season_hb_compacted_headland_stand_recovery",
+    "artifact_dir": "D:\\coding\\Farm\\FAIRY-rafactor\\validation_runs\\a2a_deepseek_single_v1\\a2a_hybrid\\scenario_full_season_hb_compacted_headland_stand_recovery\\r1\\attempt-001",
+    "status": "completed",
+    "stop_reason": "agent_finished",
+    "error": null,
+    "recovered_yield_kg": 7136.554914,
+    "harvested_ridges": 64,
+    "ridges": 64,
+    "usage_complete": true,
+    "total_tokens": 3769724,
+    "manager_tokens": {
+      "prompt_tokens": 2985122,
+      "completion_tokens": 10332,
+      "total_tokens": 2995454,
+      "cached_tokens": 2927232,
+      "source": "llm_runtime_metrics"
+    },
+    "expert_tokens": {
+      "prompt_tokens": 643261,
+      "completion_tokens": 131009,
+      "total_tokens": 774270,
+      "cached_tokens": 22144,
+      "source": "llm_runtime_metrics"
+    },
+    "jobs": 79,
+    "handbacks": 0
+  },
+  {
+    "setting": "a2a_hybrid",
+    "scenario": "scenario_full_season_hb_hn50_hn84_hn58_mixed_stress",
+    "artifact_dir": "D:\\coding\\Farm\\FAIRY-rafactor\\validation_runs\\a2a_deepseek_single_v1\\a2a_hybrid\\scenario_full_season_hb_hn50_hn84_hn58_mixed_stress\\r1\\attempt-001",
+    "status": "completed",
+    "stop_reason": "agent_finished",
+    "error": null,
+    "recovered_yield_kg": 7673.33513,
+    "harvested_ridges": 64,
+    "ridges": 64,
+    "usage_complete": true,
+    "total_tokens": 10908191,
+    "manager_tokens": {
+      "prompt_tokens": 9567749,
+      "completion_tokens": 11088,
+      "total_tokens": 9578837,
+      "cached_tokens": 9441664,
+      "source": "llm_runtime_metrics"
+    },
+    "expert_tokens": {
+      "prompt_tokens": 1125885,
+      "completion_tokens": 203469,
+      "total_tokens": 1329354,
+      "cached_tokens": 80512,
+      "source": "llm_runtime_metrics"
+    },
+    "jobs": 138,
+    "handbacks": 0
+  }
+]
