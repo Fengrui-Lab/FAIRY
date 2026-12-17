@@ -462,6 +462,7 @@ class Agent(BaseAgent):
         Add the user input to the conversation history, then call chat_completion()
         """
         self.run_started_at_wall = time.perf_counter()
+        self.run_action_limit = max_tool_calls
         self.run_wall_timeout_seconds = timeout_seconds
         self.stop_reason = None
         self.reset_llm_feedback()

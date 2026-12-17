@@ -22,6 +22,9 @@ from fairy.controllers.agent_config import (
 )
 from fairy.controllers.app_agent import (
     AppAgent,
+    AppAgent,
+    SharedTraceAppAgent,
+    attach_main_agent,
     apply_a2a_to_apps,
     collect_a2a_traces,
 )
@@ -191,6 +194,12 @@ def main() -> None:
     parser.add_argument("--a2a-model", default=None, help="A2A app-agent model; defaults to main model")
     parser.add_argument("--a2a-provider", default=None, help="A2A app-agent provider; defaults to main provider")
     parser.add_argument("--a2a-endpoint", default=None, help="A2A app-agent endpoint; defaults to main endpoint")
+    parser.add_argument("--a2a-shared-trace", type=_str_to_bool, default=False, help="A2A: record the experts' real tool calls in the main workflow, so the run can be scored (always on with Jev experts)")
+    parser.add_argument("--a2a-min-confidence", type=float, default=0.4, help="Jev experts (--a2a-provider typesafe): hand the job back to the main agent below this confidence")
+    parser.add_argument("--a2a-expert-hybrid", type=_str_to_bool, default=False, help="Jev experts: run the new hybrid inside each expert (lean memory, plan note, budget note, reasoning medium); a local LLM takes over when Jev is unsure or stuck, instead of the job going back to the main agent")
+    parser.add_argument("--a2a-expert-llm-model", default="gpt-6-luna", help="--a2a-expert-hybrid: the local LLM model")
+    parser.add_argument("--a2a-expert-llm-provider", default="openai", choices=["openai", "deepseek"], help="Hybrid expert local LLM provider")
+    parser.add_argument("--a2a-expert-llm-thinking", default="disabled", choices=["disabled", "enabled"], help="DeepSeek local LLM thinking; default disabled")
     parser.add_argument("--a2a-max-tool-calls", type=int, default=None, help="Maximum tool calls per A2A expert agent; defaults to --max-tool-calls")
     parser.add_argument("--fallback-provider", default=None, help="farm_jev: LLM provider that decides when Jev is unsure")
     parser.add_argument("--fallback-model", default=None, help="farm_jev: LLM model that decides when Jev is unsure")
@@ -375,6 +384,11 @@ def main() -> None:
             app_model = args.a2a_model or args.model
             app_endpoint = args.a2a_endpoint or args.endpoint
 
+            jev_experts = app_provider == "typesafe"
+            if args.a2a_expert_hybrid and not jev_experts:
+                parser.error("--a2a-expert-hybrid needs Jev experts (--a2a-provider typesafe)")
+            shared_trace = jev_experts or args.a2a_shared_trace
+
             def _build_app_llm():
                 return BaseLLM.llm_builder(
                     {
@@ -383,19 +397,61 @@ def main() -> None:
                         "temperature": args.temperature,
                         "max_output_tokens": args.max_output_tokens,
                         "parallel_tool_calls": args.parallel_tool_calls,
-                        **({"enable_thinking": args.enable_thinking}
-                           if not qwen_main and args.enable_thinking is not None else {}),
+                        **({"enable_thinking": args.enable_thinking} if not qwen_main and args.enable_thinking is not None and not jev_experts else {}),
+                        **({"thinking": "disabled"} if app_provider.lower() in {"deepseek", "deepseek-json"} else {}),
                         **({"base_url": app_endpoint} if app_endpoint else {}),
+                        **(
+                            {"reasoning_effort": args.reasoning_effort}
+                            if args.a2a_shared_trace and args.reasoning_effort and not jev_experts
+                            else {}
+                        ),
                     }
                 )
 
+            if jev_experts:
+                from fairy.agents.jev.a2a_expert import LOCAL_LLM_NOTE, JevAppAgentBuilder
+
+                def _build_local_llm():
+                    return BaseLLM.llm_builder(
+                        {
+                            "provider": args.a2a_expert_llm_provider,
+                            "model": args.a2a_expert_llm_model,
+                            "temperature": args.temperature,
+                            "max_output_tokens": args.max_output_tokens,
+                            "parallel_tool_calls": False,
+                            **({"thinking": args.a2a_expert_llm_thinking} if args.a2a_expert_llm_provider == "deepseek" else {"reasoning_effort": "medium"}),
+                        }
+                    )
+
+                app_agent_builder = JevAppAgentBuilder(
+                    list(scenario.apps or []),
+                    scenario_task=str(scenario_kwargs.get("agent_task_override") or ""),
+                    min_confidence=args.a2a_min_confidence,
+                    include_tool_relations=args.tool_relations == "on",
+                    max_llm_call_retries=args.agent_llm_call_retries,
+                    **(
+                        {
+                            "local_llm_factory": _build_local_llm,
+                            "system_message": (
+                                get_farm_world_system_prompt(
+                                    args.system_prompt_mode, parallel_tool_calls=False
+                                ).rstrip()
+                                + "\n\n"
+                                + LOCAL_LLM_NOTE
+                            ),
+                            "run_max_tool_calls": args.max_tool_calls,
+                        }
+                        if args.a2a_expert_hybrid
+                        else {}
+                    ),
+                )
+            else:
+                app_agent_builder = AppAgentBuilder(include_tool_relations=args.tool_relations == "on", max_llm_call_retries=args.agent_llm_call_retries)
             a2a_result = apply_a2a_to_apps(
                 list(scenario.apps or []),
                 llm_factory=_build_app_llm,
-                app_agent_builder=AppAgentBuilder(
-                    include_tool_relations=args.tool_relations == "on",
-                    max_llm_call_retries=args.agent_llm_call_retries,
-                ),
+                app_agent_builder=app_agent_builder,
+                wrapper_class=SharedTraceAppAgent if shared_trace else AppAgent,
                 app_agent_config_builder=AppAgentConfigBuilder(),
                 app_prop=args.a2a_app_prop,
                 policy=args.a2a_policy,
@@ -413,6 +469,10 @@ def main() -> None:
                 "model": app_model,
                 "provider": app_provider,
                 "endpoint": app_endpoint,
+                "expert_kind": "jev" if jev_experts else "llm",
+                "expert_hybrid": args.a2a_expert_hybrid,
+                "local_llm": ({"provider": args.a2a_expert_llm_provider, "model": args.a2a_expert_llm_model, "thinking": args.a2a_expert_llm_thinking if args.a2a_expert_llm_provider == "deepseek" else None} if args.a2a_expert_hybrid else None),
+                "shared_trace": shared_trace,
             }
         fallback_llm = None
         if args.fallback_model:
@@ -435,6 +495,10 @@ def main() -> None:
             args.system_prompt_mode,
             parallel_tool_calls=args.parallel_tool_calls,
         )
+        if a2a_metadata.get("expert_kind") == "jev":
+            from fairy.agents.jev.a2a_expert import MANAGER_NOTE
+
+            system_message = f"{system_message.rstrip()}\n\n{MANAGER_NOTE}\n"
         agent = build_controller_agent(
             args.controller,
             llm=llm,
@@ -456,6 +520,7 @@ def main() -> None:
         agent.runtime_event_sink = lambda event: _append_live_progress(
             progress_log_path, event
         )
+        attach_main_agent(list(scenario.apps or []), agent)
         engine = Engine(agent=agent, scenario=scenario)
         workflow = None
         final_message = None
