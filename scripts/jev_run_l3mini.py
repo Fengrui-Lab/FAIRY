@@ -54,7 +54,20 @@ LLM_JEV_TOOL = [
     *LLM, "--controller", "farm_llm_jev", "--done-check", "true", "--jev-model", "jev-latest",
 ]
 
+A2A = ["--done-check", "true", "--a2a", "true", "--a2a-app-prop", "1.0"]
+
 SETTINGS = {
+    "a2a_llm_manager_jev_experts": [
+        *LLM, *A2A, "--a2a-provider", "typesafe", "--a2a-model", "jev-1.14.0",
+        "--a2a-max-tool-calls", "10",
+    ],
+    "a2a_llm_manager_hybrid_experts": [
+        *LLM, *A2A, "--a2a-provider", "typesafe", "--a2a-model", "jev-1.14.0",
+        "--a2a-max-tool-calls", "10", "--a2a-expert-hybrid", "true",
+    ],
+    "a2a_llm_manager_llm_experts": [
+        *LLM, *A2A, "--a2a-policy", "typed_experts", "--a2a-shared-trace", "true",
+    ],
     "jev_only": ["--controller", "farm_jev", "--provider", "typesafe", "--model", "jev-latest"],
     "llm_alone_react": LLM,
     "llm_alone_react_done_check": [*LLM, "--done-check", "true"],
